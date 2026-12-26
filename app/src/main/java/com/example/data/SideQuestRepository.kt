@@ -22,17 +22,22 @@ import com.google.firebase.firestore.snapshots
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.tasks.await
 import java.util.Locale
 
-class SideQuestRepository(private val db: FirebaseFirestore) {
+class SideQuestRepository(private val db: FirebaseFirestore? = null) {
 
     constructor(context: Context) : this(
-        FirebaseFirestore.getInstance(
-            context.applicationContext.getString(R.string.firestore_database_id)
-        )
+        context.applicationContext.getString(R.string.firestore_database_id)
+            .trim()
+            .takeIf { it.isNotEmpty() }
+            ?.let { FirebaseFirestore.getInstance(it) }
     )
+
+    val isCloudEnabled: Boolean
+        get() = db != null
 
     private val auth
         get() = Firebase.auth
@@ -43,8 +48,9 @@ class SideQuestRepository(private val db: FirebaseFirestore) {
     }
 
     fun observeProfile(userId: String): Flow<AdventurerProfile?> {
+        val firestore = db ?: return flowOf(null)
         val path = "users/$userId"
-        return db.collection("users").document(userId)
+        return firestore.collection("users").document(userId)
             .snapshots()
             .map { snapshot ->
                 if (snapshot.exists()) {
@@ -70,8 +76,9 @@ class SideQuestRepository(private val db: FirebaseFirestore) {
     }
 
     fun observeQuests(userId: String): Flow<List<CompletedQuest>> {
+        val firestore = db ?: return flowOf(emptyList())
         val path = "users/$userId/quests"
-        return db.collection("users").document(userId).collection("quests")
+        return firestore.collection("users").document(userId).collection("quests")
             .snapshots()
             .map { querySnapshot ->
                 querySnapshot.toObjects(
@@ -93,8 +100,9 @@ class SideQuestRepository(private val db: FirebaseFirestore) {
     }
 
     fun observeCompletedQuests(userId: String): Flow<List<CompletedQuest>> {
+        val firestore = db ?: return flowOf(emptyList())
         val path = "users/$userId/quests"
-        return db.collection("users").document(userId).collection("quests")
+        return firestore.collection("users").document(userId).collection("quests")
             .snapshots()
             .map { querySnapshot ->
                 querySnapshot.toObjects(
@@ -118,8 +126,9 @@ class SideQuestRepository(private val db: FirebaseFirestore) {
     }
 
     fun observeBadges(userId: String): Flow<List<EarnedBadge>> {
+        val firestore = db ?: return flowOf(emptyList())
         val path = "users/$userId/badges"
-        return db.collection("users").document(userId).collection("badges")
+        return firestore.collection("users").document(userId).collection("badges")
             .snapshots()
             .map { querySnapshot ->
                 querySnapshot.toObjects(
@@ -141,8 +150,9 @@ class SideQuestRepository(private val db: FirebaseFirestore) {
     }
 
     fun observeInventory(userId: String): Flow<List<InventoryItem>> {
+        val firestore = db ?: return flowOf(emptyList())
         val path = "users/$userId/inventory"
-        return db.collection("users").document(userId).collection("inventory")
+        return firestore.collection("users").document(userId).collection("inventory")
             .snapshots()
             .map { querySnapshot ->
                 querySnapshot.toObjects(
@@ -167,8 +177,9 @@ class SideQuestRepository(private val db: FirebaseFirestore) {
     }
 
     fun observeArtifacts(userId: String): Flow<List<FoundArtifact>> {
+        val firestore = db ?: return flowOf(emptyList())
         val path = "users/$userId/artifacts"
-        return db.collection("users").document(userId).collection("artifacts")
+        return firestore.collection("users").document(userId).collection("artifacts")
             .snapshots()
             .map { querySnapshot ->
                 querySnapshot.toObjects(
@@ -197,8 +208,14 @@ class SideQuestRepository(private val db: FirebaseFirestore) {
         defaultName: String,
         style: CharacterStyle
     ): AdventurerProfile {
+        val firestore = db ?: return AdventurerProfile(
+            id = auth.currentUser?.uid ?: "local",
+            userId = auth.currentUser?.uid ?: "local",
+            displayName = defaultName.trim().ifBlank { "Wanderer" }.take(80),
+            characterStyle = style.id
+        )
         val uid = requireUserId()
-        val docRef = db.collection("users").document(uid)
+        val docRef = firestore.collection("users").document(uid)
         return try {
             val snap = docRef.get().await()
             val profile = if (snap.exists()) {
@@ -304,8 +321,9 @@ class SideQuestRepository(private val db: FirebaseFirestore) {
     }
 
     suspend fun updateCharacterStyle(style: CharacterStyle) {
+        val firestore = db ?: return
         val uid = requireUserId()
-        val docRef = db.collection("users").document(uid)
+        val docRef = firestore.collection("users").document(uid)
         try {
             val snap = docRef.get().await()
             if (!snap.exists()) {
@@ -334,8 +352,9 @@ class SideQuestRepository(private val db: FirebaseFirestore) {
         landmarksDelta: Long,
         questsCompletedDelta: Long
     ) {
+        val firestore = db ?: return
         val uid = requireUserId()
-        val docRef = db.collection("users").document(uid)
+        val docRef = firestore.collection("users").document(uid)
         try {
             val snap = docRef.get().await()
             if (!snap.exists()) {
@@ -387,8 +406,9 @@ class SideQuestRepository(private val db: FirebaseFirestore) {
         distanceMeters: Int,
         stopsSummary: List<String>
     ): String {
+        val firestore = db ?: return ""
         val uid = requireUserId()
-        val docRef = db.collection("users").document(uid).collection("quests").document()
+        val docRef = firestore.collection("users").document(uid).collection("quests").document()
         val safeStops = stopsSummary.take(15).map { it.trim().ifBlank { "Waypoint" }.take(140) }
         val payload = mapOf(
             "userId" to uid,
@@ -423,9 +443,10 @@ class SideQuestRepository(private val db: FirebaseFirestore) {
         status: String,
         summary: String
     ) {
+        val firestore = db ?: return
         val uid = requireUserId()
         require(questId.isNotBlank()) { "questId must not be blank" }
-        val docRef = db.collection("users").document(uid).collection("quests").document(questId)
+        val docRef = firestore.collection("users").document(uid).collection("quests").document(questId)
         val payload = mapOf(
             "completedStops" to completedStops.coerceIn(0, 20),
             "xpEarned" to xpEarned.coerceIn(0, 100_000),
@@ -453,8 +474,9 @@ class SideQuestRepository(private val db: FirebaseFirestore) {
         distanceMeters: Int,
         stopsSummary: List<String>
     ): String {
+        val firestore = db ?: return ""
         val uid = requireUserId()
-        val docRef = db.collection("users").document(uid).collection("quests").document()
+        val docRef = firestore.collection("users").document(uid).collection("quests").document()
         val safeCount = landmarksCount.coerceIn(1, 20)
         val safeStops = stopsSummary.take(15).map { it.trim().ifBlank { "Waypoint" }.take(140) }
         val payload = mapOf(
@@ -484,9 +506,10 @@ class SideQuestRepository(private val db: FirebaseFirestore) {
     }
 
     suspend fun deleteQuest(questId: String) {
+        val firestore = db ?: return
         val uid = requireUserId()
         require(questId.isNotBlank()) { "questId must not be blank" }
-        val docRef = db.collection("users").document(uid).collection("quests").document(questId)
+        val docRef = firestore.collection("users").document(uid).collection("quests").document(questId)
         try {
             docRef.delete().await()
         } catch (e: CancellationException) {
@@ -506,9 +529,10 @@ class SideQuestRepository(private val db: FirebaseFirestore) {
         rarity: String,
         landmarkName: String
     ): Boolean {
+        val firestore = db ?: return false
         val uid = requireUserId()
         val safeDocId = badgeId.replace(Regex("[^a-zA-Z0-9_\\-]"), "_").take(120).ifBlank { "badge_1" }
-        val docRef = db.collection("users").document(uid).collection("badges").document(safeDocId)
+        val docRef = firestore.collection("users").document(uid).collection("badges").document(safeDocId)
         return try {
             val existing = docRef.get().await()
             if (existing.exists()) {
@@ -545,8 +569,9 @@ class SideQuestRepository(private val db: FirebaseFirestore) {
         powerBonus: Int,
         equipped: Boolean = false
     ): String {
+        val firestore = db ?: return ""
         val uid = requireUserId()
-        val docRef = db.collection("users").document(uid).collection("inventory").document()
+        val docRef = firestore.collection("users").document(uid).collection("inventory").document()
         val validType = if (itemType in listOf("RELIC", "CYBER_DECK", "CHRONICLE", "ELIXIR", "KEYSTONE")) itemType else "RELIC"
         val validRarity = if (rarity in listOf("COMMON", "RARE", "EPIC", "LEGENDARY")) rarity else "COMMON"
         val payload = mapOf(
@@ -574,9 +599,10 @@ class SideQuestRepository(private val db: FirebaseFirestore) {
     }
 
     suspend fun toggleEquipItem(itemId: String, equipped: Boolean) {
+        val firestore = db ?: return
         val uid = requireUserId()
         require(itemId.isNotBlank()) { "itemId must not be blank" }
-        val docRef = db.collection("users").document(uid).collection("inventory").document(itemId)
+        val docRef = firestore.collection("users").document(uid).collection("inventory").document(itemId)
         try {
             docRef.update(
                 mapOf(
@@ -607,8 +633,9 @@ class SideQuestRepository(private val db: FirebaseFirestore) {
         isFavorite: Boolean = false,
         inspectionNotes: String = ""
     ): String {
+        val firestore = db ?: return ""
         val uid = requireUserId()
-        val docRef = db.collection("users").document(uid).collection("artifacts").document()
+        val docRef = firestore.collection("users").document(uid).collection("artifacts").document()
         val validRarity = if (rarity in listOf("COMMON", "RARE", "EPIC", "LEGENDARY")) rarity else "RARE"
         val cleanCode = artifactCode.trim().uppercase(Locale.US)
             .replace(Regex("[^A-Z0-9_\\-]"), "_")
@@ -644,9 +671,10 @@ class SideQuestRepository(private val db: FirebaseFirestore) {
     }
 
     suspend fun toggleFavoriteArtifact(artifactId: String, isFavorite: Boolean) {
+        val firestore = db ?: return
         val uid = requireUserId()
         require(artifactId.isNotBlank()) { "artifactId must not be blank" }
-        val docRef = db.collection("users").document(uid).collection("artifacts").document(artifactId)
+        val docRef = firestore.collection("users").document(uid).collection("artifacts").document(artifactId)
         try {
             docRef.update(
                 mapOf(
@@ -663,9 +691,10 @@ class SideQuestRepository(private val db: FirebaseFirestore) {
     }
 
     suspend fun updateArtifactInspectionNotes(artifactId: String, notes: String) {
+        val firestore = db ?: return
         val uid = requireUserId()
         require(artifactId.isNotBlank()) { "artifactId must not be blank" }
-        val docRef = db.collection("users").document(uid).collection("artifacts").document(artifactId)
+        val docRef = firestore.collection("users").document(uid).collection("artifacts").document(artifactId)
         try {
             docRef.update(
                 mapOf(
@@ -682,9 +711,10 @@ class SideQuestRepository(private val db: FirebaseFirestore) {
     }
 
     suspend fun deleteFoundArtifact(artifactId: String) {
+        val firestore = db ?: return
         val uid = requireUserId()
         require(artifactId.isNotBlank()) { "artifactId must not be blank" }
-        val docRef = db.collection("users").document(uid).collection("artifacts").document(artifactId)
+        val docRef = firestore.collection("users").document(uid).collection("artifacts").document(artifactId)
         try {
             docRef.delete().await()
         } catch (e: CancellationException) {
@@ -696,7 +726,8 @@ class SideQuestRepository(private val db: FirebaseFirestore) {
     }
 
     suspend fun getQuestById(userId: String, questId: String): CompletedQuest? {
-        val docRef = db.collection("users").document(userId).collection("quests").document(questId)
+        val firestore = db ?: return null
+        val docRef = firestore.collection("users").document(userId).collection("quests").document(questId)
         return try {
             val snap = docRef.get().await()
             snap.toObject(

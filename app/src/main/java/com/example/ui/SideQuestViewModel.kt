@@ -80,7 +80,8 @@ class SideQuestViewModel(
     private val appContext: Context? = null
 ) : ViewModel() {
 
-    private val isAuthenticatedSession: Boolean = try {
+    // Treat blank/disabled Firestore config as offline-first local mode even when signed in.
+    private val isAuthenticatedSession: Boolean = firestoreRepo.isCloudEnabled && try {
         Firebase.auth.currentUser?.uid == currentUserId
     } catch (_: Exception) {
         false

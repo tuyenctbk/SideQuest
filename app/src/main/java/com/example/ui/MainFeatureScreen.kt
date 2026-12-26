@@ -146,8 +146,10 @@ fun MainFeatureScreen(
                 val app = checkNotNull(this[APPLICATION_KEY]) {
                     "APPLICATION_KEY missing from CreationExtras"
                 }
-                val databaseId = app.getString(R.string.firestore_database_id)
-                val db = FirebaseFirestore.getInstance(databaseId)
+                val databaseId = app.getString(R.string.firestore_database_id).trim()
+                val db = databaseId.takeIf { it.isNotEmpty() }?.let {
+                    FirebaseFirestore.getInstance(it)
+                }
                 val quotaManager = UsageQuotaManager(app, db)
                 SideQuestViewModel(
                     firestoreRepo = SideQuestRepository(db),

@@ -35,7 +35,7 @@ private const val PREFS_NAME = "sidequest_ai_quota_mirror"
 
 class UsageQuotaManager(
     private val context: Context,
-    private val db: FirebaseFirestore,
+    private val db: FirebaseFirestore? = null,
     private val scope: CoroutineScope = CoroutineScope(Dispatchers.IO)
 ) {
     private val prefs: SharedPreferences = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
@@ -96,12 +96,13 @@ class UsageQuotaManager(
      * In Guest Explorer mode (unauthenticated), returns the local SharedPreferences mirror flow without hitting Firestore.
      */
     fun observeUserQuota(userId: String): Flow<UsageQuotaLedger> {
-        if (!isAuthenticatedFor(userId)) {
+        val firestore = db
+        if (firestore == null || !isAuthenticatedFor(userId)) {
             return quotaState
         }
 
         val path = "users/$userId/usageQuota/daily"
-        val docRef = db.collection("users").document(userId).collection("usageQuota").document("daily")
+        val docRef = firestore.collection("users").document(userId).collection("usageQuota").document("daily")
 
         return docRef.snapshots().map { snapshot ->
             val today = AiModelConfig.getTodayDateIso()
@@ -227,7 +228,8 @@ class UsageQuotaManager(
         _quotaState.value = updated
         saveToLocalMirror(updated)
 
-        if (isAuthenticatedFor(userId) && userId != null) {
+        val firestore = db
+        if (firestore != null && isAuthenticatedFor(userId) && userId != null) {
             withContext(Dispatchers.IO) {
                 try {
                     val field = when (capability) {
@@ -236,7 +238,7 @@ class UsageQuotaManager(
                         AiCapability.AUDIO_FIELD_NOTE -> "audioUsed"
                         AiCapability.IMAGE_STUDIO -> "studioUsed"
                     }
-                    val docRef = db.collection("users").document(userId).collection("usageQuota").document("daily")
+                    val docRef = firestore.collection("users").document(userId).collection("usageQuota").document("daily")
                     docRef.set(
                         mapOf(
                             "userId" to userId,
@@ -269,7 +271,8 @@ class UsageQuotaManager(
         _quotaState.value = updated
         saveToLocalMirror(updated)
 
-        if (isAuthenticatedFor(userId) && userId != null) {
+        val firestore = db
+        if (firestore != null && isAuthenticatedFor(userId) && userId != null) {
             withContext(Dispatchers.IO) {
                 try {
                     val field = when (capability) {
@@ -278,8 +281,8 @@ class UsageQuotaManager(
                         AiCapability.AUDIO_FIELD_NOTE -> "audioUsed"
                         AiCapability.IMAGE_STUDIO -> "studioUsed"
                     }
-                    val docRef = db.collection("users").document(userId).collection("usageQuota").document("daily")
-                    db.runTransaction { tx ->
+                    val docRef = firestore.collection("users").document(userId).collection("usageQuota").document("daily")
+                    firestore.runTransaction { tx ->
                         val snap = tx.get(docRef)
                         val remoteCount = snap.getLong(field) ?: 0L
                         val clamped = maxOf(0L, remoteCount - 1L)
@@ -315,10 +318,11 @@ class UsageQuotaManager(
         _quotaState.value = updated
         saveToLocalMirror(updated)
 
-        if (isAuthenticatedFor(userId) && userId != null) {
+        val firestore = db
+        if (firestore != null && isAuthenticatedFor(userId) && userId != null) {
             withContext(Dispatchers.IO) {
                 try {
-                    val docRef = db.collection("users").document(userId).collection("usageQuota").document("daily")
+                    val docRef = firestore.collection("users").document(userId).collection("usageQuota").document("daily")
                     docRef.set(
                         mapOf(
                             "userId" to userId,
@@ -345,10 +349,11 @@ class UsageQuotaManager(
         _quotaState.value = current
         saveToLocalMirror(current)
 
-        if (isAuthenticatedFor(userId) && userId != null) {
+        val firestore = db
+        if (firestore != null && isAuthenticatedFor(userId) && userId != null) {
             withContext(Dispatchers.IO) {
                 try {
-                    val docRef = db.collection("users").document(userId).collection("usageQuota").document("daily")
+                    val docRef = firestore.collection("users").document(userId).collection("usageQuota").document("daily")
                     docRef.set(
                         mapOf(
                             "userId" to userId,
@@ -373,10 +378,11 @@ class UsageQuotaManager(
         _quotaState.value = current
         saveToLocalMirror(current)
 
-        if (isAuthenticatedFor(userId) && userId != null) {
+        val firestore = db
+        if (firestore != null && isAuthenticatedFor(userId) && userId != null) {
             withContext(Dispatchers.IO) {
                 try {
-                    val docRef = db.collection("users").document(userId).collection("usageQuota").document("daily")
+                    val docRef = firestore.collection("users").document(userId).collection("usageQuota").document("daily")
                     docRef.set(
                         mapOf(
                             "userId" to userId,

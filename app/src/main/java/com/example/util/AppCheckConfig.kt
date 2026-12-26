@@ -30,14 +30,14 @@ fun configureAppCheck(context: Context, intent: Intent?) {
             }
             if (app == null) {
                 val dbId = try {
-                    context.getString(R.string.firestore_database_id)
+                    context.getString(R.string.firestore_database_id).trim()
                 } catch (e: Exception) {
-                    "ai-studio-android-sideques-7f0c7660-0e5c-483d-b2e5-5f343a6e5930"
+                    ""
                 }
                 val options = FirebaseOptions.Builder()
                     .setApplicationId(context.packageName)
                     .setApiKey("AIzaSyMockKeyForAppCheckAndAuthInit")
-                    .setProjectId(dbId)
+                    .setProjectId(dbId.ifBlank { "sidequest-offline" })
                     .build()
                 FirebaseApp.initializeApp(context, options)
                 Log.d(TAG, "FirebaseApp initialized with fallback options")
