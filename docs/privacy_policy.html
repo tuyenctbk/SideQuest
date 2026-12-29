@@ -17,53 +17,54 @@
 <body>
     <span class="badge">Google Play Compliant</span>
     <h1>Privacy Policy for SideQuest</h1>
-    <p><strong>Effective Date:</strong> November 12, 2026</p>
-    <p><strong>Application:</strong> SideQuest: Real-World Audio RPG</p>
+    <p><strong>Effective Date:</strong> December 29, 2026</p>
+    <p><strong>Application:</strong> SideQuest: Audio RPG Walks</p>
     <p><strong>Developer:</strong> SoloProno Guild</p>
 
     <h2>1. Introduction</h2>
-    <p>Welcome to <strong>SideQuest: Real-World Audio RPG</strong>. We are committed to protecting your privacy and ensuring your personal information is handled in a safe, transparent, and respectful manner. This Privacy Policy describes how we collect, use, and protect your information when you use our mobile application.</p>
+    <p>Welcome to <strong>SideQuest: Audio RPG Walks</strong>. We are committed to protecting your privacy and ensuring your personal information is handled in a safe, transparent, and respectful manner across mobile, tablet, and Android TV devices. This Privacy Policy describes how we collect, use, and protect your information when you use our application.</p>
 
     <h2>2. Data Collection and Usage</h2>
-    <p>We believe in the principle of minimal data collection. We only process information strictly required to provide the core gameplay and walking tour experience:</p>
+    <p>We believe in the principle of strict data minimization. We only process information required to provide the core walking exploration and audio role-playing experience:</p>
     <ul>
-        <li><strong>Location Data (Coarse & Fine Location):</strong> Used strictly on-device to detect nearby real-world landmarks, calculate walking route distances, and trigger location-based audio encounters. Your live GPS coordinates are never sold, rented, or tracked across external applications.</li>
-        <li><strong>Authentication Information:</strong> We use Google Sign-In via Android Credential Manager to authenticate your adventurer profile securely. We store your public display name, email address, and unique user identifier in Google Cloud Firestore to sync your quest journal, earned badges, and relic inventory across your devices.</li>
-        <li><strong>Camera & Photo Access:</strong> Used exclusively when you choose to scan historical plaques or landmark monuments via Gemini Multimodal Vision. Images selected via the zero-permission Android Photo Picker are processed to generate in-character lore and are not retained on external servers beyond the immediate verification request.</li>
-        <li><strong>Microphone & Speech Data:</strong> Used only when you initiate voice notes or spoken dialogue with the Gemini Dungeon Master. Audio is processed for on-device/real-time transcription and is not stored or shared for advertising purposes.</li>
+        <li><strong>Location Data (Coarse &amp; Fine Location):</strong> Used on-device to detect nearby real-world landmarks, calculate walking distances and ETA, track district exploration progress, and trigger proximity-based audio encounters. Your live GPS coordinates are never sold, rented, or tracked across external applications.</li>
+        <li><strong>Authentication Information:</strong> We use Google Sign-In via Android Credential Manager to authenticate your adventurer profile securely. We store your public display name, email address, and unique user identifier in Google Cloud Firestore to sync your quest journal, daily bounty streaks, district ranks, earned badges, and relic inventory across your devices.</li>
+        <li><strong>Camera &amp; Zero-Permission Photo Access:</strong> Camera access is used only when you choose to scan historical plaques or landmark monuments via Gemini Multimodal Vision. Existing images are selected strictly through the zero-permission Android Photo Picker and processed solely for immediate in-character lore verification.</li>
+        <li><strong>Microphone &amp; Voice Narration:</strong> Microphone access is used only when you initiate spoken dialogue with the Dungeon Master. Voice synthesis (Text-to-Speech), story tone previews, and pace cues run locally on your device. Audio input is not stored or shared for advertising purposes.</li>
+        <li><strong>Local Preferences &amp; Offline Cache:</strong> Story tone presets, narration length preferences, walk settings, and lightweight quest caches are stored locally on your device using Android DataStore and SharedPreferences.</li>
     </ul>
 
-    <h2>3. Cloud Services & Third-Party Processors</h2>
-    <p>SideQuest partners with trusted industry-standard infrastructure providers that adhere to rigorous security standards:</p>
+    <h2>3. Cloud Services &amp; Third-Party Processors</h2>
+    <p>SideQuest integrates trusted infrastructure providers that maintain strict security and privacy protections:</p>
     <ul>
-        <li><strong>Google Firebase (Authentication & Cloud Firestore):</strong> For secure sign-in and encrypted cloud persistence of your quest journal, badges, and adventurer stats.</li>
-        <li><strong>Firebase AI Logic (Gemini API):</strong> For generating contextual in-character walking quests, historical fact dossiers, and cipher riddles without passing your personal profile to advertising networks.</li>
-        <li><strong>OpenStreetMap:</strong> For public point-of-interest cartographic data.</li>
+        <li><strong>Google Firebase (Authentication, Cloud Firestore &amp; App Check):</strong> For secure Google Sign-In, integrity protection, and encrypted cloud persistence of your quest journal, badges, hero stats, and district mastery progress.</li>
+        <li><strong>Firebase AI Logic (Gemini API):</strong> For generating contextual in-character walking quests, DM story tone narration, historical fact dossiers, and cipher riddles without sharing your identity with advertising networks.</li>
+        <li><strong>OpenStreetMap (Overpass &amp; Nominatim):</strong> For public point-of-interest discovery and neighborhood boundary lookup.</li>
     </ul>
 
     <h2>4. Advertising and Monetization Policy</h2>
-    <p>SideQuest is <strong>100% Ad-Free</strong>. We do not integrate any third-party advertising SDKs, ad networks, or user-tracking analytics trackers. All voluntary support options (such as PayPal, Ko-fi, and Google Play Supporter Passes) are strictly user-initiated, static in Settings, and never presented through intrusive pop-ups.</p>
+    <p>SideQuest is <strong>100% Ad-Free</strong>. We do not integrate any third-party advertising SDKs, ad networks, or behavioral analytics trackers. Any optional creator support links (such as PayPal or Ko-fi) are strictly user-initiated from Settings and never appear as intrusive pop-ups.</p>
 
     <h2>5. Data Retention and Account Deletion</h2>
-    <p>You have full ownership and control over your data:</p>
+    <p>You retain full ownership and control over your data:</p>
     <ul>
-        <li><strong>In-App Deletion:</strong> You can delete any completed quest log or custom artifact directly inside the Quest Journal and Codex Vault at any time.</li>
-        <li><strong>Account Deletion:</strong> You may request complete deletion of your adventurer profile and associated Firestore documents by signing out or contacting our support team. Upon confirmation, all associated data is permanently erased from our databases within 30 days.</li>
+        <li><strong>In-App Deletion:</strong> You can delete completed quest logs, custom relics, or saved routes directly inside the Quest Journal and Codex Vault at any time.</li>
+        <li><strong>Account Deletion:</strong> You may request complete deletion of your adventurer profile and associated Firestore documents from Settings or by contacting our support team. Upon confirmation, all associated data is permanently erased within 30 days.</li>
     </ul>
 
     <h2>6. Children's Privacy</h2>
     <p>SideQuest does not knowingly collect or solicit personal identifiable information from children under the age of 13. If we become aware that we have collected information from a child under 13 without verified parental consent, we will delete that information immediately.</p>
 
     <h2>7. Security Measures</h2>
-    <p>We implement industry-standard encryption protocols (TLS/SSL) for all data transmitted between your device and Google Cloud servers. Data stored in Cloud Firestore is protected by zero-trust security rules ensuring only authenticated users can access their own journals and inventories.</p>
+    <p>We use TLS/SSL encryption for all network traffic and zero-trust Firestore Security Rules so only authenticated owners can read or modify their journals, stats, and inventories.</p>
 
     <h2>8. Contact Information</h2>
-    <p>If you have any questions, feedback, or requests regarding this Privacy Policy or your data, please contact us at:</p>
+    <p>If you have any questions, feedback, or deletion requests regarding this Privacy Policy, please contact us at:</p>
     <p><strong>Email:</strong> support@soloprono.sidequest.app<br>
     <strong>Developer:</strong> SoloProno Mobile Development Guild</p>
 
     <div class="footer">
-        <p>&copy; 2026 SoloProno. All rights reserved. SideQuest complies fully with Google Play Developer Program Policies.</p>
+        <p>&copy; 2026 SoloProno. All rights reserved. SideQuest complies with Google Play Developer Program and Creator Program Policies.</p>
     </div>
 </body>
 </html>

@@ -429,7 +429,8 @@ data class ChatMessage(
     val landmarkName: String? = null,
     val isStreaming: Boolean = false,
     val groundingSources: List<String> = emptyList(),
-    val isVisionScan: Boolean = false
+    val isVisionScan: Boolean = false,
+    val skillCheck: InlineSkillCheck? = null
 )
 
 sealed interface RelicArtUiState {
@@ -465,5 +466,16 @@ data class PolishedFieldLogResult(
     val polishedChronicle: String,
     val historicalConnection: String,
     val usedCloudQuota: Boolean = false
+)
+
+data class SharedPartyPing(
+    val id: String,
+    val senderName: String,
+    val landmarkId: String,
+    val landmarkName: String,
+    val latitude: Double,
+    val longitude: Double,
+    val note: String,
+    val timestampEpochMs: Long
 )
 

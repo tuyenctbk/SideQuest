@@ -185,6 +185,7 @@ fun MainFeatureScreen(
     val smartQuotaRecoveryState by viewModel.smartQuotaRecoveryState.collectAsState()
     val isAiValueReceiptVisible by viewModel.isAiValueReceiptVisible.collectAsState()
     val aiValueReceipt by viewModel.aiValueReceipt.collectAsState()
+    val rankUpCelebration by viewModel.rankUpCelebration.collectAsState()
 
     var currentTab by rememberSaveable { mutableIntStateOf(0) }
     var showBusinessHubDialog by rememberSaveable { mutableStateOf(false) }
@@ -205,11 +206,14 @@ fun MainFeatureScreen(
     val level = profile?.level ?: 1L
     val rank = ExplorerRank.fromLevel(level)
 
+    val walkerPreferences by viewModel.walkerPreferences.collectAsState()
     SideQuestTheme(characterStyle = selectedStyle) {
         if (showOnboardingFlow) {
             OnboardingFlowScreen(
                 selectedStyle = selectedStyle,
                 onSelectStyle = { viewModel.selectCharacterStyle(it) },
+                distanceUnit = walkerPreferences.distanceUnit,
+                onSelectDistanceUnit = { viewModel.setDistanceUnit(it) },
                 onPreviewVoice = { style ->
                     viewModel.voiceNarrator.speak(
                         text = context.getString(
@@ -283,6 +287,7 @@ fun MainFeatureScreen(
         if (isAiValueReceiptVisible) {
             AiValueReceiptDialog(
                 receipt = aiValueReceipt,
+                distanceUnit = walkerPreferences.distanceUnit,
                 onDismiss = { viewModel.showAiValueReceipt(false) }
             )
         }
@@ -729,8 +734,7 @@ fun MainFeatureScreen(
                                         )
                                     }
                                     IconButton(
-                                        onClick = { viewModel.dismissBanners() },
-                                        modifier = Modifier.size(28.dp)
+                                        onClick = { viewModel.dismissBanners() }
                                     ) {
                                         Icon(
                                             imageVector = Icons.Default.Close,
@@ -751,6 +755,20 @@ fun MainFeatureScreen(
                                 onOpenRecoverySheet = { viewModel.showAiValueReceipt(true) },
                                 onDismiss = { dismissedSoftNudge = true }
                             )
+                        }
+
+                        // Explorer Rank / Level-Up Celebration Banner with Unlocked Perks
+                        AnimatedVisibility(visible = rankUpCelebration != null) {
+                            rankUpCelebration?.let { event ->
+                                ExplorerRankUpCelebrationBanner(
+                                    event = event,
+                                    onViewCodex = {
+                                        viewModel.dismissRankUpCelebration()
+                                        currentTab = 3
+                                    },
+                                    onDismiss = { viewModel.dismissRankUpCelebration() }
+                                )
+                            }
                         }
 
                         AnimatedVisibility(
@@ -777,7 +795,9 @@ fun MainFeatureScreen(
                             when (tab) {
                                 0 -> QuestMapScreen(
                                     viewModel = viewModel,
-                                    onOpenDungeonMasterChat = { currentTab = 1 }
+                                    onOpenDungeonMasterChat = { currentTab = 1 },
+                                    onOpenQuestJournal = { currentTab = 2 },
+                                    onOpenCodex = { currentTab = 3 }
                                 )
                                 1 -> DungeonMasterChatScreen(viewModel = viewModel)
                                 2 -> QuestJournalScreen(
@@ -870,8 +890,7 @@ private fun GuildBusinessPartnerModal(
                         )
                     }
                     IconButton(
-                        onClick = onDismiss,
-                        modifier = Modifier.size(36.dp)
+                        onClick = onDismiss
                     ) {
                         Icon(
                             imageVector = Icons.Default.Close,
@@ -1221,18 +1240,22 @@ private fun AudioNarratorMiniBar(
             }
 
             IconButton(
-                onClick = onStop,
-                modifier = Modifier
-                    .size(32.dp)
-                    .clip(CircleShape)
-                    .background(MidnightAbyss)
+                onClick = onStop
             ) {
-                Icon(
-                    imageVector = Icons.Default.Stop,
-                    contentDescription = stringResource(id = R.string.cd_stop_voice_narration),
-                    tint = GuildGold,
-                    modifier = Modifier.size(16.dp)
-                )
+                Box(
+                    modifier = Modifier
+                        .size(32.dp)
+                        .clip(CircleShape)
+                        .background(MidnightAbyss),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Stop,
+                        contentDescription = stringResource(id = R.string.cd_stop_voice_narration),
+                        tint = GuildGold,
+                        modifier = Modifier.size(16.dp)
+                    )
+                }
             }
         }
     }

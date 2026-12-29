@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
@@ -61,6 +62,7 @@ import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -120,6 +122,9 @@ fun ArtifactBadgeVaultComponent(
     artifacts: List<FoundArtifact>,
     badges: List<EarnedBadge>,
     currentRegionName: String,
+    adventurerName: String = "SideQuest Explorer",
+    streakDays: Int = 0,
+    lastCapturedPhoto: android.graphics.Bitmap? = null,
     onToggleFavoriteArtifact: (FoundArtifact) -> Unit,
     onUpdateArtifactNotes: (artifactId: String, notes: String) -> Unit,
     onDeleteArtifact: (artifactId: String) -> Unit,
@@ -152,6 +157,7 @@ fun ArtifactBadgeVaultComponent(
 
     var inspectedArtifact by remember { mutableStateOf<FoundArtifact?>(null) }
     var inspectedBadge by remember { mutableStateOf<EarnedBadge?>(null) }
+    var activeArtifactTrophyCard by remember { mutableStateOf<com.example.util.TrophyCardData?>(null) }
     var showCatalogDialog by rememberSaveable { mutableStateOf(false) }
 
     val totalResonance = remember(artifacts) { artifacts.sumOf { it.resonanceValue } }
@@ -203,19 +209,6 @@ fun ArtifactBadgeVaultComponent(
             totalResonance = totalResonance,
             favoriteCount = favoriteCount,
             onOpenCatalogDialog = { showCatalogDialog = true }
-        )
-
-        // 1b. Runtime AI Relic & Travelogue Art Studio (gemini-nano-banana-2.1) with Zero-Bill Eco Mode Guard
-        AiRelicArtStudioCard(
-            relicArtUiState = relicArtUiState,
-            isPaidImageApiApproved = isPaidImageApiApproved,
-            cacheHitsSaved = cacheHitsSaved,
-            onTogglePaidImageApiApproval = onTogglePaidImageApiApproval,
-            featuredArtifactName = artifacts.firstOrNull()?.name ?: "Astral Wayfarer's Compass Shard",
-            currentRegionName = currentRegionName,
-            onGenerateArt = onGenerateRelicArtwork,
-            onEditArt = onEditRelicArtwork,
-            onClearArt = onClearRelicArt
         )
 
         // 2. Collection Mode + Search + Rarity & Category Filters
@@ -332,6 +325,27 @@ fun ArtifactBadgeVaultComponent(
                 )
 
                 // Rarity & Favorites Filter Row
+                val hasActiveFilters = selectedRarity != "ALL" ||
+                    selectedCategory != "ALL" ||
+                    favoritesOnly ||
+                    searchQuery.isNotBlank()
+                val activeRarityCounts = remember(artifacts, badges, collectionTab) {
+                    val map = mutableMapOf<String, Int>()
+                    val includeArtifacts = collectionTab == 0 || collectionTab == 1
+                    val includeBadges = collectionTab == 0 || collectionTab == 2
+                    listOf("LEGENDARY", "EPIC", "RARE", "COMMON").forEach { rarity ->
+                        val aCount = if (includeArtifacts) artifacts.count { it.rarity.equals(rarity, ignoreCase = true) } else 0
+                        val bCount = if (includeBadges) badges.count { it.rarity.equals(rarity, ignoreCase = true) } else 0
+                        map[rarity] = aCount + bCount
+                    }
+                    map
+                }
+                val categoryCounts = remember(artifacts) {
+                    ArtifactCategory.entries.associate { cat ->
+                        cat.id to artifacts.count { it.category.equals(cat.id, ignoreCase = true) }
+                    }
+                }
+
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -339,6 +353,29 @@ fun ArtifactBadgeVaultComponent(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
+                    if (hasActiveFilters) {
+                        FilterChip(
+                            selected = false,
+                            onClick = {
+                                selectedRarity = "ALL"
+                                selectedCategory = "ALL"
+                                favoritesOnly = false
+                                searchQuery = ""
+                            },
+                            label = { Text(stringResource(id = R.string.vault_clear_filters_btn)) },
+                            leadingIcon = {
+                                Icon(
+                                    imageVector = Icons.Default.Clear,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(15.dp)
+                                )
+                            },
+                            modifier = Modifier
+                                .heightIn(min = 48.dp)
+                                .testTag("vault_clear_filters_chip")
+                        )
+                    }
+
                     FilterChip(
                         selected = favoritesOnly,
                         onClick = { favoritesOnly = !favoritesOnly },
@@ -347,28 +384,38 @@ fun ArtifactBadgeVaultComponent(
                             selectedContainerColor = GuildGold.copy(alpha = 0.25f),
                             selectedLabelColor = GuildGold
                         ),
-                        modifier = Modifier.testTag("vault_filter_favorites")
+                        modifier = Modifier
+                            .heightIn(min = 48.dp)
+                            .testTag("vault_filter_favorites")
                     )
 
                     listOf("ALL", "LEGENDARY", "EPIC", "RARE", "COMMON").forEach { rarity ->
                         val chipColor = vaultRarityColor(rarity)
+                        val count = if (rarity == "ALL") {
+                            when (collectionTab) {
+                                1 -> artifacts.size
+                                2 -> badges.size
+                                else -> artifacts.size + badges.size
+                            }
+                        } else {
+                            activeRarityCounts[rarity] ?: 0
+                        }
+                        val labelText = if (rarity == "ALL") {
+                            stringResource(id = R.string.vault_rarity_all)
+                        } else {
+                            "${localizedRarityLabel(rarity)} ($count)"
+                        }
                         FilterChip(
                             selected = selectedRarity == rarity,
                             onClick = { selectedRarity = rarity },
-                            label = {
-                                Text(
-                                    if (rarity == "ALL") {
-                                        stringResource(id = R.string.vault_rarity_all)
-                                    } else {
-                                        localizedRarityLabel(rarity)
-                                    }
-                                )
-                            },
+                            label = { Text(labelText) },
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = chipColor.copy(alpha = 0.22f),
                                 selectedLabelColor = chipColor
                             ),
-                            modifier = Modifier.testTag("vault_filter_rarity_${rarity.lowercase(Locale.US)}")
+                            modifier = Modifier
+                                .heightIn(min = 48.dp)
+                                .testTag("vault_filter_rarity_${rarity.lowercase(Locale.US)}")
                         )
                     }
                 }
@@ -388,13 +435,15 @@ fun ArtifactBadgeVaultComponent(
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = CyberCyan.copy(alpha = 0.2f),
                                 selectedLabelColor = CyberCyan
-                            )
+                            ),
+                            modifier = Modifier.heightIn(min = 48.dp)
                         )
                         ArtifactCategory.entries.forEach { cat ->
+                            val catCount = categoryCounts[cat.id] ?: 0
                             FilterChip(
                                 selected = selectedCategory == cat.id,
                                 onClick = { selectedCategory = cat.id },
-                                label = { Text(cat.localizedTitle()) },
+                                label = { Text("${cat.localizedTitle()} ($catCount)") },
                                 leadingIcon = {
                                     Icon(
                                         imageVector = categoryIcon(cat),
@@ -406,7 +455,9 @@ fun ArtifactBadgeVaultComponent(
                                     selectedContainerColor = CyberCyan.copy(alpha = 0.22f),
                                     selectedLabelColor = CyberCyan
                                 ),
-                                modifier = Modifier.testTag("vault_filter_cat_${cat.id.lowercase(Locale.US)}")
+                                modifier = Modifier
+                                    .heightIn(min = 48.dp)
+                                    .testTag("vault_filter_cat_${cat.id.lowercase(Locale.US)}")
                             )
                         }
                     }
@@ -526,6 +577,19 @@ fun ArtifactBadgeVaultComponent(
                 }
             }
         }
+
+        // Runtime AI Relic & Travelogue Art Studio (collapsed below collection grid for faster browsing)
+        AiRelicArtStudioCard(
+            relicArtUiState = relicArtUiState,
+            isPaidImageApiApproved = isPaidImageApiApproved,
+            cacheHitsSaved = cacheHitsSaved,
+            onTogglePaidImageApiApproval = onTogglePaidImageApiApproval,
+            featuredArtifactName = artifacts.firstOrNull()?.name ?: "Astral Wayfarer's Compass Shard",
+            currentRegionName = currentRegionName,
+            onGenerateArt = onGenerateRelicArtwork,
+            onEditArt = onEditRelicArtwork,
+            onClearArt = onClearRelicArt
+        )
     }
 
     // 5. Interactive 3D-Style Found Artifact Inspector Dialog
@@ -543,34 +607,45 @@ fun ArtifactBadgeVaultComponent(
                 onNarrateLore(liveArtifact.name, liveArtifact.loreInscription)
             },
             onShareTravelogue = {
-                val coordsText = String.format(Locale.US, "%.4f, %.4f", liveArtifact.latitude, liveArtifact.longitude)
-                val shareText = context.getString(
-                    R.string.vault_share_artifact_format,
-                    liveArtifact.name,
-                    liveArtifact.rarity,
-                    liveArtifact.originLandmark,
-                    liveArtifact.regionName,
-                    coordsText,
-                    liveArtifact.resonanceValue,
-                    liveArtifact.discoveryMethod,
-                    liveArtifact.loreInscription,
-                    liveArtifact.inspectionNotes.ifBlank { "—" }
+                val category = ArtifactCategory.fromId(liveArtifact.category)
+                val photoToEmbed = if (liveArtifact.category == ArtifactCategory.VISION_SCAN.id ||
+                    liveArtifact.artifactCode.startsWith("PHOTO_PROOF_")
+                ) {
+                    lastCapturedPhoto
+                } else {
+                    null
+                }
+                val proofLabel = when {
+                    liveArtifact.artifactCode.contains("CAMERA") -> "LIVE PHOTO PROOF"
+                    liveArtifact.artifactCode.contains("GALLERY") -> "GALLERY PROOF"
+                    liveArtifact.artifactCode.startsWith("STREAK_") -> "STREAK MILESTONE"
+                    else -> null
+                }
+                activeArtifactTrophyCard = com.example.util.TrophyCardData.ArtifactCard(
+                    name = liveArtifact.name,
+                    rarity = liveArtifact.rarity,
+                    categoryLabel = category.displayTitle,
+                    landmarkName = liveArtifact.originLandmark,
+                    regionName = liveArtifact.regionName,
+                    resonanceValue = liveArtifact.resonanceValue.toInt(),
+                    loreInscription = liveArtifact.loreInscription,
+                    photoBitmap = photoToEmbed,
+                    proofLabel = proofLabel,
+                    adventurerName = adventurerName,
+                    streakDays = streakDays
                 )
-                val sendIntent = Intent(Intent.ACTION_SEND).apply {
-                    type = "text/plain"
-                    putExtra(Intent.EXTRA_TEXT, shareText)
-                }
-                try {
-                    context.startActivity(
-                        Intent.createChooser(sendIntent, context.getString(R.string.vault_share_artifact_chooser))
-                    )
-                } catch (_: Exception) {
-                }
             },
             onDelete = {
                 onDeleteArtifact(liveArtifact.id)
                 inspectedArtifact = null
             }
+        )
+    }
+
+    activeArtifactTrophyCard?.let { cardData ->
+        TrophyCardPreviewDialog(
+            cardData = cardData,
+            onDismiss = { activeArtifactTrophyCard = null }
         )
     }
 
@@ -615,6 +690,38 @@ fun ArtifactBadgeVaultComponent(
     }
 }
 
+internal data class VaultCollectorMilestone(
+    val currentCount: Int,
+    val nextTarget: Int?,
+    val progressFraction: Float,
+    val progressPercent: Int
+)
+
+internal object VaultCollectorMilestones {
+    private val TIERS = listOf(5, 10, 20, 35, 50)
+
+    fun evaluate(totalCollected: Int): VaultCollectorMilestone {
+        val count = totalCollected.coerceAtLeast(0)
+        val next = TIERS.firstOrNull { count < it }
+        return if (next == null) {
+            VaultCollectorMilestone(
+                currentCount = count,
+                nextTarget = null,
+                progressFraction = 1f,
+                progressPercent = 100
+            )
+        } else {
+            val fraction = (count.toFloat() / next.toFloat()).coerceIn(0f, 1f)
+            VaultCollectorMilestone(
+                currentCount = count,
+                nextTarget = next,
+                progressFraction = fraction,
+                progressPercent = (fraction * 100f).toInt().coerceIn(0, 100)
+            )
+        }
+    }
+}
+
 @Composable
 private fun VaultMasterySummaryCard(
     artifacts: List<FoundArtifact>,
@@ -627,7 +734,9 @@ private fun VaultMasterySummaryCard(
     val epicCount = artifacts.count { it.rarity == "EPIC" } + badges.count { it.rarity == "EPIC" }
     val rareCount = artifacts.count { it.rarity == "RARE" } + badges.count { it.rarity == "RARE" }
     val commonCount = artifacts.count { it.rarity == "COMMON" } + badges.count { it.rarity == "COMMON" }
-    val totalItems = (artifacts.size + badges.size).coerceAtLeast(1)
+    val rawTotalItems = artifacts.size + badges.size
+    val totalItems = rawTotalItems.coerceAtLeast(1)
+    val milestone = remember(rawTotalItems) { VaultCollectorMilestones.evaluate(rawTotalItems) }
 
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -780,10 +889,43 @@ private fun VaultMasterySummaryCard(
                 }
             }
 
+            // Collection Milestone Progress Bar
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(
+                    text = if (milestone.nextTarget != null) {
+                        stringResource(
+                            id = R.string.vault_milestone_progress_format,
+                            milestone.currentCount,
+                            milestone.nextTarget,
+                            milestone.progressPercent
+                        )
+                    } else {
+                        stringResource(
+                            id = R.string.vault_milestone_max_format,
+                            milestone.currentCount
+                        )
+                    },
+                    style = MaterialTheme.typography.labelMedium,
+                    color = ArcaneEmerald,
+                    fontWeight = FontWeight.SemiBold
+                )
+                LinearProgressIndicator(
+                    progress = { milestone.progressFraction },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(8.dp)
+                        .clip(RoundedCornerShape(50))
+                        .testTag("vault_milestone_progress_bar"),
+                    color = ArcaneEmerald,
+                    trackColor = MidnightAbyss
+                )
+            }
+
             Button(
                 onClick = onOpenCatalogDialog,
                 modifier = Modifier
                     .fillMaxWidth()
+                    .heightIn(min = 48.dp)
                     .testTag("open_catalog_artifact_dialog_button"),
                 shape = RoundedCornerShape(14.dp),
                 colors = ButtonDefaults.buttonColors(
@@ -887,9 +1029,7 @@ private fun FoundArtifactGridTile(
 
                 IconButton(
                     onClick = onToggleFavorite,
-                    modifier = Modifier
-                        .size(36.dp)
-                        .testTag("favorite_artifact_${artifact.id}")
+                    modifier = Modifier.testTag("favorite_artifact_${artifact.id}")
                 ) {
                     Icon(
                         imageVector = if (artifact.isFavorite) Icons.Default.Star else Icons.Default.StarBorder,
@@ -1129,7 +1269,7 @@ private fun EarnedBadgeGridTile(
                 border = BorderStroke(1.dp, color.copy(alpha = 0.6f))
             ) {
                 Text(
-                    text = "${localizedRarityLabel(badge.rarity)} • ${badge.category}",
+                    text = "${localizedRarityLabel(badge.rarity)} • ${localizedBadgeCategoryLabel(badge.category)}",
                     style = MaterialTheme.typography.labelSmall,
                     color = color,
                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
@@ -1197,7 +1337,7 @@ private fun EarnedBadgeDetailRowCard(
             }
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "${localizedRarityLabel(badge.rarity)} • ${badge.category}",
+                    text = "${localizedRarityLabel(badge.rarity)} • ${localizedBadgeCategoryLabel(badge.category)}",
                     style = MaterialTheme.typography.labelSmall,
                     color = color
                 )
@@ -1540,7 +1680,7 @@ private fun BadgeInspectorDialog(
                     border = BorderStroke(1.dp, color)
                 ) {
                     Text(
-                        text = stringResource(id = R.string.vault_crest_format, localizedRarityLabel(badge.rarity), badge.category),
+                        text = stringResource(id = R.string.vault_crest_format, localizedRarityLabel(badge.rarity), localizedBadgeCategoryLabel(badge.category)),
                         style = MaterialTheme.typography.labelMedium,
                         color = color,
                         modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)

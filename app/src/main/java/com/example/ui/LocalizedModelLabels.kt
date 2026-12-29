@@ -5,6 +5,8 @@ import androidx.compose.ui.res.stringResource
 import com.example.R
 import com.example.model.ArtifactCategory
 import com.example.model.CharacterStyle
+import com.example.model.DmNarrationLength
+import com.example.model.DmStoryTone
 import com.example.model.ExplorerRank
 import com.example.model.LandmarkCategory
 import com.example.model.PartyRole
@@ -28,6 +30,21 @@ fun CharacterStyle.taglineRes(): Int = when (this) {
 
 @Composable
 fun CharacterStyle.localizedTagline(): String = stringResource(taglineRes())
+
+@Composable
+fun DmStoryTone.localizedTitle(): String = when (this) {
+    DmStoryTone.COZY -> stringResource(R.string.dm_tone_cozy)
+    DmStoryTone.MYSTERIOUS -> stringResource(R.string.dm_tone_mysterious)
+    DmStoryTone.EPIC -> stringResource(R.string.dm_tone_epic)
+    DmStoryTone.WITTY -> stringResource(R.string.dm_tone_witty)
+}
+
+@Composable
+fun DmNarrationLength.localizedTitle(): String = when (this) {
+    DmNarrationLength.CONCISE -> stringResource(R.string.dm_length_concise)
+    DmNarrationLength.STANDARD -> stringResource(R.string.dm_length_standard)
+    DmNarrationLength.RICH -> stringResource(R.string.dm_length_rich)
+}
 
 @Composable
 fun ExplorerRank.localizedTitle(): String = when (this) {
@@ -135,4 +152,15 @@ fun localizedRarityLabel(rarity: String): String = when (rarity.uppercase(java.u
     "RARE" -> stringResource(R.string.vault_rarity_rare)
     "COMMON" -> stringResource(R.string.vault_rarity_common)
     else -> rarity
+}
+
+@Composable
+fun localizedBadgeCategoryLabel(category: String): String = when (category.uppercase(java.util.Locale.US)) {
+    "EXPLORATION" -> stringResource(R.string.badge_cat_exploration)
+    "LANDMARK" -> stringResource(R.string.badge_cat_landmark)
+    "HERITAGE" -> stringResource(R.string.badge_cat_heritage)
+    "VISION" -> stringResource(R.string.badge_cat_vision)
+    "SUPPORTER" -> stringResource(R.string.badge_cat_supporter)
+    "FORGE" -> stringResource(R.string.badge_cat_forge)
+    else -> category
 }

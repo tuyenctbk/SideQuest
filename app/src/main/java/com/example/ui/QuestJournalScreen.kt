@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -34,8 +35,10 @@ import androidx.compose.material.icons.filled.HistoryEdu
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.Place
+import androidx.compose.material.icons.filled.Route
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.Style
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -54,6 +57,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -61,6 +65,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -98,10 +103,31 @@ fun QuestJournalScreen(
     val completedQuests by viewModel.completedQuestsState.collectAsState()
     val allQuests by viewModel.questsState.collectAsState()
     val currentRegion by viewModel.regionName.collectAsState()
+    val activeStoryState by viewModel.expeditionStoryState.collectAsState()
+    val walkingStreakState by viewModel.walkingStreakState.collectAsState()
+    val walkerPreferences by viewModel.walkerPreferences.collectAsState()
+    val savedWalkPlans by viewModel.savedWalkPlans.collectAsState()
+    val weeklyGoalsState by viewModel.weeklyGoalsState.collectAsState()
+    val dailyBountiesState by viewModel.dailyBountiesState.collectAsState()
+    val selectedStyle by viewModel.selectedStyle.collectAsState()
+    val landmarks by viewModel.landmarks.collectAsState()
+    val userCoordinates by viewModel.userCoordinates.collectAsState()
+    val profile by viewModel.profileState.collectAsState()
 
     QuestJournalContent(
         completedQuests = completedQuests,
         allQuests = allQuests,
+        activeStoryState = activeStoryState,
+        walkingStreakState = walkingStreakState,
+        weeklyGoalsState = weeklyGoalsState,
+        dailyBountiesState = dailyBountiesState,
+        distanceUnit = walkerPreferences.distanceUnit,
+        savedPlans = savedWalkPlans,
+        selectedStyle = selectedStyle,
+        availableLandmarks = landmarks,
+        baseLatitude = userCoordinates.first,
+        baseLongitude = userCoordinates.second,
+        adventurerName = profile?.displayName.orEmpty(),
         defaultLocation = currentRegion,
         onLogCompletedQuest = { name, location, summary ->
             viewModel.logCompletedQuestToJournal(
@@ -122,6 +148,15 @@ fun QuestJournalScreen(
                 loreText = context.getString(R.string.journal_chronicle_narration_format, quest.location, quest.summary)
             )
         },
+        onClaimWeeklyGoal = { goal -> viewModel.claimWeeklyGoalReward(goal) },
+        onClaimDailyBounty = { id -> viewModel.claimDailyBountyReward(id) },
+        onClaimDailyAllClear = { viewModel.claimDailyBountyAllClearBonus() },
+        onSavePlannedWalk = { plan -> viewModel.saveFavoriteWalkPlan(plan) },
+        onDeleteSavedWalk = { id -> viewModel.deleteSavedWalkPlan(id) },
+        onStartPlannedWalk = { plan ->
+            viewModel.applyCustomWalkPlan(plan)
+            onNavigateToMap()
+        },
         onNavigateToMap = onNavigateToMap,
         modifier = modifier
     )
@@ -131,22 +166,45 @@ fun QuestJournalScreen(
 fun QuestJournalContent(
     completedQuests: List<CompletedQuest>,
     allQuests: List<CompletedQuest> = completedQuests,
+    activeStoryState: com.example.model.ExpeditionStoryState = com.example.model.ExpeditionStoryState(),
+    walkingStreakState: com.example.model.WalkingStreakState = com.example.model.WalkingStreakState(),
+    weeklyGoalsState: com.example.model.WeeklyGoalsState = com.example.model.WeeklyGoalsState(),
+    dailyBountiesState: com.example.model.DailyBountiesState = com.example.model.DailyBountiesState(),
+    distanceUnit: com.example.model.DistanceUnit = com.example.model.DistanceUnit.METRIC,
+    savedPlans: List<com.example.model.SavedWalkPlan> = emptyList(),
+    selectedStyle: CharacterStyle = CharacterStyle.CYBERPUNK_SCOUT,
+    availableLandmarks: List<com.example.model.RealLandmark> = emptyList(),
+    baseLatitude: Double = 37.7955,
+    baseLongitude: Double = -122.3937,
+    adventurerName: String = "",
     defaultLocation: String = "",
     onLogCompletedQuest: (questName: String, location: String, summary: String) -> Unit = { _, _, _ -> },
     onCompleteActiveQuest: (CompletedQuest) -> Unit = {},
     onDeleteQuest: (String) -> Unit = {},
     onNarrateQuest: (CompletedQuest) -> Unit = {},
+    onClaimWeeklyGoal: (com.example.model.WeeklyGoalType) -> Unit = {},
+    onClaimDailyBounty: (String) -> Unit = {},
+    onClaimDailyAllClear: () -> Unit = {},
+    onSavePlannedWalk: (com.example.model.CustomWalkPlan) -> Unit = {},
+    onDeleteSavedWalk: (String) -> Unit = {},
+    onStartPlannedWalk: (com.example.model.CustomWalkPlan) -> Unit = {},
     onNavigateToMap: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
     val defaultQuestTitle = stringResource(id = R.string.journal_default_quest_name)
+    val defaultExplorerName = stringResource(id = R.string.journal_default_explorer)
+    val resolvedExplorerName = adventurerName.ifBlank { defaultExplorerName }
     val defaultLoc = defaultLocation.ifBlank { stringResource(id = R.string.journal_default_location) }
     val defaultSummaryText = stringResource(id = R.string.journal_default_summary)
+    var selectedJournalTab by rememberSaveable { mutableIntStateOf(0) }
     var showOnlyCompleted by rememberSaveable { mutableStateOf(true) }
     var selectedStyleFilter by rememberSaveable { mutableStateOf("ALL") }
     var searchQuery by rememberSaveable { mutableStateOf("") }
     var showLogQuestForm by rememberSaveable { mutableStateOf(false) }
+    var showStreakModal by rememberSaveable { mutableStateOf(false) }
+    var showWalkPlannerSheet by rememberSaveable { mutableStateOf(false) }
+    var activeTrophyCardData by remember { mutableStateOf<com.example.util.TrophyCardData?>(null) }
 
     var newQuestName by rememberSaveable { mutableStateOf(defaultQuestTitle) }
     var newQuestLocation by rememberSaveable(defaultLoc) { mutableStateOf(defaultLoc) }
@@ -182,6 +240,21 @@ fun QuestJournalContent(
     }
     val totalDistanceMeters = remember(completedQuests) {
         completedQuests.sumOf { it.distanceMeters }
+    }
+    val journalAnalytics = remember(completedQuests, allQuests, activeStoryState) {
+        com.example.model.JournalChronicleAnalytics.computeAnalytics(
+            completedQuests = completedQuests,
+            allQuests = allQuests,
+            activeStoryState = activeStoryState
+        )
+    }
+    val monthlyRecap = remember(completedQuests, walkingStreakState.currentStreakDays, activeStoryState, defaultLoc) {
+        com.example.model.MonthlyRecapEngine.computeCurrentMonth(
+            completedQuests = completedQuests,
+            streakDays = walkingStreakState.currentStreakDays,
+            activeStoryState = activeStoryState,
+            defaultRegion = defaultLoc
+        )
     }
 
     LazyColumn(
@@ -293,9 +366,33 @@ fun QuestJournalContent(
                         )
                         JournalMetricPill(
                             modifier = Modifier.weight(1f),
-                            value = "${totalDistanceMeters}m",
+                            value = distanceUnit.formatCompact(totalDistanceMeters),
                             label = stringResource(id = R.string.journal_distance_walked),
                             accentColor = CyberCyan
+                        )
+                    }
+
+                    OutlinedButton(
+                        onClick = { showWalkPlannerSheet = true },
+                        shape = RoundedCornerShape(14.dp),
+                        border = BorderStroke(1.dp, CyberCyan.copy(alpha = 0.7f)),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp)
+                            .testTag("journal_plan_walk_button")
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Route,
+                            contentDescription = null,
+                            tint = CyberCyan,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = stringResource(id = R.string.walk_planner_journal_btn),
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.Bold,
+                            color = CyberCyan
                         )
                     }
 
@@ -399,243 +496,393 @@ fun QuestJournalContent(
             }
         }
 
-        // 2. Search & Status/Persona Filter Bar
-        item(key = "quest_journal_filters") {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                OutlinedTextField(
-                    value = searchQuery,
-                    onValueChange = { searchQuery = it },
-                    placeholder = { Text(stringResource(id = R.string.journal_search_placeholder)) },
-                    leadingIcon = {
-                        Icon(
-                            imageVector = Icons.Default.Search,
-                            contentDescription = stringResource(id = R.string.journal_cd_search),
-                            tint = GuildGold
-                        )
-                    },
-                    trailingIcon = {
-                        if (searchQuery.isNotEmpty()) {
-                            IconButton(onClick = { searchQuery = "" }) {
+        // 1A. Streamlined 3-Tab Journal Navigation Bar (Chronicles, Goals & Stats, Saved Walks)
+        item(key = "quest_journal_section_tabs") {
+            JournalSectionTabBar(
+                selectedTab = selectedJournalTab,
+                chroniclesCount = totalCompletedCount,
+                savedWalksCount = savedPlans.size,
+                onSelectTab = { selectedJournalTab = it }
+            )
+        }
+
+        when (selectedJournalTab) {
+            // TAB 0: CHRONICLES (Search/Filter + Visual Memory Cards)
+            0 -> {
+                item(key = "quest_journal_filters") {
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        OutlinedTextField(
+                            value = searchQuery,
+                            onValueChange = { searchQuery = it },
+                            placeholder = { Text(stringResource(id = R.string.journal_search_placeholder)) },
+                            leadingIcon = {
                                 Icon(
-                                    imageVector = Icons.Default.Clear,
-                                    contentDescription = stringResource(id = R.string.journal_cd_clear_search),
-                                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+                                    imageVector = Icons.Default.Search,
+                                    contentDescription = stringResource(id = R.string.journal_cd_search),
+                                    tint = GuildGold
                                 )
-                            }
-                        }
-                    },
-                    singleLine = true,
-                    shape = RoundedCornerShape(14.dp),
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = GuildGold,
-                        unfocusedBorderColor = SlateCardSurface,
-                        focusedContainerColor = ObsidianSurface,
-                        unfocusedContainerColor = ObsidianSurface
-                    ),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("quest_journal_search_input")
-                )
-
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .horizontalScroll(rememberScrollState()),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    FilterChip(
-                        selected = showOnlyCompleted,
-                        onClick = { showOnlyCompleted = true },
-                        label = { Text(stringResource(id = R.string.journal_completed_history_format, totalCompletedCount)) },
-                        leadingIcon = {
-                            Icon(
-                                imageVector = Icons.Default.CheckCircle,
-                                contentDescription = null,
-                                modifier = Modifier.size(16.dp)
-                            )
-                        },
-                        colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = ArcaneEmerald.copy(alpha = 0.22f),
-                            selectedLabelColor = ArcaneEmerald
-                        ),
-                        modifier = Modifier.testTag("filter_completed_quests_chip")
-                    )
-
-                    FilterChip(
-                        selected = !showOnlyCompleted,
-                        onClick = { showOnlyCompleted = false },
-                        label = {
-                            Text(
-                                if (activeQuestsCount > 0) {
-                                    stringResource(id = R.string.journal_all_quests_active_format, allQuests.size, activeQuestsCount)
-                                } else {
-                                    stringResource(id = R.string.journal_all_quests_format, allQuests.size)
-                                }
-                            )
-                        },
-                        leadingIcon = {
-                            Icon(
-                                imageVector = Icons.Default.HistoryEdu,
-                                contentDescription = null,
-                                modifier = Modifier.size(16.dp)
-                            )
-                        },
-                        colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = GuildGold.copy(alpha = 0.22f),
-                            selectedLabelColor = GuildGold
-                        ),
-                        modifier = Modifier.testTag("filter_all_quests_chip")
-                    )
-
-                    FilterChip(
-                        selected = selectedStyleFilter == "ALL",
-                        onClick = { selectedStyleFilter = "ALL" },
-                        label = { Text(stringResource(id = R.string.journal_all_personas)) },
-                        colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = CyberCyan.copy(alpha = 0.22f),
-                            selectedLabelColor = CyberCyan
-                        )
-                    )
-
-                    CharacterStyle.entries.forEach { style ->
-                        FilterChip(
-                            selected = selectedStyleFilter == style.id,
-                            onClick = {
-                                selectedStyleFilter = if (selectedStyleFilter == style.id) "ALL" else style.id
                             },
-                            label = { Text(style.localizedTitle()) },
-                            colors = FilterChipDefaults.filterChipColors(
-                                selectedContainerColor = CyberCyan.copy(alpha = 0.22f),
-                                selectedLabelColor = CyberCyan
-                            )
+                            trailingIcon = {
+                                if (searchQuery.isNotEmpty()) {
+                                    IconButton(onClick = { searchQuery = "" }) {
+                                        Icon(
+                                            imageVector = Icons.Default.Clear,
+                                            contentDescription = stringResource(id = R.string.journal_cd_clear_search),
+                                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    }
+                                }
+                            },
+                            singleLine = true,
+                            shape = RoundedCornerShape(14.dp),
+                            colors = OutlinedTextFieldDefaults.colors(
+                                focusedBorderColor = GuildGold,
+                                unfocusedBorderColor = SlateCardSurface,
+                                focusedContainerColor = ObsidianSurface,
+                                unfocusedContainerColor = ObsidianSurface
+                            ),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .testTag("quest_journal_search_input")
                         )
+
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .horizontalScroll(rememberScrollState()),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            FilterChip(
+                                selected = showOnlyCompleted,
+                                onClick = { showOnlyCompleted = true },
+                                label = { Text(stringResource(id = R.string.journal_completed_history_format, totalCompletedCount)) },
+                                leadingIcon = {
+                                    Icon(
+                                        imageVector = Icons.Default.CheckCircle,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(16.dp)
+                                    )
+                                },
+                                colors = FilterChipDefaults.filterChipColors(
+                                    selectedContainerColor = ArcaneEmerald.copy(alpha = 0.22f),
+                                    selectedLabelColor = ArcaneEmerald
+                                ),
+                                modifier = Modifier.testTag("filter_completed_quests_chip")
+                            )
+
+                            FilterChip(
+                                selected = !showOnlyCompleted,
+                                onClick = { showOnlyCompleted = false },
+                                label = {
+                                    Text(
+                                        if (activeQuestsCount > 0) {
+                                            stringResource(id = R.string.journal_all_quests_active_format, allQuests.size, activeQuestsCount)
+                                        } else {
+                                            stringResource(id = R.string.journal_all_quests_format, allQuests.size)
+                                        }
+                                    )
+                                },
+                                leadingIcon = {
+                                    Icon(
+                                        imageVector = Icons.Default.HistoryEdu,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(16.dp)
+                                    )
+                                },
+                                colors = FilterChipDefaults.filterChipColors(
+                                    selectedContainerColor = GuildGold.copy(alpha = 0.22f),
+                                    selectedLabelColor = GuildGold
+                                ),
+                                modifier = Modifier.testTag("filter_all_quests_chip")
+                            )
+
+                            FilterChip(
+                                selected = selectedStyleFilter == "ALL",
+                                onClick = { selectedStyleFilter = "ALL" },
+                                label = { Text(stringResource(id = R.string.journal_all_personas)) },
+                                colors = FilterChipDefaults.filterChipColors(
+                                    selectedContainerColor = CyberCyan.copy(alpha = 0.22f),
+                                    selectedLabelColor = CyberCyan
+                                )
+                            )
+
+                            CharacterStyle.entries.forEach { style ->
+                                FilterChip(
+                                    selected = selectedStyleFilter == style.id,
+                                    onClick = {
+                                        selectedStyleFilter = if (selectedStyleFilter == style.id) "ALL" else style.id
+                                    },
+                                    label = { Text(style.localizedTitle()) },
+                                    colors = FilterChipDefaults.filterChipColors(
+                                        selectedContainerColor = CyberCyan.copy(alpha = 0.22f),
+                                        selectedLabelColor = CyberCyan
+                                    )
+                                )
+                            }
+                        }
                     }
                 }
-            }
-        }
 
-        // 3. Quest Journal List Items (Quest Name, Location, Date Completed)
-        if (filteredQuests.isEmpty()) {
-            item(key = "quest_journal_empty_state") {
-                Card(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("quest_journal_empty_card"),
-                    shape = RoundedCornerShape(18.dp),
-                    colors = CardDefaults.cardColors(containerColor = ObsidianSurface),
-                    border = BorderStroke(1.dp, SlateCardSurface)
-                ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(24.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.HistoryEdu,
-                            contentDescription = null,
-                            tint = GuildGold,
-                            modifier = Modifier.size(40.dp)
-                        )
-                        Text(
-                            text = stringResource(
-                                id = if (searchQuery.isNotBlank()) R.string.journal_empty_search_title else R.string.journal_empty_completed_title
-                            ),
-                            style = MaterialTheme.typography.titleLarge,
-                            color = Color.White,
-                            textAlign = TextAlign.Center
-                        )
-                        Text(
-                            text = stringResource(
-                                id = if (searchQuery.isNotBlank()) R.string.journal_empty_search_desc else R.string.journal_empty_completed_desc
-                            ),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            textAlign = TextAlign.Center
-                        )
-                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                            OutlinedButton(
-                                onClick = { showLogQuestForm = true },
-                                shape = RoundedCornerShape(12.dp),
-                                border = BorderStroke(1.dp, GuildGold)
-                            ) {
-                                Text(stringResource(id = R.string.journal_log_completed_btn), color = GuildGold)
-                            }
-                            Button(
-                                onClick = onNavigateToMap,
-                                shape = RoundedCornerShape(12.dp),
-                                colors = ButtonDefaults.buttonColors(
-                                    containerColor = CyberCyan,
-                                    contentColor = MidnightAbyss
-                                )
+                if (filteredQuests.isEmpty()) {
+                    item(key = "quest_journal_empty_state") {
+                        Card(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .testTag("quest_journal_empty_card"),
+                            shape = RoundedCornerShape(18.dp),
+                            colors = CardDefaults.cardColors(containerColor = ObsidianSurface),
+                            border = BorderStroke(1.dp, SlateCardSurface)
+                        ) {
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(24.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.spacedBy(10.dp)
                             ) {
                                 Icon(
-                                    imageVector = Icons.Default.Map,
+                                    imageVector = Icons.Default.HistoryEdu,
                                     contentDescription = null,
-                                    modifier = Modifier.size(16.dp)
+                                    tint = GuildGold,
+                                    modifier = Modifier.size(40.dp)
                                 )
-                                Spacer(modifier = Modifier.width(6.dp))
-                                Text(stringResource(id = R.string.journal_explore_map_btn))
+                                Text(
+                                    text = stringResource(
+                                        id = if (searchQuery.isNotBlank()) R.string.journal_empty_search_title else R.string.journal_empty_completed_title
+                                    ),
+                                    style = MaterialTheme.typography.titleLarge,
+                                    color = Color.White,
+                                    textAlign = TextAlign.Center
+                                )
+                                Text(
+                                    text = stringResource(
+                                        id = if (searchQuery.isNotBlank()) R.string.journal_empty_search_desc else R.string.journal_empty_completed_desc
+                                    ),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    textAlign = TextAlign.Center
+                                )
+                                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                    OutlinedButton(
+                                        onClick = { showLogQuestForm = true },
+                                        shape = RoundedCornerShape(12.dp),
+                                        border = BorderStroke(1.dp, GuildGold)
+                                    ) {
+                                        Text(stringResource(id = R.string.journal_log_completed_btn), color = GuildGold)
+                                    }
+                                    Button(
+                                        onClick = onNavigateToMap,
+                                        shape = RoundedCornerShape(12.dp),
+                                        colors = ButtonDefaults.buttonColors(
+                                            containerColor = CyberCyan,
+                                            contentColor = MidnightAbyss
+                                        )
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Default.Map,
+                                            contentDescription = null,
+                                            modifier = Modifier.size(16.dp)
+                                        )
+                                        Spacer(modifier = Modifier.width(6.dp))
+                                        Text(stringResource(id = R.string.journal_explore_map_btn))
+                                    }
+                                }
                             }
                         }
                     }
+                } else {
+                    items(
+                        items = filteredQuests,
+                        key = { quest -> quest.id.ifBlank { "${quest.title}_${quest.regionName}" } }
+                    ) { quest ->
+                        QuestJournalEntryCard(
+                            quest = quest,
+                            distanceUnit = distanceUnit,
+                            onNarrateQuest = { onNarrateQuest(quest) },
+                            onOpenTrophyCard = {
+                                val persona = CharacterStyle.fromId(quest.characterStyle)
+                                activeTrophyCardData = com.example.util.TrophyCardData.ExpeditionCard(
+                                    title = quest.questName,
+                                    regionName = quest.location,
+                                    styleTitle = persona.title,
+                                    xpEarned = quest.xpEarned,
+                                    distanceMeters = quest.distanceMeters,
+                                    stopsCount = quest.landmarksCount.toInt().coerceAtLeast(1),
+                                    summary = quest.summary,
+                                    stopsSummary = quest.stopsSummary,
+                                    endingTrait = com.example.model.JournalChronicleAnalytics.extractStoryEndingTrait(quest.summary),
+                                    adventurerName = adventurerName,
+                                    streakDays = walkingStreakState.currentStreakDays
+                                )
+                            },
+                            onShareQuest = {
+                                val formattedDate = formatQuestCompletionDate(
+                                    timestamp = quest.completedAt,
+                                    justNowLabel = context.getString(R.string.journal_synced_just_now),
+                                    recentlyLabel = context.getString(R.string.journal_completed_recently)
+                                )
+                                val waypointsText = quest.stopsSummary.joinToString(" → ").ifBlank { "—" }
+                                val shareBody = context.getString(
+                                    R.string.journal_share_body_text_format,
+                                    quest.questName,
+                                    quest.location,
+                                    formattedDate,
+                                    quest.xpEarned,
+                                    distanceUnit.formatShort(quest.distanceMeters),
+                                    quest.completedStops,
+                                    quest.landmarksCount,
+                                    waypointsText,
+                                    quest.summary
+                                )
+                                val sendIntent = Intent(Intent.ACTION_SEND).apply {
+                                    type = "text/plain"
+                                    putExtra(Intent.EXTRA_TEXT, shareBody)
+                                }
+                                try {
+                                    context.startActivity(
+                                        Intent.createChooser(sendIntent, context.getString(R.string.journal_share_chooser))
+                                    )
+                                } catch (_: Exception) {
+                                }
+                            },
+                            onCompleteActiveQuest = { onCompleteActiveQuest(quest) },
+                            onDeleteQuest = {
+                                if (quest.id.isNotBlank()) {
+                                    onDeleteQuest(quest.id)
+                                }
+                            }
+                        )
+                    }
                 }
             }
-        } else {
-            items(
-                items = filteredQuests,
-                key = { quest -> quest.id.ifBlank { "${quest.title}_${quest.regionName}" } }
-            ) { quest ->
-                QuestJournalEntryCard(
-                    quest = quest,
-                    onNarrateQuest = { onNarrateQuest(quest) },
-                    onShareQuest = {
-                        val formattedDate = formatQuestCompletionDate(
-                            timestamp = quest.completedAt,
-                            justNowLabel = context.getString(R.string.journal_synced_just_now),
-                            recentlyLabel = context.getString(R.string.journal_completed_recently)
-                        )
-                        val waypointsText = quest.stopsSummary.joinToString(" → ").ifBlank { "—" }
-                        val shareBody = context.getString(
-                            R.string.journal_share_body_format,
-                            quest.questName,
-                            quest.location,
-                            formattedDate,
-                            quest.xpEarned,
-                            quest.distanceMeters,
-                            quest.completedStops,
-                            quest.landmarksCount,
-                            waypointsText,
-                            quest.summary
-                        )
-                        val sendIntent = Intent(Intent.ACTION_SEND).apply {
-                            type = "text/plain"
-                            putExtra(Intent.EXTRA_TEXT, shareBody)
-                        }
-                        try {
-                            context.startActivity(
-                                Intent.createChooser(sendIntent, context.getString(R.string.journal_share_chooser))
+
+            // TAB 1: GOALS & STATS (Monthly Recap Trophy Card + Streak + Weekly Goals + Visual Analytics)
+            1 -> {
+                item(key = "quest_journal_monthly_recap") {
+                    MonthlyWalkingRecapCard(
+                        recap = monthlyRecap,
+                        distanceUnit = distanceUnit,
+                        onOpenTrophyCard = {
+                            activeTrophyCardData = com.example.util.TrophyCardData.MonthlyRecapCard(
+                                monthLabel = monthlyRecap.monthLabel,
+                                walksCompleted = monthlyRecap.walksCompleted,
+                                distanceFormatted = distanceUnit.formatCompact(monthlyRecap.totalDistanceMeters),
+                                totalXpEarned = monthlyRecap.totalXpEarned,
+                                stopsCleared = monthlyRecap.stopsCleared,
+                                uniqueRegions = monthlyRecap.uniqueRegions,
+                                topRegion = monthlyRecap.topRegion,
+                                dominantTrait = monthlyRecap.dominantTrait,
+                                highlights = monthlyRecap.highlights,
+                                adventurerName = resolvedExplorerName,
+                                streakDays = walkingStreakState.currentStreakDays
                             )
-                        } catch (_: Exception) {
                         }
-                    },
-                    onCompleteActiveQuest = { onCompleteActiveQuest(quest) },
-                    onDeleteQuest = {
-                        if (quest.id.isNotBlank()) {
-                            onDeleteQuest(quest.id)
-                        }
+                    )
+                }
+
+                item(key = "quest_journal_streak") {
+                    WalkingStreakSummaryCard(
+                        streakState = walkingStreakState,
+                        onOpenDetails = { showStreakModal = true }
+                    )
+                }
+
+                item(key = "quest_journal_daily_bounties") {
+                    DailyBountiesCard(
+                        state = dailyBountiesState,
+                        streakDays = walkingStreakState.currentStreakDays,
+                        distanceUnit = distanceUnit,
+                        onClaimChallenge = onClaimDailyBounty,
+                        onClaimAllClearBonus = onClaimDailyAllClear
+                    )
+                }
+
+                item(key = "quest_journal_weekly_goals") {
+                    WeeklyGoalsCard(
+                        state = weeklyGoalsState,
+                        distanceUnit = distanceUnit,
+                        onClaimGoalReward = onClaimWeeklyGoal
+                    )
+                }
+
+                item(key = "quest_journal_analytics") {
+                    JournalVisualStatsDashboard(
+                        analytics = journalAnalytics,
+                        distanceUnit = distanceUnit
+                    )
+                }
+            }
+
+            // TAB 2: SAVED WALKS (Reusable Planned Routes + Quick Replay)
+            else -> {
+                if (savedPlans.isEmpty()) {
+                    item(key = "quest_journal_saved_walks_empty") {
+                        SavedWalksEmptyCard(
+                            onOpenWalkPlanner = { showWalkPlannerSheet = true }
+                        )
                     }
-                )
+                } else {
+                    items(
+                        items = savedPlans,
+                        key = { plan -> "saved_walk_${plan.id}" }
+                    ) { plan ->
+                        SavedWalkMemoryCard(
+                            plan = plan,
+                            distanceUnit = distanceUnit,
+                            onReplayWalk = {
+                                val customPlan = plan.toCustomPlan(
+                                    style = selectedStyle,
+                                    baseLatitude = baseLatitude,
+                                    baseLongitude = baseLongitude,
+                                    availableLandmarks = availableLandmarks
+                                )
+                                onStartPlannedWalk(customPlan)
+                            },
+                            onDeleteWalk = { onDeleteSavedWalk(plan.id) }
+                        )
+                    }
+                }
             }
         }
+    }
+
+    if (showStreakModal) {
+        WalkingStreakModalSheet(
+            streakState = walkingStreakState,
+            onDismiss = { showStreakModal = false }
+        )
+    }
+
+    if (showWalkPlannerSheet) {
+        WalkPlannerModalSheet(
+            regionName = defaultLoc,
+            baseLatitude = baseLatitude,
+            baseLongitude = baseLongitude,
+            style = selectedStyle,
+            availableLandmarks = availableLandmarks,
+            distanceUnit = distanceUnit,
+            savedPlans = savedPlans,
+            onSavePlan = onSavePlannedWalk,
+            onDeleteSavedPlan = onDeleteSavedWalk,
+            onStartPlannedWalk = onStartPlannedWalk,
+            onDismiss = { showWalkPlannerSheet = false }
+        )
+    }
+
+    activeTrophyCardData?.let { cardData ->
+        TrophyCardPreviewDialog(
+            cardData = cardData,
+            onDismiss = { activeTrophyCardData = null }
+        )
     }
 }
 
 @Composable
 fun QuestJournalEntryCard(
     quest: CompletedQuest,
+    distanceUnit: com.example.model.DistanceUnit = com.example.model.DistanceUnit.METRIC,
     onNarrateQuest: () -> Unit = {},
+    onOpenTrophyCard: () -> Unit = {},
     onShareQuest: () -> Unit = {},
     onCompleteActiveQuest: () -> Unit = {},
     onDeleteQuest: () -> Unit = {}
@@ -658,10 +905,22 @@ fun QuestJournalEntryCard(
         colors = CardDefaults.cardColors(containerColor = ObsidianSurface),
         border = BorderStroke(1.dp, statusAccent.copy(alpha = 0.5f))
     ) {
-        Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
+        Column(modifier = Modifier.fillMaxWidth()) {
+            // Visual memory card header accent strip
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(5.dp)
+                    .background(
+                        Brush.horizontalGradient(
+                            colors = listOf(statusAccent, CyberCyan.copy(alpha = 0.7f), GuildGold.copy(alpha = 0.35f))
+                        )
+                    )
+            )
+            Column(
+                modifier = Modifier.padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
             // Top Row: Status Badge + Persona Archetype + XP & Distance
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -733,14 +992,27 @@ fun QuestJournalEntryCard(
                 )
             }
 
-            // 1. QUEST NAME (Title)
-            Text(
-                text = quest.questName.ifBlank { stringResource(id = R.string.journal_untitled_quest) },
-                style = MaterialTheme.typography.titleLarge,
-                color = Color.White,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.testTag("quest_journal_item_name_$safeTagSuffix")
-            )
+            // 1. QUEST NAME (Title) + Branching Story Ending Pill
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = quest.questName.ifBlank { stringResource(id = R.string.journal_untitled_quest) },
+                    style = MaterialTheme.typography.titleLarge,
+                    color = Color.White,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier
+                        .weight(1f)
+                        .testTag("quest_journal_item_name_$safeTagSuffix")
+                )
+                val endingTrait = com.example.model.JournalChronicleAnalytics.extractStoryEndingTrait(quest.summary)
+                if (endingTrait != null) {
+                    Spacer(modifier = Modifier.width(8.dp))
+                    StoryTraitPill(trait = endingTrait)
+                }
+            }
 
             // 2. LOCATION & 3. DATE COMPLETED Metadata Box
             Surface(
@@ -828,12 +1100,7 @@ fun QuestJournalEntryCard(
                                 modifier = Modifier.size(16.dp)
                             )
                             Text(
-                                text = stringResource(
-                                    id = R.string.journal_distance_stops_format,
-                                    quest.distanceMeters,
-                                    quest.completedStops,
-                                    quest.landmarksCount
-                                ),
+                                text = "${distanceUnit.formatCompact(quest.distanceMeters)} • ${quest.completedStops}/${quest.landmarksCount}",
                                 style = MaterialTheme.typography.labelMedium,
                                 color = ArcaneEmerald
                             )
@@ -929,6 +1196,17 @@ fun QuestJournalEntryCard(
 
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     IconButton(
+                        onClick = onOpenTrophyCard,
+                        modifier = Modifier.testTag("quest_journal_trophy_card_$safeTagSuffix")
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Style,
+                            contentDescription = stringResource(id = R.string.trophy_create_card_btn),
+                            tint = GuildGold,
+                            modifier = Modifier.size(18.dp)
+                        )
+                    }
+                    IconButton(
                         onClick = onShareQuest,
                         modifier = Modifier.testTag("quest_journal_share_$safeTagSuffix")
                     ) {
@@ -954,6 +1232,7 @@ fun QuestJournalEntryCard(
                     }
                 }
             }
+        }
         }
     }
 }

@@ -1,472 +1,565 @@
 language,language_name,app_name,short_description,full_description
-en-US,English (United States),SideQuest: Audio RPG Walks,Turn outdoor walks into an interactive audio RPG with AI Dungeon Master lore.,"Step outside and transform your everyday neighborhood stroll into an epic adventure. SideQuest turns real-world parks, historical monuments, architectural plaques, and local coffee shops into living RPG waypoints narrated by your personal AI Dungeon Master.
+en-US,English (United States),SideQuest: No-Ads Audio RPG,Turn daily walks into a no-ads audio RPG with AI Dungeon Master lore and GPS.,"Step outside and transform your everyday neighborhood walk into an interactive audio adventure. SideQuest turns real-world parks, monuments, historical plaques, and local coffee shops into living RPG waypoints narrated by your personal AI Dungeon Master.
 
-EXPLORE REAL-WORLD PLACES
-Using live GPS and global OpenStreetMap data, SideQuest anchors fantasy and historical encounters to actual places around you. Discover hidden gems, plaques, and landmarks in your neighborhood or explore preset cultural capitals like San Francisco, Kyoto, London, and New York.
+Explore Real-World Places
+Using live GPS and OpenStreetMap data, SideQuest anchors fantasy and historical encounters to real locations around you. Discover hidden landmarks nearby or scout cultural capitals like San Francisco, Kyoto, London, and New York with smart category quick-filters.
 
-CHOOSE YOUR DUNGEON MASTER PERSONA
-Customize the tone and flavor of your expedition with distinct narrator voices:
-• Cyberpunk Scout: High-tech signal interception and neon district recon.
-• Victorian Historian: Elegant academic curiosity, archival chronicles, and brass plaque rubbings.
-• Arcane Cartographer: Ley-line alignments, sacred geometry, and mythical flora.
-• Noir Detective: Gritty urban casefiles, rain-slicked alleyways, and midnight investigations.
+Narrator Personas, Story Tones, and Voice Previews
+Pick your narrator archetype and fine-tune every walk:
+• Personas: Cyberpunk Scout, Victorian Historian, Arcane Cartographer, and Noir Detective.
+• Story Tone Presets: Switch anytime between Cozy, Mysterious, Epic, and Witty narration.
+• Narration Length & Voice Preview: Choose Brief, Standard, or Rich briefings with one-tap audio tone previews.
 
-HANDS-FREE POCKET DUNGEON MASTER
-Keep your device safely in your pocket. Hands-free proximity detection delivers spatial audio briefings and narrator lore cues as you walk toward each landmark.
+Pocket Walk and Voice Guide
+Keep your phone comfortably in your pocket. Proximity cues, spoken turn guidance, live walking ETA, real-time pace tracking, and thoughtful cafe or park break reminders keep your eyes on the world around you.
 
-GEMINI MULTIMODAL VISION & CIPHER RIDDLES
-• Optical Plaque Scanner: Snap or upload a photo of any landmark plaque to verify historical facts and mint custom Epic Chronicles.
-• Cipher Duels: Test your intellect against 3-option AI riddles tied to real-world monuments.
-• Fact Dossiers: Synthesize deep architectural lore and verified heritage details.
+Daily Bounties and District Mastery
+Stay motivated with rotating daily micro-quests, timed walking challenges, and streak XP bonuses. Level up your neighborhood exploration percentage and climb District Ranks from Pathfinder to Vanguard.
 
-CLOUD QUEST JOURNAL & ARTIFACT VAULT
-Log your walks automatically with Google Cloud Firestore. Track your completed quests, distance traveled, and earned badges. Collect relics, forge legendary items in the Alchemy Forge, and inspect detailed field rubbings.
+Gemini Vision Plaque Scanner and Riddles
+• Optical Plaque Scanner: Capture or pick a landmark photo via the zero-permission Photo Picker to verify heritage facts and mint Epic Chronicles.
+• Cipher Duels & Dossiers: Solve 3-option historical riddles and unlock architectural lore.
 
-HEALTH & WALKING MILESTONES
-Gamify your daily fitness routine with walking cadence goals, daily kilometer streaks, and neighborhood explorer leaderboards.
+Cloud Quest Journal, Hero Stats, and Alchemy Forge
+Sync walks, badges, Hero Stats, and crafted relics in Google Cloud Firestore across phones, tablets, and Android TV. Built privacy-first with zero ads and zero third-party tracking."
+es-419,Spanish (Latin America),SideQuest: RPG Audio Sin Pub,Convierte caminatas en un RPG de audio sin anuncios con GPS y narrador IA.,"Sal a caminar y transforma cada paseo diario en una aventura de rol interactiva. SideQuest convierte parques reales, monumentos, placas históricas y cafeterías en puntos RPG narrados por tu propio Dungeon Master con inteligencia artificial.
 
-100% AD-FREE & PRIVACY-FIRST
-No intrusive banner ads, no pop-up interruptions, and zero tracking SDKs. Experience pure outdoor immersion with total control over your data."
-es-419,Spanish (Latin America),SideQuest: Audio RPG y Paseo,Convierte caminatas en un RPG de audio con un Dungeon Master inteligente.,"Sal a caminar y transforma cada paseo en una emocionante aventura de rol. SideQuest convierte parques reales, placas históricas, monumentos y cafeterías en nodos interactivos narrados por tu propio Dungeon Master con inteligencia artificial.
+Explora Lugares Reales con GPS
+Con GPS en vivo y OpenStreetMap, SideQuest conecta historias fantásticas e históricas con sitios reales de tu barrio o ciudades como Kioto, Londres, Nueva York y San Francisco mediante filtros rápidos por categoría.
 
-EXPLORA LUGARES DEL MUNDO REAL
-Mediante GPS y OpenStreetMap, SideQuest ancla encuentros fantásticos e históricos a lugares verdaderos a tu alrededor. Descubre joyas ocultas en tu ciudad o recorre capitales culturales como Kioto, Londres, Nueva York y San Francisco.
+Personajes, Tonos de Historia y Vista Previa de Voz
+Personaliza cada caminata al instante:
+• Personajes: Explorador Cyberpunk, Historiador Victoriano, Cartógrafo Arcano y Detective Noir.
+• Tonos Narrativos: Cambia entre Acogedor, Misterioso, Épico o Ingenioso.
+• Duración y Muestra de Voz: Elige narración Breve, Estándar o Detallada con prueba de audio en un toque.
 
-ELIGE TU PERSONAJE NARRADOR
-Personaliza tu expedición con arquetipos únicos:
-• Explorador Cyberpunk: Reconocimiento táctico e intercepción de señales.
-• Historiador Victoriano: Curiosidad académica, archivos y placas de bronce.
-• Cartógrafo Arcano: Líneas místicas, gemas sagradas y botánica oculta.
-• Detective Noir: Archivos urbanos, misterios nocturnos y deducciones.
+Modo Bolsillo Manos Libres y Guía por Voz
+Guarda el teléfono en el bolsillo y recibe indicaciones habladas de giro, tiempo estimado en vivo, ritmo de caminata y recordatorios de descanso en parques o cafés.
 
-MODO BOLSILLO MANOS LIBRES
-Guarda tu teléfono en el bolsillo. La detección de proximidad te ofrece narración por voz mientras te acercas a cada punto de interés sin mirar la pantalla.
+Misiones Diarias y Maestría de Distrito
+Completa desafíos diarios con rachas de XP, aumenta tu porcentaje de exploración urbana y sube de rango de distrito.
 
-ESCÁNER VISUAL Y ACERTIJOS
-• Escáner Multimodal: Fotografía placas y monumentos para verificar datos históricos y forjar reliquias épicas.
-• Duelos de Acertijos: Resuelve enigmas de 3 opciones sobre la historia local.
-• Dossier de Hechos: Aprende arquitectura e historia verificada.
+Escáner Visual, Acertijos y Forja Alquímica
+Verifica placas con la cámara o el selector seguro de fotos, resuelve enigmas de 3 opciones, forja reliquias y sincroniza tu diario y estadísticas en Cloud Firestore, también en Android TV. Experiencia 100% libre de anuncios y enfocada en tu privacidad."
+es-ES,Spanish (Spain),SideQuest: RPG Paseo Sin Pub,Paseos diarios convertidos en RPG de audio sin anuncios con GPS y guía por voz.,"Convierte tus caminatas urbanas en una aventura interactiva por voz. SideQuest transforma parques, monumentos y cafeterías locales en escenarios de rol narrados por un Dungeon Master con IA.
 
-DIARIO DE MISIONES EN LA NUBE
-Guarda tus caminatas en Cloud Firestore. Consulta misiones completadas, insignias ganadas y distancia recorrida. Colecciona artefactos y forja ítems legendarios en la Forja Alquímica.
+Explora tu Entorno Real
+Con GPS y datos abiertos de OpenStreetMap, descubre placas conmemorativas, fuentes y monumentos con filtros rápidos en cualquier ciudad del mundo.
 
-100% SIN ANUNCIOS Y PRIVACIDAD TOTAL
-Sin anuncios invasivos ni ventas de datos. Disfruta de una experiencia inmersiva y saludable al aire libre."
-es-ES,Spanish (Spain),SideQuest: Audio RPG de Paseo,Convierte tus paseos diarios en un juego de rol con narración por voz.,"Convierte tus caminatas urbanas en una aventura interactiva. SideQuest transforma parques, monumentos y cafeterías locales en escenarios de rol narrados por un Dungeon Master con IA.
+Voces, Tonos y Duración Personalizable
+• Arquetipos: Explorador Cyberpunk, Historiador Victoriano, Cartógrafo Arcano y Detective Noir.
+• Tonos de Relato: Alterna entre Acogedor, Misterioso, Épico e Ingenioso con vista previa de voz en un toque.
+• Longitud de Narración: Selecciona guiones Breves, Estándares o Extensos.
 
-EXPLORA TU ENTORNO REAL
-Con GPS y datos abiertos de OpenStreetMap, descubre placas conmemorativas, fuentes y monumentos mientras completas rutas turísticas y culturales en cualquier ciudad del mundo.
+Guía de Voz en Bolsillo y Ritmo en Vivo
+Camina con las manos libres: escucha giros por voz, ETA en directo, control de ritmo y sugerencias de pausa en cafeterías o parques cercanos.
 
-VOCES Y ARQUETIPOS DE NARRACIÓN
-• Explorador Cyberpunk: Escaneo de señales y distritos tecnológicos.
-• Historiador Victoriano: Crónicas de archivo e inscripciones históricas.
-• Cartógrafo Arcano: Rutas místicas y armonía natural.
-• Detective Noir: Investigación callejera y relatos de suspense.
+Desafíos Diarios y Dominio de Distritos
+Supera encargos diarios por tiempo, mantén tu racha de XP y mejora tu rango de exploración en cada barrio.
 
-MODO MANOS LIBRES
-Guarda el dispositivo en el bolsillo: el sistema reproduce alertas de audio espaciales según te aproximas a cada hito del camino.
+Escáner de Placas, Forja y Android TV
+Certifica placas con Gemini Vision, resuelve acertijos históricos, forja reliquias y sincroniza tu diario en Cloud Firestore en móvil, tableta y Android TV, sin publicidad ni rastreadores."
+fr-FR,French (France),SideQuest: RPG Audio Sans Pub,Transformez vos marches en RPG audio sans pub avec GPS et Maître du Jeu IA.,"Transformez chaque promenade en une quête audio immersive. SideQuest métamorphose les parcs, monuments, plaques historiques et cafés de votre quartier en étapes RPG guidées par votre Maître du Jeu IA.
 
-ESCÁNER DE PLACAS Y DESAFÍOS
-Verifica placas conmemorativas con la cámara y resuelve acertijos interactivos sobre el patrimonio cultural.
+Exploration Géolocalisée OpenStreetMap
+Grâce au GPS en direct et aux filtres intelligents, découvrez l'histoire secrète des lieux autour de vous ou explorez Paris, Londres, Tokyo et San Francisco.
 
-DIARIO DE VIAJE EN LA NUBE
-Tus rutas completadas se guardan en la nube para que sigas tu progreso, insignias y kilómetros recorridos.
+Archétypes, Tons Narratifs et Aperçu Vocal
+• Archétypes : Éclaireur Cyberpunk, Historien Victorien, Cartographe Arcane, Détective Noir.
+• Tons de Récit : Passez librement de Chaleureux à Mystérieux, Épique ou Spirituel.
+• Longueur & Écoute : Réglez la narration (Courte, Standard, Riche) avec aperçu vocal instantané.
 
-SIN PUBLICIDAD MOLESTA
-Experiencia limpia, sin anuncios emergentes y con total respeto por tu privacidad."
-fr-FR,French (France),SideQuest: Audio RPG Réel,Transformez vos marches en RPG audio immersif avec un Maître du Jeu IA.,"Transformez chaque promenade en une quête captivante. SideQuest métamorphose les parcs, monuments historiques et cafés de votre quartier en aventures audio interactives guidées par votre Maître du Jeu IA.
+Mode Poche Mains Libres et Guide Vocal
+Gardez le téléphone en poche avec guidage vocal, heure d'arrivée estimée, suivi d'allure et rappels de pause près d'un parc ou d'un café.
 
-EXPLORATION ANCRÉE DANS LE MONDE RÉEL
-Grâce au GPS et aux données cartographiques d'OpenStreetMap, découvrez l'histoire secrète des lieux qui vous entourent. Parcourez votre ville ou explorez des sentiers légendaires à Paris, Londres, Tokyo ou San Francisco.
+Primes Quotidiennes et Maîtrise de Quartier
+Relevez des défis chronométrés, cumulez des séries d'XP et gravissez les rangs d'exploration de chaque district.
 
-ARCHÉTYPES DE NARRATEURS PERSONNALISÉS
-• Éclaireur Cyberpunk : Interception de signaux et reconnaissance urbaine.
-• Historien Victorien : Archives savantes et déchiffrage de plaques de bronze.
-• Cartographe Arcane : Alignements telluriques et curiosités botaniques.
-• Détective Noir : Mystères nocturnes et enquêtes de terrain.
+Vision Gemini, Forge et Android TV
+Scannez des plaques via le sélecteur photo sécurisé, résolvez des énigmes, forgez des reliques et retrouvez votre journal dans Cloud Firestore sur mobile et Android TV, sans aucune publicité."
+de-DE,German (Germany),SideQuest: Audio RPG Werbefrei,"Spaziergänge als werbefreies Audio-RPG mit GPS, KI-Erzähler und Sprachführung.","Mach jeden Spaziergang zu einem lebendigen Hörspiel-Abenteuer. SideQuest verwandelt reale Parks, Denkmäler, Gedenktafeln und Cafés in interaktive RPG-Wegpunkte mit deinem KI-Dungeon-Master.
 
-MODE MAÎTRE DU JEU EN POCHE (MAINS LIBRES)
-Laissez votre téléphone dans votre poche : le guidage par proximité sonore vous avertit lorsque vous approchez d'une étape clé.
+Echte Orte per GPS Entdecken
+Verknüpfe mithilfe von Live-GPS und OpenStreetMap spannende Geschichten mit Schauplätzen direkt vor deiner Tür oder in Kulturstädten wie Berlin, London, Tokio und New York.
 
-VISION MULTIMODALE ET ÉNIGMES HISTORIQUES
-Prenez en photo plaques et sculptures pour en certifier l'histoire et résoudre des énigmes culturelles interactives.
+Erzähler, Tonarten und Sprachvorschau
+• Archetypen: Cyberpunk-Scout, Viktorianischer Historiker, Arkaner Kartograf, Noir-Detektiv.
+• Erzählton-Presets: Wechsle jederzeit zwischen Gemütlich, Geheimnisvoll, Episch und Geistreich.
+• Erzählumfang & Hörprobe: Wähle Kurz, Standard oder Ausführlich inklusive direkter Stimmvorschau.
 
-JOURNAL DE QUÊTES CLOUD
-Enregistrez vos trajets, récompenses, reliques et badges d'exploration en toute sécurité dans Google Cloud Firestore.
+Freihändiger Taschenmodus & Sprachguide
+Lass das Smartphone in der Tasche: Akustische Abbiegehinweise, Live-Ankunftszeit, Tempo-Tracker und Pausenempfehlungen an nahen Cafés begleiten dich.
 
-100% SANS PUBLICITÉ ET RESPECTUEUX
-Aucune bannière publicitaire ni suivi abusif. Une expérience saine, ludique et culturelle pour la marche quotidienne."
-de-DE,German (Germany),SideQuest: Audio RPG Wege,Verwandle Spaziergänge in ein interaktives Audio-RPG mit KI-Spielleiter.,"Mach jeden Schritt vor die Tür zu einem Abenteuer. SideQuest verwandelt reale Parks, historische Gedenktafeln, Denkmäler und Cafés in interaktive RPG-Wegpunkte, erzählt von deinem persönlichen KI-Dungeon Master.
+Tägliche Aufträge & Bezirks-Meisterschaft
+Meistere tägliche Geh-Challenges mit XP-Serien, steigere deinen Erkundungsgrad und erreiche höhere Bezirksränge.
 
-ENTDECKE ECHTE ORTE
-Mithilfe von GPS und OpenStreetMap-Daten verknüpft SideQuest fesselnde Geschichten mit realen Schauplätzen deiner Nachbarschaft oder weltweiten Kulturmetropolen wie Berlin, London, Tokio und New York.
+Gemini Vision, Schmiede & Android TV
+Prüfe Tafeln per Fotoscan, löse 3-fach-Rätsel, schmiede Relikte und sichere dein Questbuch in Cloud Firestore – auch für Android TV, komplett werbefrei."
+it-IT,Italian (Italy),SideQuest: RPG Audio No Pub,Trasforma le passeggiate in un RPG audio senza pubblicità con GPS e voce IA.,"Trasforma ogni passeggiata quotidiana in un'avventura audio interattiva. SideQuest converte parchi, monumenti, targhe storiche e caffetterie in tappe RPG narrate dal tuo Dungeon Master IA.
 
-WÄHLE DEINEN ERZÄHLER-ARCHETYPEN
-• Cyberpunk-Scout: Taktische Signalerkennung und urbane Datenströme.
-• Viktorianischer Historiker: Akademische Neugier und historische Inschriften.
-• Arkaner Kartograf: Mystische Linien und verborgene Naturpfade.
-• Noir-Detektiv: Nächtliche Ermittlungen und atmosphärische Fälle.
+Esplora Luoghi Reali con GPS
+Con GPS in tempo reale e OpenStreetMap, scopri monumenti e storie nascoste nel tuo quartiere o esplora città come Roma, Kyoto, Londra e New York con filtri rapidi.
 
-HANDS-FREE TASCHEN-MODUS
-Lass das Smartphone in der Tasche. Akustische Näherungshinweise begleiten dich automatisch, sobald du dich einem Wegpunkt näherst.
+Archetipi, Toni e Anteprima Vocale
+• Archetipi: Esploratore Cyberpunk, Storico Vittoriano, Cartografo Arcano, Detective Noir.
+• Toni del Racconto: Scegli tra Accogliente, Misterioso, Epico e Arguto.
+• Lunghezza e Ascolto: Imposta narrazione Breve, Standard o Ricca con anteprima vocale immediata.
 
-BILDERKENNUNG & RÄTSEL
-Fotografiere historische Tafeln, überprüfe historische Fakten und meistere knifflige Rätsel über deine Umgebung.
+Modalità Tasca Vivavoce e Guida Vocale
+Tieni il telefono in tasca e ricevi indicazioni vocali, stima arrivo dal vivo, passo di camminata e promemoria pausa presso parchi o bar vicini.
 
-CLOUD-QUESTBUCH & INVENTAR
-Speichere absolvierte Routen, gesammelte Relikte und Erfolge sicher in Google Cloud Firestore.
+Taglie Giornaliere e Maestria di Quartiere
+Completa sfide giornaliere a tempo, accumula serie XP e scala i ranghi di esplorazione del tuo distretto.
 
-WERBEFREI & DATENSCHUTZ
-Keine aufdringliche Werbung, keine Pop-ups und voller Schutz deiner Privatsphäre."
-it-IT,Italian (Italy),SideQuest: Audio RPG Urbano,Trasforma ogni passeggiata in un gioco di ruolo audio con Dungeon Master.,"Trasforma le tue camminate quotidiane in un'epica avventura. SideQuest valorizza parchi, monumenti storici, targhe commemorative e caffè del mondo reale con narrazioni interattive create dal tuo Dungeon Master IA.
+Visione Gemini, Forgia e Android TV
+Verifica targhe con lo scanner visivo e il selettore foto sicuro, risolvi enigmi, forgia reliquie e sincronizza il diario su Cloud Firestore anche su Android TV, senza pubblicità."
+pt-BR,Portuguese (Brazil),SideQuest: RPG Áudio Sem Ads,Transforme caminhadas em RPG de áudio sem anúncios com GPS e narrador IA.,"Saia para caminhar e transforme seu passeio diário em uma jornada de RPG em áudio. O SideQuest transforma parques, monumentos, placas históricas e cafeterias reais em marcos narrados por um Mestre com IA.
 
-ESPLORA LUOGHI REALI CON IL GPS
-Attraverso OpenStreetMap e il posizionamento satellitare, scopri gemme storiche e dettagli architettonici nascosti nella tua città.
+Explore Lugares Reais com GPS
+Usando GPS ao vivo e dados do OpenStreetMap, descubra pontos históricos ao seu redor ou explore capitais culturais com filtros rápidos por categoria.
 
-PERSONAGGI NARRATORI A SCELTA
-• Esploratore Cyberpunk: Intercettazione di frequenze e atmosfera futuristica.
-• Storico Vittoriano: Documenti d'archivio e targhe in bronzo.
-• Cartografo Arcano: Armonie naturali e sentieri segreti.
-• Detective Noir: Indagini investigative tra vicoli urbani.
+Personas, Tons de História e Prévia de Voz
+• Arquétipos: Batedor Cyberpunk, Historiador Vitoriano, Cartógrafo Arcano e Detetive Noir.
+• Tons Narrativos: Alterne entre Acolhedor, Misterioso, Épico e Espirituoso.
+• Duração e Áudio: Escolha narração Curta, Padrão ou Rica com prévia sonora em um toque.
 
-MODALITÀ TASCABILE MANI LIBERE
-Cammina a testa alta: i segnali audio di prossimità ti avvisano all'avvicinarsi di ogni tappa storica.
+Modo Bolso Mãos Livres e Guia de Voz
+Caminhe sem olhar para a tela com avisos de curva falados, previsão de chegada, ritmo em tempo real e lembretes de pausa em parques ou cafés.
 
-SCANSIONE FOTOGRAFICA E ENIGMI
-Inquadra targhe e monumenti per certificarne l'origine e risolvi enigmi culturali a tre opzioni.
+Missões Diárias e Domínio de Distrito
+Conclua desafios cronometrados, mantenha sua sequência de XP e evolua sua patente de exploração em cada bairro.
 
-DIARIO DELLE MISSIONI IN CLOUD
-Sincronizza passi, missioni completate e reliquie collezionate su Cloud Firestore.
+Visão Gemini, Forja e Android TV
+Verifique placas com a câmera ou seletor seguro de fotos, resolva enigmas, forje relíquias e sincronize tudo no Cloud Firestore no celular e Android TV, 100% sem anúncios."
+nl-NL,Dutch (Netherlands),SideQuest: RPG Zonder Ads,Maak van elke wandeling een reclamevrije audio-RPG met GPS en AI-verteller.,"Stap naar buiten en verander je dagelijkse wandeling in een interactief audio-avontuur. SideQuest maakt van echte parken, monumenten, gevelstenen en cafés levende RPG-locaties met een AI Dungeon Master.
 
-100% SENZA PUBBLICITÀ
-Nessun annuncio invasivo e massima tutela della tua privacy."
-pt-BR,Portuguese (Brazil),SideQuest: Áudio RPG e Passeio,Transforme caminhadas em um RPG de áudio imersivo com IA narradora.,"Dê vida aos seus passos diários. O SideQuest transforma parques, placas históricas, monumentos e cafés do mundo real em pontos de missão narrados pelo seu próprio Mestre de RPG com inteligência artificial.
+Ontdek Echte Locaties via GPS
+Met live GPS en OpenStreetMap koppel je meeslepende verhalen aan echte plekken in jouw buurt of wereldsteden, compleet met snelle categoriefilters.
 
-EXPLORE LUGARES REAIS
-Com GPS ao vivo e mapas do OpenStreetMap, descubra histórias fascinantes e marcos culturais no seu bairro ou em cidades pelo mundo.
+Vertellers, Verhaaltonen en Stemvoorbeeld
+• Personages: Cyberpunk Verkenner, Victoriaans Historicus, Arcane Cartograaf en Noir Detective.
+• Verhaaltonen: Wissel tussen Gezellig, Mysterieus, Episch en Geestig.
+• Lengte & Voorbeeld: Kies Kort, Standaard of Uitgebreid met directe stemvoorbeeld-knop.
 
-ESCOLHA SEU ARQUÉTIPO DE NARRADOR
-• Rastreador Cyberpunk: Reconhecimento tático e sinais urbanos.
-• Historiador Vitoriano: Curiosidade acadêmica e registros de arquivo.
-• Cartógrafo Arcano: Linhas místicas e segredos botânicos.
-• Detetive Noir: Casos de rua e suspense investigativo.
+Broekzakmodus & Stemgids
+Houd je telefoon in je zak en volg gesproken afslagen, live aankomsttijd, wandeltempo en pauzesuggesties bij nabijgelegen cafés of parken.
 
-MODO BOLSO MÃOS LIVRES
-Mantenha o celular no bolso enquanto caminha: avisos sonoros de proximidade informam quando você chega ao próximo marco histórico.
+Dagelijkse Opdrachten & Wijkmeesterschap
+Voltooi tijdgebonden wandeluitdagingen voor streak-XP en verhoog je verkenningsrang per wijk.
 
-VISÃO POR IA E ENIGMAS
-Fotografe placas antigas para catalogar fatos históricos e resolva enigmas interativos durante o percurso.
+Gemini Vision, Smederij & Android TV
+Scan plaquettes, los raadsels op, smeed relieken en synchroniseer je logboek via Cloud Firestore op telefoon en Android TV, volledig zonder advertenties."
+pl-PL,Polish (Poland),SideQuest: RPG Bez Reklam,Zamień codzienne spacery w grę RPG audio bez reklam z GPS i narratorem AI.,"Wyjdź z domu i zmień codzienny spacer w interaktywną przygodę RPG audio. SideQuest zamienia prawdziwe parki, pomniki, tablice historyczne i kawiarnie w punkty fabularne prowadzone przez Mistrza Gry AI.
 
-DIÁRIO DE EXPEDIÇÃO NA NUVEM
-Acompanhe missões concluídas, distância percorrida e insígnias conquistadas com sincronização segura no Cloud Firestore.
+Odkrywaj Prawdziwe Miejsca z GPS
+Dzięki GPS na żywo i mapom OpenStreetMap poznasz historię swojej okolicy lub zwiedzisz znane metropolie z pomocą szybkich filtrów kategorii.
 
-100% SEM ANÚNCIOS
-Experiência limpa, sem pop-ups invasivos e com privacidade garantida."
-ja-JP,Japanese (Japan),SideQuest: リアル散策音声RPG,いつもの散歩がAIゲームマスターと巡る音声冒険RPGに変わる。,"日常の散歩を、壮大な冒険物語へ。SideQuestは、現実の公園、史跡記念碑、歴史銘板、街角のカフェを、AIゲームマスターが導くリアル連動型音声RPGの舞台へと変貌させます。
+Persony, Nastroje i Podgląd Głosu
+• Archetypy: Cyberpunkowy Zwiadowca, Wiktoriański Historyk, Tajemny Kartograf, Detektyw Noir.
+• Style Opowieści: Przełączaj między Przytulnym, Tajemniczym, Epickim i Dowcipnym tonem.
+• Długość Narracji: Wybierz wersję Krótką, Standardową lub Rozbudowaną z odsłuchem próbki.
 
-実世界のランドマークとGPS連動
-OpenStreetMapとリアルタイム位置情報により、身近な街並み角に眠る歴史や見どころを発見。京都や東京、サンフランシスコなどの文化トレイルにも対応しています。
+Tryb Kieszonkowy i Przewodnik Głosowy
+Schowaj telefon do kieszeni i słuchaj wskazówek skrętu, szacowanego czasu przybycia, tempa marszu oraz przerw na kawę lub park.
 
-選べる4つのナレーター・アーキタイプ
-• サイバーパンク・スカウト: 街のデータシグナルを追跡する近未来探索。
-• ヴィクトリア朝歴史家: 格式ある古文書と記念碑の学術的探訪。
-• アルケイン・地図調製師: 街の地脈や隠れた自然を巡る幻想的な物語。
-• ノワール探偵: 雨の街角や歴史的事件を読み解くハードボイルド推理。
+Codzienne Zlecenia i Mistrzostwo Dzielnicy
+Realizuj wyzwania czasowe za bonusowe XP, buduj serię spacerów i zdobywaj wyższe rangi dzielnicy.
 
-ポケット・ハンズフリー散策モード
-スマートフォンをポケットに入れたまま歩くだけで、名所への接近時に空間音声ガイドが自動で情景や歴史背景を朗読します。
+Skaner Gemini Vision, Kuźnia i Android TV
+Weryfikuj tablice zdjęciami, rozwiązuj zagadki, wykuwaj relikty i zapisuj postępy w Cloud Firestore na telefonie i Android TV, bez żadnych reklam."
+sv-SE,Swedish (Sweden),SideQuest: Reklamfri RPG,Förvandla promenader till ett reklamfritt ljud-RPG med GPS och AI-berättare.,"Gå ut och förvandla din dagliga promenad till ett interaktivt ljudäventyr. SideQuest gör verkliga parker, monument, minnestavlor och kaféer till levande RPG-platser berättade av din AI Dungeon Master.
 
-AI画像解析と歴史暗号クイズ
-カメラで案内板や石碑を撮影して歴史的背景を記録し、3択の謎解きクイズで街のトリビアに挑戦できます。
+Utforska Verkliga Platser med GPS
+Med live-GPS och OpenStreetMap ankras berättelser till platser runt omkring dig, med smidiga snabbfilter för sevärdheter och pauser.
 
-クラウドクエスト日誌＆所持品図鑑
-歩行記録、踏破した名所、獲得したバッジはGoogle Cloud Firestoreに安全に保存されます。
+Berättare, Tonlägen och Röstprov
+• Roller: Cyberpunk-spanare, Viktoriansk historiker, Arkan kartograf och Noir-detektiv.
+• Berättartoner: Växla mellan Mysig, Mystisk, Episk och Kvick.
+• Längd & Röstprov: Välj Kort, Standard eller Detaljerad med direkt ljudförhandsvisning.
 
-完全広告なし・プライバシー尊重
-邪魔なポップアップ広告は一切ありません。健康的なウォーキングを心ゆくまでお楽しみください。"
-ko-KR,Korean (South Korea),SideQuest: 야외 산책 오디오 RPG,매일의 산책을 AI 던전 마스터와 함께하는 오디오 RPG 모험으로.,"평범한 일상 속 걷기 운동이 특별한 롤플레잉 모험이 됩니다. SideQuest는 실제 공원, 유적지 기념 표석, 동상, 카페를 AI 던전 마스터가 생생하게 들려주는 인터랙티브 오디오 퀘스트 거점으로 전환합니다.
+Fickläge och Röstguide
+Ha mobilen i fickan med talade svänganvisningar, beräknad ankomsttid, tempomätare och påminnelser om paus vid kafé eller park.
 
-실제 공간과 연동되는 위치 기반 탐험
-GPS와 OpenStreetMap 데이터를 기반으로 주변의 역사적 명소와 숨겨진 장소를 탐색하세요. 샌프란시스코, 교토, 런던 등 다양한 테마 트레일도 지원합니다.
+Dagliga Uppdrag och Distriktsmästare
+Klara tidsbegränsade utmaningar för streak-XP och öka din utforskningsgrad i varje stadsdel.
 
-4가지 개성 넘치는 나레이터 페르소나
-• 사이버펑크 정찰병: 도시의 전자 신호와 전파 흔적을 추적하는 탐사.
-• 빅토리아 역사가: 품격 있는 기록 보관과 역사 표석 해독.
-• 아케인 지도제작자: 대지의 기운과 자연의 신비를 탐구하는 여정.
-• 누아르 탐정: 도심 속 숨겨진 사건과 미스터리를 풀어가는 수사.
+Gemini Vision, Smedja och Android TV
+Skanna minnestavlor, lös gåtor, smid reliker och synka loggboken i Cloud Firestore på mobil och Android TV, helt utan reklam."
+tr-TR,Turkish (Turkey),SideQuest: Reklamsız Ses RPG,Yürüyüşlerini GPS ve yapay zeka anlatıcılı reklamsız sesli RPG macerasına çevir.,"Dışarı adım at ve günlük yürüyüşünü etkileşimli bir sesli RPG macerasına dönüştür. SideQuest gerçek parkları, anıtları, tarihi tabelaları ve yerel kafeleri yapay zeka Oyun Yöneticisinin anlattığı duraklara çevirir.
 
-주머니 속 핸즈프리 도보 모드
-스마트폰 화면을 계속 보지 않아도 명소에 다가서면 음성 가이드가 자동으로 다음 장소의 배경과 퀘스트를 들려줍니다.
+GPS ile Gerçek Dünyayı Keşfet
+Canlı GPS ve OpenStreetMap verileriyle çevrendeki tarihi noktaları veya dünya şehirlerini hızlı kategori filtreleriyle keşfet.
 
-시각 분석과 역사 퀴즈 챌린지
-표지판 사진을 촬영해 역사 사실을 확인하고, 3지선다형 AI 퀴즈로 흥미진진한 지식을 획득하세요.
+Karakterler, Hikaye Tonu ve Ses Ön İzleme
+• Karakterler: Siberpunk Gözcü, Viktorya Tarihçisi, Gizemli Haritacı, Noir Dedektif.
+• Hikaye Tonları: Sıcak, Gizemli, Destansı veya Esprili anlatım arasında geçiş yap.
+• Uzunluk ve Ön İzleme: Kısa, Standart veya Zengin anlatımı tek dokunuşla dinleyerek seç.
 
-클라우드 퀘스트 일지 & 아티팩트 보관함
-완료한 산책 경로와 획득한 업적 배지는 Google Cloud Firestore에 안전하게 저장됩니다.
+Eller Serbest Cep Modu ve Sesli Rehber
+Telefonun cebindeyken sesli dönüş yönlendirmesi, canlı varış süresi, yürüyüş temposu ve park ya da kafe mola hatırlatmaları al.
 
-100% 광고 없는 청정 환경
-몰입을 방해하는 팝업 광고가 없으며 사용자의 개인정보를 엄격히 보호합니다."
-zh-CN,Chinese (Simplified),SideQuest: 真实世界语音探索RPG,将户外漫步化为沉浸式音频RPG，与AI地下城主一同探索真实名胜。,"让每一次出门散步都成为史诗般的冒险。SideQuest将身边的真实公园、历史纪念碑、铭牌建筑与街角咖啡馆转化为由AI地下城主实时讲述的声音探索冒险。
+Günlük Görevler ve Semt Ustalığı
+Süreli yürüyüş görevleriyle seri XP kazan, semt keşif yüzdesini yükselt ve yeni rütbeler aç.
 
-真实世界地标与GPS结合
-依托GPS与全球开源地图数据，SideQuest将奇幻与历史故事锚定在真实的街区景观上，发掘城市深处的文化印记。
+Gemini Vision, Demirci Ocağı ve Android TV
+Tarihi yazıtları fotoğrafla doğrula, bilmeceleri çöz, yadigar döv ve tüm günlüğünü Cloud Firestore ile mobilde ve Android TV'de reklamsız senkronize et."
+ru-RU,Russian (Russia),SideQuest: Аудио RPG Без Рекл,"Прогулки как аудио-RPG без рекламы с GPS, ИИ-ведущим и голосовым гидом.","Выйдите на улицу и превратите обычную прогулку в живое аудио-приключение. SideQuest превращает реальные парки, памятники, мемориальные доски и кофейни в интерактивные RPG-точки с ИИ Мастером Подземелий.
 
-自由选择地下城主风格
-• 赛博朋克斥候：扫描街区信号与高科技都市侦察。
-• 维多利亚历史学家：探寻档案秘辛与青铜铭牌考证。
-• 奥术绘图师：感应地脉流动与神秘植物线索。
-• 黑色侦探：在街巷深处推演疑案与夜幕调查。
+Исследуйте Реальные Места с GPS
+Используя живой GPS и OpenStreetMap, приложение связывает сюжетные встречи с объектами рядом с вами и мировыми столицами с помощью быстрых фильтров.
 
-口袋免提漫步模式
-将手机放入口袋即可安心行走，接近地标时自动触发空间音频提示与背景解说。
+Персонажи, Тон Истории и Прослуховування Голоса
+• Архетипы: Киберпанк-разведчик, Викторианский историк, Тайный картограф и Нуар-детектив.
+• Тональность: Переключайтесь между Уютным, Таинственным, Эпическим и Остроумным стилем.
+• Длина и Превью: Выберите Краткий, Стандартный или Подробный рассказ с предпрослушиванием в одно касание.
 
-多模态视觉扫视与趣味谜题
-拍摄纪念匾额以验证历史史实，完成三选一文化解谜，锻造专属史诗收藏。
+Карманный Режим и Голосовой Гид
+Держите телефон в кармане: голосовые повороты, точное время в пути, темп ходьбы и советы сделать паузу в парке или кафе всегда с вами.
 
-云端任务日志与收藏宝库
-行走记录与成就徽章安全同步至Google Cloud Firestore，随时重温探险足迹。
+Ежедневные Поручения и Мастерство Района
+Выполняйте задания на время ради бонусов XP и повышайте ранг исследования каждого района.
 
-零弹窗广告·专注健康探索
-无横幅或打扰性弹窗，尊重用户隐私，让日常健身漫步充满乐趣。"
-zh-TW,Chinese (Traditional),SideQuest: 真實世界語音漫步RPG,將戶外散步轉化為互動式語音RPG，由AI說書人引領走讀城市。,"讓日常街區漫步化為動人的奇幻冒險。SideQuest結合實體公園、歷史古蹟、銘牌地標與在地咖啡館，透過AI地下城主為您述說生動的漫遊故事。
+Сканер Gemini Vision, Кузница и Android TV
+Проверяйте таблички камерой, решайте загадки, куйте реликвии и сохраняйте дневник в Cloud Firestore на смартфоне и Android TV — полностью без рекламы."
+ar,Arabic,SideQuest: مشي RPG بلا إعلان,حوّل مشيك اليومي إلى لعبة تقمص أدوار صوتية بدون إعلانات مع GPS وراوٍ ذكي.,"انطلق في الخارج وحوّل نزهتك اليومية إلى مغامرة صوتية تفاعلية. يحوّل SideQuest الحدائق والمعالم الأثرية واللوحات التاريخية والمقاهي القريبة إلى محطات لعب حية يرويها راوي القصص الذكي.
 
-走入真實城市地標
-透過即時GPS與地圖導航，發掘隱藏在日常街角的故事，沉浸於豐富的歷史人文背景。
+استكشف المواقع الحقيقية بنظام GPS
+اعتمادًا على نظام GPS المباشر وخرائط OpenStreetMap، يربط التطبيق القصص التاريخية والخيالية بالمعالم المحيطة بك مع فلاتر سريعة للاختيار.
 
-四種專屬語音說書人
-• 賽博龐克斥候：攔截都市訊號與探索科技街區。
-• 維多利亞史學家：研讀典籍檔案與考究青銅古蹟。
-• 秘術製圖師：探尋地脈能量與自然步道。
-• 冷硬派偵探：穿梭街頭巷尾解讀城市謎團。
+شخصيات الراوي ونبرات السرد ومعاينة الصوت
+• الشخصيات: مستكشف سايبربانك، مؤرخ فيكتوري، رسام خرائط غامض، ومحقق نوار.
+• نبرات القصة: بدّل بين الأسلوب الدافئ والغامض والملحمي والذكي في أي وقت.
+• طول السرد والمعاينة: اختر سردًا موجزًا أو قياسيًا أو غنيًا مع معاينة صوتية بلمسة واحدة.
 
-放入口袋免持模式
-散步時無需緊盯螢幕，當您靠近指定景點時，空間語音將自動為您導覽下一個挑戰。
+وضع الجيب بدون استخدام اليدين والدليل الصوتي
+أبقِ هاتفك في جيبك واستمع إلى إرشادات الانعطاف المنطوقة، والوقت المتوقع للوصول، ومعدل المشي، وتنبيهات الاستراحة في المقاهي والحدائق.
 
-相機辨識與歷史謎題挑戰
-拍攝古蹟銘牌確認歷史典故，解開三選一益智謎題，打造專屬榮譽收藏。
+المهام اليومية وإتقان الأحياء
+أنجز تحديات المشي الموقوتة لزيادة نقاط الخبرة ورفع نسبة استكشافك ورتبتك في كل حي.
 
-雲端任務日誌與寶物收藏
-所有探險記錄與徽章同步儲存於雲端資料庫，完整保存您的漫步足跡。
+ماسح Gemini Vision وموقد الكنوز وAndroid TV
+تحقق من اللوحات بالكاميرا، وحل الألغاز، واصنع التحف، واحفظ سجلك عبر Cloud Firestore على الهاتف وAndroid TV بدون أي إعلانات."
+hi-IN,Hindi (India),SideQuest: नो-ऐड्स ऑडियो RPG,दैनिक सैर को GPS और AI कथावाचक के साथ विज्ञापन-रहित ऑडियो RPG बनाएं।,"बाहर कदम रखें और अपनी रोज़ की सैर को इंटरैक्टिव ऑडियो रोमांच में बदलें। SideQuest असली पार्कों, स्मारकों, ऐतिहासिक पट्टिकाओं और कैफे को AI डंजन मास्टर द्वारा सुनाए जाने वाले RPG पड़ावों में बदलता है।
 
-無廣告干擾·尊重個人隱私
-全無彈出式廣告，純粹享受健康又有深度的步行冒險。"
-ru-RU,Russian (Russia),SideQuest: Аудио RPG прогулки,Превратите прогулки в живую аудио-RPG с персональным ИИ-мастером.,"Сделайте каждую пешую прогулку захватывающим приключением. SideQuest превращает реальные парки, исторические мемориальные доски, памятники и уютные кафе в локации интерактивной ролевой игры с озвучкой от ИИ Dungeon Master.
+GPS के साथ असली स्थान खोजें
+लाइव GPS और OpenStreetMap के ज़रिए अपने आस-पास के दर्शनीय स्थलों या विश्व प्रसिद्ध शहरों को त्वरित फ़िल्टर के साथ खोजें।
 
-ИССЛЕДУЙТЕ РЕАЛЬНЫЙ МИР
-Благодаря GPS и картам OpenStreetMap приложение находит подлинные достопримечательности вокруг вас. Исследуйте исторические центры Сан-Франциско, Киото, Лондона и Нью-Йорка.
+कथावाचक शैली, टोन और वॉइस प्रीव्यू
+• पात्र: साइबरपंक स्काउट, विक्टोरियन इतिहासकार, आर्केन मानचित्रकार और नोयर जासूस।
+• कहानी का टोन: कोज़ी, रहस्यमयी, महाकाव्य या हाजिरजवाब अंदाज़ चुनें।
+• लंबाई और प्रीव्यू: संक्षिप्त, मानक या विस्तृत विवरण के साथ एक-टैप आवाज़ नमूना सुनें।
 
-ВЫБЕРИТЕ СТИЛЬ ВЕДУЩЕГО
-• Киберпанк-скаут: Перехват сигналов и футуристическая разведка.
-• Викторианский историк: Архивные хроники и бронзовые надписи.
-• Тайный картограф: Природные тропы и загадочные линии силы.
-• Нуар-детектив: Атмосферные уличные расследования.
+पॉकेट वॉक और वॉइस गाइड
+फ़ोन जेब में रखें और बोलकर मोड़ के निर्देश, लाइव ETA, चलने की गति और पास के पार्क या कैफे में विश्राम सुझाव पाएं।
 
-РЕЖИМ «В КАРМАНЕ» БЕЗ РУК
-Уберите телефон в карман: пространственные аудиоуведомления сами расскажут историю места при приближении к очередной точке.
+दैनिक चुनौतियाँ और क्षेत्र महारत
+समयबद्ध दैनिक मिशन पूरे करें, स्ट्रीक XP पाएं और अपने मोहल्ले की खोज रैंक बढ़ाएं।
 
-СКАНИРОВАНИЕ И ЗАГАДКИ
-Фотографируйте таблички памятников для подтверждения исторических фактов и разгадывайте викторины.
+Gemini Vision, फ़ोर्ज और Android TV
+सुरक्षित फ़ोटो चयन से स्मारक पट्टिकाएं जांचें, पहेलियाँ सुलझाएं, अवशेष गढ़ें और Cloud Firestore में मोबाइल व Android TV पर बिना किसी विज्ञापन के सहेजें।"
+id,Indonesian,SideQuest: RPG Jalan Tanpa Ads,Ubah jalan kaki jadi RPG audio tanpa iklan dengan panduan suara AI dan GPS.,"Langkahkan kaki keluar dan ubah jalan santai harian menjadi petualangan audio interaktif. SideQuest mengubah taman, monumen, plakat sejarah, dan kafe nyata menjadi titik RPG yang dinarasikan oleh AI Dungeon Master pribadi Anda.
 
-ОБЛАЧНЫЙ ЖУРНАЛ КВЕСТОВ
-Ваши пройденные километры, найденные реликвии и открытые значки надежно сохраняются в Cloud Firestore.
+Jelajahi Dunia Nyata dengan GPS
+Menggunakan GPS langsung dan OpenStreetMap, temukan tempat bersejarah di sekitar Anda atau telusuri kota budaya dunia dengan filter kategori cepat.
 
-БЕЗ РЕКЛАМЫ И УВАЖЕНИЕ К ДАННЫМ
-Никаких навязчивых баннеров или внезапных всплывающих окон."
-ar,Arabic,SideQuest: مغامرة المشي RPG,حوّل نزهاتك اليومية إلى لعبة تقمص أدوار صوتية مع راوي ذكي.,"حوّل خطواتك اليومية إلى مغامرة مشوقة في العالم الحقيقي. يحول تطبيق SideQuest الحدائق والمعالم التاريخية واللوحات التذكارية والمقاهي الحقيقية إلى محطات تفاعلية يرويها راوي ألعاب ذكي.
+Persona, Nada Cerita, dan Pratinjau Suara
+• Persona: Pengintai Cyberpunk, Sejarawan Victoria, Kartografer Arkana, dan Detektif Noir.
+• Nada Cerita: Beralih kapan saja antara Hangat, Misterius, Epik, dan Jenaka.
+• Panjang Narasi & Pratinjau: Pilih Ringkas, Standar, atau Kaya lengkap dengan pratinjau suara sekali ketuk.
 
-استكشف معالم حقيقية عبر نظام تحديد المواقع
-بالاعتماد على بيانات الخرائط الحية، يربط التطبيق بين الحكايات التراثية والأماكن الحقيقية من حولك في مختلف مدن العالم.
+Mode Saku & Pemandu Suara
+Simpan ponsel di saku sambil menerima arahan belok bersuara, estimasi tiba langsung, pelacak kecepatan jalan, dan pengingat istirahat di kafe atau taman.
 
-شخصيات صوتية متعددة
-• المستكشف السيبراني: رصد الإشارات التقنية واستكشاف الشوارع.
-• المؤرخ الكلاسيكي: تتبع النقوش التاريخية والوثائق الأثرية.
-• رسام الخرائط الأسطوري: استكشاف مسارات الطبيعة والرموز التراثية.
-• المحقق الغامض: حل الألغاز الحضرية واستكشاف الشوارع.
+Misi Harian & Penguasaan Distrik
+Selesaikan tantangan harian berbatas waktu untuk bonus XP beruntun serta naikkan persentase dan peringkat distrik Anda.
 
-وضع الجيب دون استخدام اليدين
-ضع هاتفك في جيبك ودع التنبيهات الصوتية الذكية ترشدك تلقائياً كلما اقتربت من معلم تاريخي.
+Pemindai Gemini Vision, Tempa & Android TV
+Verifikasi plakat lewat pemilih foto aman, pecahkan teka-teki, tempa relik, dan sinkronkan jurnal Anda di Cloud Firestore untuk ponsel maupun Android TV, sepenuhnya bebas iklan."
+th,Thai (Thailand),SideQuest: RPG เดินไร้โฆษณา,เปลี่ยนการเดินทุกวันเป็นเกม RPG เสียงไร้โฆษณา พร้อม GPS และผู้เล่า AI,"ก้าวออกจากบ้านและเปลี่ยนการเดินเล่นประจำวันให้เป็นการผจญภัยเสียงแบบโต้ตอบ SideQuest เปลี่ยนสวนสาธารณะ อนุสาวรีย์ ป้ายประวัติศาสตร์ และร้านกาแฟจริงให้เป็นจุดภารกิจ RPG ที่เล่าเรื่องโดย AI Dungeon Master ส่วนตัว
 
-تحليل الصور والألغاز
-التقط صوراً للوحات التاريخية لتوثيق المعلومات وحل ألغاز المعالم التفاعلية.
+สำรวจสถานที่จริงด้วย GPS
+ใช้ GPS สดและแผนที่ OpenStreetMap เพื่อเชื่อมโยงเรื่องราวเข้ากับสถานที่จริงรอบตัวหรือเมืองสำคัญทั่วโลก พร้อมตัวกรองหมวดหมู่ที่รวดเร็ว
 
-سجل المهمات السحابي
-تُحفظ جميع إنجازاتك والمسافات المقطوعة بأمان في قاعدة بيانات Cloud Firestore.
+ตัวละคร โทนเรื่อง และตัวอย่างเสียง
+• ตัวละคร: สายลับไซเบอร์พังก์ นักประวัติศาสตร์วิกตอเรีย นักทำแผนที่เวท และนักสืบนัวร์
+• โทนการเล่า: สลับได้ทั้งอบอุ่น ลึกลับ มหากาพย์ และมีไหวพริบ
+• ความยาวและฟังตัวอย่าง: เลือกแบบสั้น มาตรฐาน หรือละเอียด พร้อมฟังตัวอย่างเสียงได้ในแตะเดียว
 
-خالٍ تماماً من الإعلانات المزعجة
-استمتع بتجربة مشي صحية وممتعة دون إعلانات منبثقة مع حماية تامة لخصوصيتك."
-hi-IN,Hindi (India),SideQuest: ऑडियो वॉक आरपीजी,अपनी दैनिक पैदल यात्रा को AI स्टोरीटेलर के साथ ऑडियो एडवेंचर में बदलें।,"अपनी नियमित पैदल सैर को एक रोमांचक साहसिक यात्रा में बदलें। SideQuest असली पार्कों, ऐतिहासिक स्मारकों, पट्टिकाओं और स्थानीय कैफ़े को एक इंटरैक्टिव ऑडियो आरपीजी में बदल देता है, जिसे AI डंगऑन मास्टर द्वारा सुनाया जाता है।
+โหมดพกพาและเสียงนำทาง
+เก็บโทรศัพท์ไว้ในกระเป๋าแล้วฟังเสียงบอกเลี้ยว เวลาถึงที่หมายแบบเรียลไทม์ ความเร็วในการเดิน และคำแนะนำพักดื่มกาแฟหรือพักในสวน
 
-वास्तविक दुनिया के स्थलों का अन्वेषण करें
-जीपीएस और ओपनस्ट्रीटमैप डेटा का उपयोग करके, SideQuest आपके आस-पास की वास्तविक जगहों से रोमांचक कहानियों को जोड़ता है।
+ภารกิจรายวันและความชำนาญย่าน
+ทำภารกิจท้าทายรายวันเพื่อรับโบนัส XP ต่อเนื่อง เพิ่มเปอร์เซ็นต์การสำรวจ และเลื่อนระดับยศของแต่ละย่าน
 
-अपनी पसंद का नैरेटर चुनें
-• साइबरपंक स्काउट: आधुनिक सिग्नल और शहरी अन्वेषण।
-• विक्टोरियन इतिहासकार: अभिलेखीय ज्ञान और कांस्य पट्टिकाएं।
-• आर्केन कार्टोग्राफर: रहस्यमयी रास्ते और प्राकृतिक सुंदरता।
-• नॉयर डिटेक्टिव: शहर के रहस्य और खोजी दृष्टिकोण।
+สแกนเนอร์ Gemini Vision โรงตีเหล็ก และ Android TV
+ตรวจสอบป้ายสถานที่ผ่านตัวเลือกรูปที่ปลอดภัย ไขปริศนา ตีวัตถุโบราณ และซิงก์บันทึกใน Cloud Firestore ทั้งบนมือถือและ Android TV แบบไร้โฆษณา"
+vi,Vietnamese,SideQuest: RPG Đi Bộ Ko Ads,Biến buổi đi bộ thành game RPG âm thanh không quảng cáo với GPS và AI.,"Bước ra ngoài và biến những buổi đi bộ hằng ngày thành chuyến phiêu lưu âm thanh tương tác. SideQuest biến công viên, tượng đài, bia lịch sử và quán cà phê ngoài đời thật thành điểm nhiệm vụ RPG do AI Dungeon Master dẫn chuyện.
 
-हैंड्स-फ्री पॉकेट मोड
-फोन को जेब में रखें; जैसे ही आप किसी लैंडमार्क के पास पहुंचेंगे, ऑडियो नैरेटर अपने आप इतिहास और रास्ते की जानकारी सुनाएगा।
+Khám Phá Địa Điểm Thật Bằng GPS
+Với GPS trực tiếp và dữ liệu OpenStreetMap, khám phá câu chuyện quanh khu phố của bạn hoặc các đô thị nổi tiếng cùng bộ lọc nhanh thông minh.
 
-कैमरा विज़न और पहेलियाँ
-ऐतिहासिक पट्टियों की फोटो लें, तथ्यों को सत्यापित करें और 3-विकल्प वाली पहेलियों को हल करें।
+Nhân Vật, Giọng Điệu Và Nghe Thử
+• Nhân Vật: Trinh Sát Cyberpunk, Sử Gia Victoria, Người Vẽ Bản Đồ Huyền Bí, Thám Tử Noir.
+• Sắc Thái Truyện: Chuyển linh hoạt giữa Ấm Áp, Bí Ẩn, Sử Thi và Hóm Hỉnh.
+• Độ Dài & Nghe Thử: Chọn Ngắn gọn, Tiêu chuẩn hoặc Chi tiết kèm nút nghe thử một chạm.
 
-क्लाउड क्वेस्ट जर्नल
-अपनी पूरी की गई यात्राएं, तय की गई दूरी और उपलब्धियां Cloud Firestore पर सुरक्षित रखें।
+Chế Độ Bỏ Túi Rảnh Tay & Dẫn Đường Giọng Nói
+Cất điện thoại vào túi và nhận chỉ dẫn rẽ bằng giọng nói, giờ đến dự kiến, tốc độ bước chân và nhắc nghỉ chân tại công viên hay quán cà phê gần đó.
 
-पूरी तरह से विज्ञापन-मुक्त
-कोई पॉप-अप विज्ञापन नहीं, केवल शुद्ध स्वास्थ्य और ज्ञानवर्धक पैदल यात्रा का आनंद लें।"
-vi-VN,Vietnamese (Vietnam),SideQuest: Audio RPG Đi Bộ,Biến mỗi chuyến đi bộ ngoài trời thành một game nhập vai âm thanh thú vị.,"Biến mỗi bước chân hàng ngày thành một hành trình phiêu lưu kỳ thú. SideQuest biến các công viên thực tế, bia tưởng niệm lịch sử, bảng di tích và quán cà phê quanh bạn thành các trạm khám phá nhập vai được lồng tiếng bởi AI Dungeon Master.
+Nhiệm Vụ Hằng Ngày & Tinh Thông Khu Vực
+Hoàn thành thử thách theo ngày để nhận chuỗi XP thưởng, nâng tỷ lệ khám phá và thứ hạng khu phố.
 
-KHÁM PHÁ ĐỊA DANH THỰC TẾ QUA GPS
-Ứng dụng sử dụng dữ liệu bản đồ OpenStreetMap để kết nối các câu chuyện hấp dẫn với những địa điểm có thật quanh khu phố của bạn.
+Gemini Vision, Lò Rèn & Android TV
+Quét bia di tích an toàn, giải đố lịch sử, rèn cổ vật và đồng bộ nhật ký qua Cloud Firestore trên điện thoại lẫn Android TV, hoàn toàn không quảng cáo."
+ja-JP,Japanese (Japan),SideQuest: 広告なし音声RPG散歩,毎日の散歩を広告なしの音声RPGへ。GPSとAIナビが街を冒険に変える。,"外に出て、毎日の散歩を対話型の音声RPG冒険に変えましょう。SideQuestは実在の公園、史跡、記念碑、カフェを、専属AIダンジョンマスターが語る冒険スポットへと変えます。
 
-TÙY CHỌN PHONG CÁCH NGƯỜI KỂ CHUYỆN
-• Trinh sát Cyberpunk: Quét tín hiệu và thám hiểm phố phường hiện đại.
-• Nhà sử học cổ điển: Khám phá bia ký cổ và tài liệu lưu trữ.
-• Nhà họa đồ Arcane: Khám phá mạch đất và cảnh quan thiên nhiên.
-• Thám tử Noir: Giải mã những bí ẩn ly kỳ nơi góc phố.
+リアルタイムGPSで現実の街を探索
+ライブGPSとOpenStreetMapを活用し、身近な街並みや世界の文化都市のスポットを素早いカテゴリ絞り込みで発見できます。
 
-CHẾ ĐỘ RẢNH TAY BỎ TÚI
-Bạn chỉ cần để điện thoại trong túi áo và thong thả dạo bước. Âm thanh định hướng sẽ tự động cất lời khi bạn tiến gần đến từng di tích.
+語り手・ストーリー調・音声プレビュー
+• ペルソナ：サイバーパンク斥候、ヴィクトリア朝歴史家、秘術地図師、ノワール探偵。
+• ストーリー調：穏やか、神秘的、壮大、機知の4種をいつでも切り替え可能。
+• 長さ調整と試聴：短め・標準・詳細をワンタップ音声プレビュー付きで設定。
 
-QUÉT HÌNH ẢNH AI & GIẢI ĐỐ
-Chụp ảnh bảng lưu niệm để kiểm tra dữ liệu lịch sử và thử sức với các câu đố văn hóa 3 lựa chọn.
+ポケット歩き＆音声ガイド
+スマホをポケットに入れたまま、音声による曲がり角案内、到着予想時刻、歩行ペース計測、近くのカフェや公園での休憩案内を受け取れます。
 
-NHẬT KÝ HÀNH TRÌNH ĐÁM MÂY
-Lưu trữ an toàn các chuyến đi đã hoàn thành, huy hiệu và số km đi bộ trên Google Cloud Firestore.
+デイリー依頼＆エリア習熟ランク
+日替わりチャレンジで連続XPボーナスを獲得し、地区の探索率やランクを高めましょう。
 
-HOÀN TOÀN KHÔNG CÓ QUẢNG CÁO PHIỀN TOÁI
-Không banner quảng cáo gây gián đoạn, bảo mật tuyệt đối thông tin người dùng."
-id-ID,Indonesian (Indonesia),SideQuest: Audio RPG Jalan,Ubah jalan kaki harian jadi petualangan RPG audio dengan narasi AI.,"Ubah rutinitas jalan kaki santai menjadi petualangan bermain peran yang seru. SideQuest mengubah taman nyata, prasasti bersejarah, tugu peringatan, dan kedai kopi lokal menjadi pos petualangan RPG yang dinarasikan oleh AI Dungeon Master.
+Gemini Vision・錬金工房・Android TV対応
+記念碑のスキャンや3択謎解き、遺物の錬成、Cloud Firestoreへの記録同期をスマホやAndroid TVでも広告なしでお楽しみいただけます。"
+ko-KR,Korean (South Korea),SideQuest: 광고없는 오디오RPG,일상 산책을 광고 없는 오디오 RPG로 바꾸는 GPS 기반 AI 음성 도보 가이드.,"집 밖으로 나가 매일의 산책을 생생한 오디오 RPG 모험으로 바꿔보세요. SideQuest는 실제 공원, 기념비, 역사 표지판, 로컬 카페를 개인 AI 던전 마스터가 들려주는 탐험 거점으로 바꿉니다.
 
-JELAJAHI TEMPAT DUNIA NYATA
-Dengan GPS dan peta OpenStreetMap, temukan sejarah tersembunyi di sekitar lingkungan Anda atau telusuri rute budaya di kota-kota besar.
+실시간 GPS와 OpenStreetMap 탐험
+라이브 GPS와 OpenStreetMap 데이터를 바탕으로 내 주변 명소와 세계 문화 도시를 빠른 카테고리 필터로 탐색하세요.
 
-PILIH KARAKTER NARATOR
-• Pengintai Cyberpunk: Pelacakan sinyal perkotaan modern.
-• Sejarawan Victoria: Menelaah arsip klasik dan plakat perunggu.
-• Kartografer Mistis: Menelusuri jalur alam dan keharmonisan bumi.
-• Detektif Noir: Investigasi kasus jalanan yang penuh misteri.
+내레이터 성향, 이야기 톤, 음성 미리듣기
+• 페르소나: 사이버펑크 정찰병, 빅토리아 역사가, 비전 지도제작자, 누아르 탐정.
+• 스토리 톤: 포근함, 신비로움, 서사적, 재치 있는 톤을 언제든 전환하세요.
+• 분량과 미리듣기: 짧게, 표준, 풍부하게 설정하고 원탭 음성 샘플로 바로 확인하세요.
 
-MODE KANTONG BEBAS GENGGAM
-Simpan ponsel di saku celana. Panduan suara spasial akan berbunyi otomatis saat Anda mendekati titik tujuan.
+포켓 워킹 & 음성 가이드
+휴대폰을 주머니에 둔 채 음성 방향 안내, 실시간 도착 예정 시간, 걷기 페이스 추적, 인근 카페·공원 휴식 알림을 받아보세요.
 
-PINDAI FOTO & TEKA-TEKI
-Foto plakat sejarah untuk memverifikasi fakta dan selesaikan kuis budaya 3 pilihan.
+일일 현상금과 구역 숙련도
+시간 제한 일일 챌린지로 연속 XP 보너스를 쌓고 동네 탐험률과 구역 등급을 올려보세요.
 
-JURNAL PETUALANGAN CLOUD
-Simpan riwayat perjalanan, jarak tempuh, dan lencana pencapaian di Cloud Firestore.
+Gemini Vision, 연금 대장간 & Android TV
+표지판 사진 검증, 역사 수수께끼, 유물 연성과 Cloud Firestore 동기화를 모바일과 Android TV에서 광고 없이 즐기세요."
+zh-CN,Chinese (Simplified),SideQuest: 无广告音频RPG步行,将日常散步化为无广告语音RPG冒险，支持GPS实景探索与AI旁白。,"迈出家门，把每天的街区散步变成沉浸式有声RPG冒险。SideQuest将真实的公园、古迹、历史铭牌和咖啡馆转化为由专属AI地下城主讲述的互动路点。
 
-100% BEBAS IKLAN
-Tanpa iklan pop-up yang mengganggu dan privasi Anda selalu terlindungi."
-th-TH,Thai (Thailand),SideQuest: เดินสำรวจแนว RPG,เปลี่ยนการเดินเล่นในชีวิตประจำวันเป็นการผจญภัยแนว RPG พร้อมเสียงบรรยาย AI,"เปลี่ยนการเดินออกกำลังกายธรรมดาให้เป็นการผจญภัยสุดตื่นเต้น SideQuest เปลี่ยนสวนสาธารณะ ป้ายประวัติศาสตร์ อนุสาวรีย์ และร้านกาแฟในโลกจริงให้เป็นจุดเควสต์แบบอินเทอร์แอคทีฟ บรรยายโดย AI Dungeon Master ส่วนตัวของคุณ
+实时GPS与OpenStreetMap实景探索
+结合实时GPS与OpenStreetMap数据，配合快捷分类筛选，发掘身边的城市隐秘角落或漫游世界文化名城。
 
-สำรวจสถานที่จริงผ่าน GPS
-เชื่อมต่อเรื่องราวน่าตื่นเต้นเข้ากับพิกัดจริงบนแผนที่ OpenStreetMap รอบตัวคุณ ค้นพบเสน่ห์ที่ซ่อนอยู่ในชุมชนของคุณ
+叙事角色、故事基调与语音试听
+• 叙事角色：赛博朋克侦察兵、维多利亚历史学家、奥术制图师、黑色侦探。
+• 故事基调：随时切换温馨、神秘、史诗与诙谐四种讲述风格。
+• 篇幅与试听：支持简短、标准、详尽三档长度，并提供一键语音风格试听。
 
-เลือกสไตล์ผู้เล่าเรื่อง
-• ไซเบอร์พังก์สเกาต์: สแกนสัญญาณและลาดตระเวนเมืองไฮเทค
-• นักประวัติศาสตร์วิคตอเรีย: ศึกษาจารึกโบราณและเกร็ดประวัติศาสตร์
-• อาร์เคนคาร์โทกราเฟอร์: สำรวจเส้นทางธรรมชาติและพลังแห่งผืนดิน
-• นักสืบนัวร์: คลี่คลายคดีลึกลับตามตรอกซอกซอย
+口袋步行与语音向导
+把手机放进口袋，即可收听语音转弯提示、实时预计到达时间、步行配速监测以及附近咖啡馆或公园休息提醒。
 
-โหมดใส่กระเป๋าแบบแฮนด์ฟรี
-เก็บโทรศัพท์ไว้ในกระเป๋าแล้วเดินเพลินๆ ระบบเสียงจะแจ้งเตือนและบรรยายเรื่องราวอัตโนมัติเมื่อเดินเข้าใกล้จุดหมาย
+每日悬赏与街区精通等级
+完成限时每日步行挑战赢取连胜XP，提升街区探索度与探索者军衔。
 
-สแกนภาพถ่ายและตอบปริศนา
-ถ่ายภาพป้ายประวัติศาสตร์เพื่อตรวจสอบข้อมูล และไขปริศนาวัฒนธรรมแบบ 3 ตัวเลือก
+Gemini视觉识牌、炼金工坊与Android TV
+安全调用照片选择器识别铭牌、挑战历史谜题、锻造遗物，并在手机与Android TV间通过Cloud Firestore零广告同步。"
+zh-TW,Chinese (Traditional),SideQuest: 無廣告音訊RPG步行,把日常散步化為無廣告語音RPG冒險，結合GPS實景探索與AI導覽。,"走出戶外，把每天的散步變成互動式有聲RPG冒險。SideQuest將真實的公園、古蹟、歷史銘牌與咖啡館化為由專屬AI地下城主旁白的探索路點。
 
-บันทึกการเดินทางบนคลาวด์
-บันทึกระยะทาง เควสต์ที่สำเร็จ และตราสัญลักษณ์อย่างปลอดภัยบน Cloud Firestore
+即時GPS與OpenStreetMap實景探索
+透過即時GPS與OpenStreetMap圖資及快速分類篩選，發掘周邊秘境或漫步世界各地文化城市。
 
-ไม่มีโฆษณารบกวน 100%
-ไม่มีป๊อปอัปโฆษณาแทรก มอบประสบการณ์เดินออกกำลังกายเพื่อสุขภาพอย่างแท้จริง"
-tr-TR,Turkish (Turkey),SideQuest: Sesli RPG Yürüyüşü,Günlük yürüyüşleri yapay zeka anlatımlı sesli bir RPG macerasına dönüştür.,"Her yürüyüşü unutulmaz bir maceraya çevirin. SideQuest, gerçek dünyadaki parkları, tarihi plaketleri, anıtları ve kafeleri yapay zeka destekli Dungeon Master tarafından seslendirilen etkileşimli görev duraklarına dönüştürür.
+敘事角色、故事基調與語音試聽
+• 敘事角色：賽博龐克偵察兵、維多利亞歷史學家、奧術製圖師、黑色偵探。
+• 故事基調：隨時切換溫馨、神秘、史詩與詼諧四種敘事語氣。
+• 篇幅與試聽：提供簡短、標準與詳盡三段長度，並支援一鍵語音預覽。
 
-GERÇEK DÜNYAYI KEŞFEDİN
-GPS ve OpenStreetMap verileriyle çevrenizdeki tarihi zenginlikleri keşfedin. İster mahallenizde yürüyün ister dünyanın ünlü kültür rotalarını deneyimleyin.
+口袋步行與語音導覽
+將手機放入口袋即可聆聽語音轉向提醒、即時預估抵達時間、步行配速追蹤，以及附近咖啡館或公園休憩建議。
 
-ANLATICI KARAKTERİNİZİ SEÇİN
-• Siberpunk İzcisi: Şehir sinyallerini tarama ve fütüristik keşif.
-• Viktorya Tarihçisi: Arşiv belgeleri ve bronz kitabeler.
-• Gizemli Haritacı: Doğa patikaları ve kadim hatlar.
-• Kara Film Dedektifi: Sokak gizemleri ve sürükleyici soruşturmalar.
+每日懸賞與街區精通等級
+完成限時每日步行挑戰獲得連續XP獎勵，累積街區探索比例並晉升探索階級。
 
-ELLER SERBEST CEP MODU
-Telefonunuzu cebinizde tutun: Yakınlık bildirimleri bir durağa yaklaştığınızda sesli anlatımı otomatik olarak başlatır.
+Gemini視覺辨識、煉金工坊與Android TV
+透過安全照片選擇器驗證銘牌、破解歷史謎題、鍛造遺物，並於手機與Android TV上經Cloud Firestore無廣告同步。"
+uk,Ukrainian (Ukraine),SideQuest: Аудіо RPG Без Рекл,Перетворіть прогулянки на аудіо-RPG без реклами з GPS та ШІ-оповідачем.,"Вирушайте на прогулянку та перетворіть звичний маршрут на захопливу аудіопригоду. SideQuest перетворює реальні парки, пам'ятки, історичні таблички та кав'ярні на точки RPG під проводом вашого ШІ Майстра Підземель.
 
-GÖRSEL TARAMA VE BULMACALAR
-Tarihi tabelaların fotoğrafını çekerek bilgileri doğrulayın ve 3 seçenekli tarihi bilmeceleri çözün.
+Досліджуйте Реальні Місця з GPS
+Завдяки живому GPS і OpenStreetMap додаток поєднує історії з реальними локаціями поруч і культурними столицями світу за допомогою швидких фільтрів.
 
-BULUT GÖREV GÜNLÜĞÜ
-Tamamlanan rotalarınız, yürüdüğünüz mesafe ve başarı rozetleriniz Cloud Firestore üzerinde güvenle saklanır.
+Персони, Тони Історії та Прослуховування Голосу
+• Архетипи: Кіберпанк-розвідник, Вікторіанський історик, Таємний картограф і Нуар-детектив.
+• Тональність: Перемикайтеся між Затишним, Таємничим, Епічним і Дотепним стилями.
+• Довжина та Прев'ю: Обирайте Короткий, Стандартний або Детальний виклад із миттєвим голосовим прикладом.
 
-%100 REKLAMSIZ VE GÜVENLİ
-Rahatsız edici reklamlar içermez, gizliliğinize tam saygı gösterir."
-nl-NL,Dutch (Netherlands),SideQuest: Audio RPG Wandeling,Verander je dagelijkse wandeling in een audio-RPG met een AI Dungeon Master.,"Maak van elke wandeling een meeslepend avontuur. SideQuest transformeert echte parken, historische gedenktekens en lokale cafés in interactieve RPG-locaties, verteld door je persoonlijke AI Dungeon Master.
+Кишеньковий Режим і Голосовий Гід
+Тримайте телефон у кишені та отримуйте голосові підказки поворотів, прогноз прибуття наживо, темп ходьби й поради перепочити в парку чи кав'ярні.
 
-ONTDEK ECHTE LOCATIES MET GPS
-Met live GPS en OpenStreetMap ontdek je verborgen erfgoed en boeiende verhalen in je eigen buurt of tijdens stedentrips.
+Щоденні Завдання та Майстерність Району
+Виконуйте часові виклики заради серій XP і підвищуйте свій ранг дослідження кожного району.
 
-KIES JE VERTELLERS-ARCHETYPE
-• Cyberpunk Verkenner: Tactische datasignalen en stadsscans.
-• Victoriaanse Historicus: Archieven en bronzen gedenkplaten.
-• Mystieke Cartograaf: Natuurlijke leylijnen en geheime paden.
-• Noir Detective: Nachtelijke raadsels en straatonderzoek.
+Gemini Vision, Кузня та Android TV
+Перевіряйте таблички камерою, розгадуйте загадки, куйте реліквії та синхронізуйте щоденник у Cloud Firestore на смартфоні й Android TV без жодної реклами."
+cs-CZ,Czech (Czechia),SideQuest: RPG Procházky NoAds,Proměňte procházky v audio RPG bez reklam s GPS a hlasovým průvodcem.,"Vyrazte ven a proměňte každodenní procházku v interaktivní audio dobrodružství. SideQuest mění skutečné parky, památky, pamětní desky a kavárny v RPG body vyprávěné vaším AI Vypravěčem.
 
-HANDSFREE ZAKMODUS
-Houd je telefoon veilig in je zak. Ruimtelijke audio informeert je automatisch zodra je een monument nadert.
+Objevujte Reálná Místa s GPS
+Pomocí živé GPS a dat OpenStreetMap prozkoumáte historii okolí i světových metropolí s rychlými filtry kategorií.
 
-BEELDHERKENNING & HISTORISCHE RAADSELS
-Fotografeer historische borden voor geverifieerde feiten en los 3-keuze raadsels op.
+Persony, Tóny Příběhu a Ukázka Hlasu
+• Archetypy: Kyberpunkový zvěd, Viktoriánský historik, Tajemný kartograf a Noir detektiv.
+• Tóny vyprávění: Přepínejte mezi Útulným, Tajemným, Epickým a Vtipným stylem.
+• Délka a poslech: Zvolte Stručný, Standardní nebo Bohatý popis s okamžitou ukázkou hlasu.
 
-CLOUD QUESTLOGBOEK
-Bewaar je voltooide wandelingen, verzamelde relikwieën en badges veilig in Cloud Firestore.
+Kapesní Režim a Hlasový Průvodce
+Nechte telefon v kapse a poslouchejte hlasové pokyny k odbočení, živý čas do cíle, tempo chůze i tipy na pauzu v kavárně nebo parku.
 
-100% RECLAMEVRIJ
-Geen storende advertenties en volledige bescherming van je privacy."
-pl-PL,Polish (Poland),SideQuest: Audio RPG Spacer,Zmień codzienne spacery w dźwiękową grę RPG z narracją Mistrza Gry AI.,"Zmień każdy spacer w fascynującą przygodę. SideQuest przekształca prawdziwe parki, tablice pamiątkowe, zabytki i kawiarnie w interaktywne punkty RPG z narracją Twojego osobistego Mistrza Gry AI.
+Denní Výzvy a Mistrovství Čtvrti
+Plňte časované denní úkoly pro bonusy XP a zvyšujte procento prozkoumání každé čtvrti.
 
-ODKRYWAJ PRAWDZIWE MIEJSCA
-Dzięki GPS i mapom OpenStreetMap odkryjesz historyczne sekrety swojej okolicy oraz znane trasy kulturowe na całym świecie.
+Gemini Vision, Kovárna a Android TV
+Ověřujte pamětní desky fotoaparátem, luštěte hádanky, kujtě relikvie a synchronizujte deník v Cloud Firestore na mobilu i Android TV zcela bez reklam."
+el-GR,Greek (Greece),SideQuest: RPG Χωρίς Διαφ.,Μετατρέψτε τη βόλτα σε ηχητικό RPG χωρίς διαφημίσεις με GPS και φωνή AI.,"Βγείτε έξω και μετατρέψτε τον καθημερινό περίπατο σε διαδραστική ηχητική περιπέτεια. Το SideQuest μεταμορφώνει πραγματικά πάρκα, μνημεία, ιστορικές πλάκες και καφέ σε σταθμούς RPG με αφήγηση από AI Dungeon Master.
 
-WYBIERZ STYL NARRATORA
-• Zwiadowca Cyberpunk: Przechwytywanie sygnałów i miejski rekonesans.
-• Wiktoriański Historyk: Archiwalne zapiski i inskrypcje na brązie.
-• Mistyczny Kartograf: Naturalne ścieżki i tajemnice przyrody.
-• Detektyw Noir: Mroczne śledztwa i miejskie zagadki.
+Εξερεύνηση Πραγματικών Σημείων με GPS
+Με ζωντανό GPS και χάρτες OpenStreetMap, ανακαλύψτε τοπική ιστορία και αξιοθέατα με έξυπνα φίλτρα κατηγοριών.
 
-TRYB KIESZONKOWY BEZ UŻYCIA RĄK
-Trzymaj telefon w kieszeni: przestrzenne wskazówki dźwiękowe poinformują Cię o zbliżaniu się do kolejnego punktu trasy.
+Περσόνες, Ύφος Ιστορίας και Προεπισκόπηση Φωνής
+• Περσόνες: Ανιχνευτής Cyberpunk, Βικτωριανός Ιστορικός, Μυστικός Χαρτογράφος, Ντετέκτιβ Noir.
+• Ύφος Αφήγησης: Εναλλαγή μεταξύ Ζεστού, Μυστηριώδους, Επικού και Πνευματώδους τόνου.
+• Διάρκεια & Δοκιμή: Επιλέξτε Σύντομη, Κανονική ή Πλούσια αφήγηση με άμεσο ηχητικό δείγμα.
 
-SKANOWANIE TABLIC I ZAGADKI
-Fotografuj zabytkowe tablice, poznawaj zweryfikowane fakty i rozwiązuj historyczne łamigłówki.
+Λειτουργία Τσέπης και Φωνητικός Οδηγός
+Κρατήστε το κινητό στην τσέπη με φωνητικές οδηγίες στροφής, ζωντανό ETA, ρυθμό βαδίσματος και προτάσεις στάσης σε πάρκο ή καφέ.
 
-DZIENNIK ZADAŃ W CHMURZE
-Twoje ukończone trasy, przebyte kilometry i odznaki są bezpiecznie zapisywane w Cloud Firestore.
+Ημερήσιες Αποστολές και Κυριαρχία Περιοχής
+Ολοκληρώστε χρονομετρημένες προκλήσεις για μπόνους XP και ανεβάστε το ποσοστό εξερεύνησης της γειτονιάς σας.
 
-W 100% BEZ REKLAM
-Brak uciążliwych reklam i pełna ochrona prywatności użytkownika."
-sv-SE,Swedish (Sweden),SideQuest: Ljud-RPG Promenad,Förvandla dina promenader till ett interaktivt ljud-RPG med AI Dungeon Master.,"Gör varje promenad till ett spännande äventyr. SideQuest förvandlar parker, minnesmärken, historiska skyltar och kaféer till interaktiva RPG-äventyr med röstberättelse från din personliga AI Dungeon Master.
+Gemini Vision, Σιδηρουργείο και Android TV
+Επαληθεύστε πλάκες με ασφαλή επιλογή φωτογραφίας, λύστε γρίφους, φτιάξτε κειμήλια και συγχρονίστε το ημερολόγιο στο Cloud Firestore και στο Android TV, χωρίς διαφημίσεις."
+ro,Romanian (Romania),SideQuest: RPG Mers Fără Recl,Transformă plimbările în RPG audio fără reclame cu GPS și ghid vocal AI.,"Ieși afară și transformă plimbarea zilnică într-o aventură audio interactivă. SideQuest transformă parcurile reale, monumentele, plăcile istorice și cafenelele în repere RPG narate de un Dungeon Master AI.
 
-UTFORSKA VERKLIGA PLATSER
-Med GPS och OpenStreetMap upptäcker du dolda historiska pärlor och spännande platser i ditt närområde.
+Explorează Locuri Reale prin GPS
+Folosind GPS în timp real și OpenStreetMap, descoperă obiective locale și capitale culturale cu filtre rapide pe categorii.
 
-VÄLJ BERÄTTAR-PERSONLIGHET
-• Cyberpunk-spanare: Taktisk signalspaning och stadsmiljöer.
-• Viktoriansk historiker: Arkivdokument och historiska inskriptioner.
-• Mytisk kartograf: Naturstigar och dolda landmärken.
-• Noir-detektiv: Mystiska stadsutredningar och ledtrådar.
+Personaje, Tonuri Narative și Previzualizare Vocală
+• Personaje: Cercetaș Cyberpunk, Istoric Victorian, Cartograf Arcan și Detectiv Noir.
+• Tonuri de Poveste: Comută oricând între Primitor, Misterios, Epic și Spiritual.
+• Lungime și Mostră: Alege narațiune Scurtă, Standard sau Bogată cu previzualizare audio instant.
 
-HANDSFREE FICKLÄGE
-Ha mobilen i fickan: röstguiden meddelar dig automatiskt när du närmar dig ett historiskt landmärke.
+Mod Buzunar Mâini Libere și Ghid Vocal
+Păstrează telefonul în buzunar și primește indicații vocale de direcție, timp estimat live, ritm de mers și sugestii de pauză la cafenea sau parc.
 
-KAMERABASERING & GÅTOR
-Fota minnesplaketter för historisk fakta och lös interaktiva flervalsgåtor.
+Misiuni Zilnice și Măiestrie de Cartier
+Finalizează provocări zilnice cronometrate pentru serii de XP și crește procentul de explorare al cartierului.
 
-UPPDRAGSLOGG I MOLNET
-Dina avklarade rutter, avstånd och intjänade märken sparas säkert i Cloud Firestore.
+Gemini Vision, Forjă și Android TV
+Verifică plăci istorice, rezolvă ghicitori, făurește relicve și sincronizează jurnalul în Cloud Firestore pe telefon și Android TV, complet fără reclame."
+hu-HU,Hungarian (Hungary),SideQuest: Reklámmentes RPG,Alakítsd sétáidat reklámmentes hangos RPG kalanddá GPS-szel és AI-mesélővel.,"Lépj ki az utcára, és változtasd a mindennapi sétát interaktív hangos szerepjátékká. A SideQuest valós parkokat, emlékműveket, emléktáblákat és kávézókat alakít AI Dungeon Master által mesélt RPG állomásokká.
 
-100% REKLAMFRITT
-Inga störande annonser och fullständig respekt för din integritet."
+Valódi Helyek Felfedezése GPS-szel
+Élő GPS és OpenStreetMap segítségével fedezd fel környéked titkait vagy világvárosok nevezetességeit gyors kategóriaszűrőkkel.
+
+Karakterek, Hangnemek és Hangminta
+• Szerepek: Cyberpunk felderítő, Viktoriánus történész, Árkán térképész és Noir nyomozó.
+• Történethangnemek: Válts bármikor Meghitt, Rejtélyes, Epikus és Szellemes stílus között.
+• Hossz és Előnézet: Válassz Rövid, Normál vagy Részletes narrációt egyérintéses hangpróbával.
+
+Kézmentes Zsebmód és Hangos Útmutató
+Tartsd zsebben a telefonod: hangos irányjelzések, élő érkezési idő, tempókövetés és közeli park- vagy kávézószünet-javaslatok kísérnek.
+
+Napi Megbízások és Kerületi Rangok
+Teljesíts időzített napi sétakihívásokat sorozat-XP-ért, és növeld kerületed felfedezettségi szintjét.
+
+Gemini Vision, Kovácsműhely és Android TV
+Ellenőrizz táblákat biztonságos fotóválasztóval, oldj meg találós kérdéseket, kovácsolj relikviákat, és szinkronizálj a Cloud Firestore-ban mobilon és Android TV-n, teljesen reklámmentesen."
+da-DK,Danish (Denmark),SideQuest: Reklamefri RPG,"Gør gåture til et reklamefrit lyd-RPG med GPS, AI-fortæller og stemmeguide.","Træd udenfor og forvandl din daglige gåtur til et interaktivt lyd-RPG. SideQuest gør virkelige parker, monumenter, mindeplader og caféer til levende RPG-poster fortalt af din egen AI Dungeon Master.
+
+Udforsk Virkelige Steder med GPS
+Med live GPS og OpenStreetMap knytter SideQuest fortællinger til steder omkring dig eller storbyer verden over via hurtige kategorifiltre.
+
+Fortællere, Tonelag og Stemmeprøve
+• Roller: Cyberpunk-spejder, Victoriansk historiker, Arkan kartograf og Noir-detektiv.
+• Fortællertonen: Skift frit mellem Hyggelig, Mystisk, Episk og Vittig.
+• Længde & Lydprøve: Vælg Kort, Standard eller Detaljeret med øjeblikkelig stemmeprøve.
+
+Lommetilstand og Stemmeguide
+Lad mobilen blive i lommen med talte svinganvisninger, live ankomsttid, gangtempo og pausepåmindelser ved nærliggende caféer eller parker.
+
+Daglige Opgaver og Bydelsrang
+Gennemfør tidsbegrænsede udfordringer for streak-XP og løft din udforskningsprocent i hver bydel.
+
+Gemini Vision, Smedje og Android TV
+Scan plader sikkert, løs gåder, smed relikvier og synkroniser din dagbog i Cloud Firestore på mobil og Android TV uden reklamer."
+fi-FI,Finnish (Finland),SideQuest: Mainokseton RPG,Muuta kävelyt mainoksettomaksi äänipeliksi GPS-paikannuksella ja AI-oppaalla.,"Astu ulos ja tee päivittäisestä kävelystä vuorovaikutteinen ääniseikkailu. SideQuest muuttaa oikeat puistot, muistomerkit, muistolaatat ja kahvilat RPG-etapeiksi, joita AI Dungeon Master selostaa.
+
+Tutki Oikeita Paikkoja GPS:llä
+Reaaliaikainen GPS ja OpenStreetMap yhdistävät tarinat lähialueesi kohteisiin ja maailman kulttuurikaupunkeihin kätevillä pikasuodattimilla.
+
+Kertojat, Sävyt ja Ääniesikatselu
+• Roolit: Kyberpunk-tiedustelija, Viktoriaaninen historioitsija, Arkaainen kartoittaja ja Noir-etsivä.
+• Tarinan Sävyt: Vaihda vaivatta Lämminhenkisen, Salaperäisen, Eeppisen ja Nokkelan välillä.
+• Pituus & Näyte: Valitse Lyhyt, Normaali tai Monipuolinen kerronta yhden napautuksen ääniesikatselulla.
+
+Taskutila ja Ääniopas
+Pidä puhelin taskussa: puhutut käännösohjeet, reaaliaikainen saapumisaika, kävelytahti ja taukosuositukset puistoissa tai kahviloissa kulkevat mukanasi.
+
+Päivittäiset Haasteet ja Kaupunginosan Hallinta
+Suorita aikarajoitettuja haasteita putki-XP:tä varten ja nosta kaupunginosasi tutkimusprosenttia.
+
+Gemini Vision, Paja ja Android TV
+Tunnista muistolaattoja, ratko arvoituksia, tao esineitä ja synkronoi loki Cloud Firestoreen puhelimella ja Android TV:ssä täysin ilman mainoksia."
+no-NO,Norwegian (Norway),SideQuest: Reklamefri RPG,"Gjør gåturer til et reklamefritt lyd-RPG med GPS, AI-forteller og stemmeguide.","Gå ut døren og gjør den daglige turen om til et interaktivt lydeventyr. SideQuest forvandler ekte parker, monumenter, minnetavler og kafeer til levende RPG-punkter fortalt av din AI Dungeon Master.
+
+Utforsk Ekte Steder med GPS
+Med direkte GPS og OpenStreetMap knytter appen fortellinger til steder rundt deg og kjente storbyer med raske kategorifiltre.
+
+Fortellere, Historietoner og Stemmeprøve
+• Roller: Cyberpunk-speider, Viktoriansk historiker, Arkan kartograf og Noir-detektiv.
+• Fortellertone: Bytt sømløst mellom Koselig, Mystisk, Episk og Vittig.
+• Lengde & Lydprøve: Velg Kort, Standard eller Rik fortelling med direkte stemmeforhåndsvisning.
+
+Lommemodus og Stemmeguide
+Ha mobilen i lommen og få talte svingvarsler, sanntids ankomsttid, gåtempo og forslag til pause ved kafé eller park i nærheten.
+
+Daglige Oppdrag og Bydelsrangering
+Fullfør tidsbegrensede utfordringer for serie-XP og øk utforskningsprosenten i bydelen din.
+
+Gemini Vision, Smie og Android TV
+Skann minnetavler trygt, løs gåter, smi relikvier og synkroniser loggen i Cloud Firestore på mobil og Android TV helt uten reklame."
+ms,Malay (Malaysia),SideQuest: RPG Jalan Tanpa Ads,Tukar jalan kaki kepada RPG audio tanpa iklan dengan GPS dan suara AI.,"Langkah keluar dan ubah rutin berjalan harian anda menjadi pengembaraan audio interaktif. SideQuest menjadikan taman sebenar, monumen, plak sejarah dan kafe sebagai lokasi RPG yang diceritakan oleh AI Dungeon Master peribadi anda.
+
+Terokai Lokasi Sebenar dengan GPS
+Menggunakan GPS langsung dan OpenStreetMap, temui lokasi menarik di sekitar kejiranan anda atau bandar budaya dunia dengan penapis kategori pantas.
+
+Persona, Nada Cerita dan Pratonton Suara
+• Persona: Peninjau Siberpunk, Sejarawan Victoria, Kartografer Arkana dan Detektif Noir.
+• Nada Cerita: Tukar bila-bila masa antara Santai, Misteri, Epik dan Jenaka.
+• Panjang & Pratonton: Pilih penceritaan Ringkas, Standard atau Terperinci dengan pratonton suara satu ketikan.
+
+Mod Poket & Panduan Suara
+Simpan telefon di dalam poket sambil menerima panduan belok bersuara, anggaran masa tiba langsung, penjejak rentak jalan kaki dan peringatan rehat di kafe atau taman.
+
+Ganjaran Harian & Penguasaan Daerah
+Selesaikan cabaran berjalan harian bermasa untuk bonus XP berturut-turut serta tingkatkan pangkat daerah anda.
+
+Pengimbas Gemini Vision, Tempa & Android TV
+Sahkan plak melalui pemilih foto tanpa kebenaran tambahan, selesaikan teka-teki, tempa relik dan segerakkan jurnal dalam Cloud Firestore di telefon serta Android TV tanpa sebarang iklan."
+bn-BD,Bengali (Bangladesh),SideQuest: বিজ্ঞাপনহীন RPG,প্রতিদিনের হাঁটাকে GPS ও AI কথকসহ বিজ্ঞাপন-মুক্ত অডিও RPG-তে বদলে দিন।,"বাইরে বেরিয়ে আপনার প্রতিদিনের হাঁটাকে ইন্টারঅ্যাক্টিভ অডিও অভিযানে রূপ দিন। SideQuest আসল পার্ক, স্মৃতিস্তম্ভ, ঐতিহাসিক ফলক এবং কফি শপকে AI ডানজিয়ন মাস্টারের বর্ণিত RPG পয়েন্টে পরিণত করে।
+
+GPS দিয়ে আসল জায়গা আবিষ্কার করুন
+লাইভ GPS ও OpenStreetMap-এর মাধ্যমে আপনার আশপাশের দর্শনীয় স্থান বা বিশ্বখ্যাত শহর দ্রুত ফিল্টার করে খুঁজে পান।
+
+কথক চরিত্র, গল্পের ধরন ও কণ্ঠের নমুনা
+• চরিত্র: সাইবারপাঙ্ক স্কাউট, ভিক্টোরিয়ান ইতিহাসবিদ, আর্কেইন মানচিত্রকার ও নোয়ার গোয়েন্দা।
+• গল্পের টোন: আরামদায়ক, রহস্যময়, মহাকাব্যিক বা রসবোধপূর্ণ ভঙ্গি বেছে নিন।
+• দৈর্ঘ্য ও নমুনা: সংক্ষিপ্ত, মানসম্মত বা বিস্তারিত বর্ণনার সাথে এক-ট্যাপ কণ্ঠের নমুনা শুনুন।
+
+পকেট মোড ও ভয়েস গাইড
+ফোন পকেটে রেখেই মুখে দিকনির্দেশনা, লাইভ পৌঁছানোর সময়, হাঁটার গতি ও কাছের ক্যাফে বা পার্কে বিরতির পরামর্শ পান।
+
+দৈনিক মিশন ও এলাকার দক্ষতা
+সময়সীমাবদ্ধ দৈনিক চ্যালেঞ্জ পূরণ করে স্ট্রিক XP পান এবং এলাকার অন্বেষণ র‍্যাঙ্ক বাড়ান।
+
+Gemini Vision, ফোর্জ ও Android TV
+নিরাপদ ফটো পিকার দিয়ে ফলক যাচাই করুন, ধাঁধা সমাধান করুন, রত্ন তৈরি করুন এবং Cloud Firestore-এ মোবাইল ও Android TV-তে বিজ্ঞাপন ছাড়াই সংরক্ষণ করুন।"

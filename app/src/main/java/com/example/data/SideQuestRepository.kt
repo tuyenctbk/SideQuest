@@ -347,6 +347,21 @@ class SideQuestRepository(private val db: FirebaseFirestore? = null) {
         }
     }
 
+    suspend fun deleteInventoryItem(itemId: String) {
+        val firestore = db ?: return
+        val uid = requireUserId()
+        require(itemId.isNotBlank()) { "itemId must not be blank" }
+        val docRef = firestore.collection("users").document(uid).collection("inventory").document(itemId)
+        try {
+            docRef.delete().await()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            handleFirestoreError(e, OperationType.DELETE, docRef.path)
+            throw e
+        }
+    }
+
     suspend fun awardProgress(
         xpDelta: Long,
         landmarksDelta: Long,

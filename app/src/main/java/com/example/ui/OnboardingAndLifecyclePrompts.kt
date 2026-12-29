@@ -111,6 +111,8 @@ import kotlinx.coroutines.launch
 fun OnboardingFlowScreen(
     selectedStyle: CharacterStyle,
     onSelectStyle: (CharacterStyle) -> Unit,
+    distanceUnit: com.example.model.DistanceUnit = com.example.model.DistanceUnit.METRIC,
+    onSelectDistanceUnit: (com.example.model.DistanceUnit) -> Unit = {},
     onPreviewVoice: (CharacterStyle) -> Unit = {},
     onCompleteOnboarding: () -> Unit,
     modifier: Modifier = Modifier
@@ -214,6 +216,8 @@ fun OnboardingFlowScreen(
                         1 -> OnboardingStepTwoPersonas(
                             selectedStyle = selectedStyle,
                             onSelectStyle = onSelectStyle,
+                            distanceUnit = distanceUnit,
+                            onSelectDistanceUnit = onSelectDistanceUnit,
                             onPreviewVoice = onPreviewVoice
                         )
                         2 -> OnboardingStepThreeAiAndEco()
@@ -374,6 +378,8 @@ private fun OnboardingStepOneRadar() {
 private fun OnboardingStepTwoPersonas(
     selectedStyle: CharacterStyle,
     onSelectStyle: (CharacterStyle) -> Unit,
+    distanceUnit: com.example.model.DistanceUnit = com.example.model.DistanceUnit.METRIC,
+    onSelectDistanceUnit: (com.example.model.DistanceUnit) -> Unit = {},
     onPreviewVoice: (CharacterStyle) -> Unit
 ) {
     Text(
@@ -394,6 +400,65 @@ private fun OnboardingStepTwoPersonas(
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         textAlign = TextAlign.Center
     )
+
+    // Fast Distance Units Setup (Metric / Imperial)
+    Surface(
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("onboarding_distance_units_card"),
+        shape = RoundedCornerShape(16.dp),
+        color = ObsidianSurface,
+        border = BorderStroke(1.dp, CyberCyan.copy(alpha = 0.45f))
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Text(
+                text = stringResource(id = R.string.walker_prefs_units_label),
+                style = MaterialTheme.typography.labelLarge,
+                color = CyberCyan,
+                fontWeight = FontWeight.Bold
+            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                com.example.model.DistanceUnit.entries.forEach { unit ->
+                    val isUnitSelected = distanceUnit == unit
+                    val labelRes = if (unit == com.example.model.DistanceUnit.METRIC) {
+                        R.string.walker_prefs_unit_metric
+                    } else {
+                        R.string.walker_prefs_unit_imperial
+                    }
+                    Surface(
+                        onClick = { onSelectDistanceUnit(unit) },
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(48.dp)
+                            .testTag("onboarding_unit_${unit.id}"),
+                        shape = RoundedCornerShape(12.dp),
+                        color = if (isUnitSelected) GuildGold.copy(alpha = 0.22f) else ElevatedSanctum,
+                        border = BorderStroke(
+                            width = if (isUnitSelected) 1.5.dp else 1.dp,
+                            color = if (isUnitSelected) GuildGold else SlateCardSurface
+                        )
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Text(
+                                text = stringResource(id = labelRes),
+                                style = MaterialTheme.typography.labelLarge,
+                                fontWeight = if (isUnitSelected) FontWeight.Bold else FontWeight.Medium,
+                                color = if (isUnitSelected) GuildGold else Color.White
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
 
     CharacterStyle.entries.forEach { style ->
         val isSelected = style == selectedStyle
@@ -678,8 +743,7 @@ fun OnboardingQuickStartBanner(
                     )
                 }
                 IconButton(
-                    onClick = onDismiss,
-                    modifier = Modifier.size(28.dp)
+                    onClick = onDismiss
                 ) {
                     Icon(
                         imageVector = Icons.Default.Close,

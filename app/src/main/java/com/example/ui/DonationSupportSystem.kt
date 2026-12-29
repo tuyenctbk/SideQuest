@@ -16,6 +16,7 @@ import android.graphics.RectF
 import android.net.Uri
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -30,6 +31,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -40,11 +42,13 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.automirrored.filled.DirectionsWalk
 import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Coffee
 import androidx.compose.material.icons.filled.ContentCopy
+import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.LockClock
 import androidx.compose.material.icons.filled.OpenInNew
@@ -81,9 +85,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -614,14 +620,14 @@ fun SupportDevelopmentScreen(
                         ) {
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = "PayPal: $paypalUrl",
+                                    text = stringResource(id = R.string.support_paypal_link_format, paypalUrl),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = Color.White,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis
                                 )
                                 Text(
-                                    text = "Ko-fi: $kofiUrl",
+                                    text = stringResource(id = R.string.support_kofi_link_format, kofiUrl),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     maxLines = 1,
@@ -914,11 +920,16 @@ fun SettingsSupportScreen(
     val cacheHitsSaved by viewModel.cacheHitsSaved.collectAsState()
     val paidImageCallsUsed by viewModel.paidImageCallsUsed.collectAsState()
     val autoNarrate by viewModel.voiceNarrator.autoNarrate.collectAsState()
+    val walkerPreferences by viewModel.walkerPreferences.collectAsState()
     val isOfflineCached by viewModel.isOfflinePackCached.collectAsState()
     val usageQuotaLedger by viewModel.usageQuotaLedger.collectAsState()
 
     // false = Unified Settings + SupportDevelopmentScreen view; true = Focused SupportDevelopmentScreen sub-route
     var isFocusedSupportRoute by rememberSaveable { mutableStateOf(false) }
+
+    var isWalkingExpanded by rememberSaveable { mutableStateOf(true) }
+    var isAiDataExpanded by rememberSaveable { mutableStateOf(false) }
+    var isSupportAccountExpanded by rememberSaveable { mutableStateOf(false) }
 
     var partnerName by rememberSaveable { mutableStateOf("") }
     var partnerOffer by rememberSaveable { mutableStateOf("") }
@@ -1082,43 +1093,138 @@ fun SettingsSupportScreen(
             }
         }
 
-        // 2. SupportDevelopmentScreen Composable rendered directly inside Settings Menu
+        // 2. Section 1 — Walking & Audio (Expanded by default)
         item {
-            SupportDevelopmentScreen(
-                onBackToSettings = null,
-                onStatusMessage = { msg ->
-                    viewModel.logDonationInteraction(msg)
-                    viewModel.showDonationStatusBanner(msg)
-                },
-                isPermanentSupporter = engagementState.isPermanentSupporter,
-                supporterTierTitle = engagementState.supporterTierTitle,
-                onCompleteGooglePlayPurchase = { tier ->
-                    viewModel.completeGooglePlaySupporterPurchase(tier)
+            ExpandableSettingsSection(
+                icon = Icons.AutoMirrored.Filled.DirectionsWalk,
+                title = stringResource(id = R.string.settings_section_walking_title),
+                subtitle = stringResource(
+                    id = R.string.settings_section_walking_subtitle,
+                    if (walkerPreferences.distanceUnit == com.example.model.DistanceUnit.METRIC) {
+                        stringResource(id = R.string.walker_prefs_unit_metric)
+                    } else {
+                        stringResource(id = R.string.walker_prefs_unit_imperial)
+                    },
+                    String.format(Locale.US, "%.2gx", walkerPreferences.voiceSpeed)
+                ),
+                accentColor = ArcaneEmerald,
+                expanded = isWalkingExpanded,
+                onToggle = { isWalkingExpanded = !isWalkingExpanded },
+                testTag = "settings_section_walking_toggle"
+            ) {
+                WalkerPreferencesCard(
+                    preferences = walkerPreferences,
+                    onSelectDistanceUnit = { viewModel.setDistanceUnit(it) },
+                    onSelectVoiceSpeed = { viewModel.setVoiceSpeed(it) },
+                    onToggleHaptics = { viewModel.setHapticsEnabled(it) },
+                    onTestVoiceSpeed = { viewModel.previewVoiceSpeedNarration() },
+                    onSelectStoryTone = { viewModel.setStoryTone(it) },
+                    onSelectNarrationLength = { viewModel.setNarrationLength(it) },
+                    onPreviewToneSample = { viewModel.previewToneSample(it) }
+                )
+
+                // Audio Narration & Offline Expedition Pack Settings
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(20.dp),
+                    colors = CardDefaults.cardColors(containerColor = ObsidianSurface),
+                    border = BorderStroke(1.dp, SlateCardSurface)
+                ) {
+                    Column(
+                        modifier = Modifier.padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.VolumeUp,
+                                contentDescription = null,
+                                tint = CyberCyan,
+                                modifier = Modifier.size(20.dp)
+                            )
+                            Text(
+                                text = stringResource(id = R.string.voice_offline_settings_eyebrow),
+                                style = MaterialTheme.typography.labelLarge,
+                                color = CyberCyan
+                            )
+                        }
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = stringResource(id = R.string.auto_narrate_title),
+                                    style = MaterialTheme.typography.titleSmall,
+                                    color = Color.White,
+                                    fontWeight = FontWeight.Bold
+                                )
+                                Text(
+                                    text = stringResource(id = R.string.auto_narrate_desc),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            Switch(
+                                checked = autoNarrate,
+                                onCheckedChange = { viewModel.voiceNarrator.toggleAutoNarrate() },
+                                modifier = Modifier.testTag("settings_auto_narrate_switch")
+                            )
+                        }
+
+                        HorizontalDivider(color = SlateCardSurface)
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = stringResource(id = R.string.precache_pack_title),
+                                    style = MaterialTheme.typography.titleSmall,
+                                    color = Color.White,
+                                    fontWeight = FontWeight.Bold
+                                )
+                                Text(
+                                    text = stringResource(id = R.string.precache_pack_desc),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            Switch(
+                                checked = isOfflineCached,
+                                onCheckedChange = { viewModel.toggleOfflineExpeditionCache() },
+                                modifier = Modifier.testTag("settings_offline_cache_switch")
+                            )
+                        }
+                    }
                 }
-            )
+            }
         }
 
-        // 2b. Onboarding Tour, App Event Logging & Smart Lifecycle Prompts Card
+        // 3. Section 2 — AI & Data
         item {
-            EngagementTelemetryAndPromptsCard(
-                telemetryState = telemetryState,
-                onReplayOnboarding = onReplayOnboarding,
-                onOpenRatePrompt = {
-                    viewModel.openSmartPromptManually(com.example.util.SmartPromptType.RATE_APP)
-                },
-                onOpenSharePrompt = {
-                    viewModel.openSmartPromptManually(com.example.util.SmartPromptType.SHARE_APP)
-                },
-                onOpenUpdatePrompt = {
-                    viewModel.openSmartPromptManually(com.example.util.SmartPromptType.UPDATE_APP)
-                }
-            )
-        }
-
-        // 3. Smart AI Quota, Capability Tiers & Value Receipt Playbook
-        item {
-            Card(
-                modifier = Modifier.fillMaxWidth().testTag("quota_ledger_settings_card"),
+            ExpandableSettingsSection(
+                icon = Icons.Default.AutoAwesome,
+                title = stringResource(id = R.string.settings_section_ai_title),
+                subtitle = stringResource(
+                    id = R.string.settings_section_ai_subtitle,
+                    usageQuotaLedger.getDailyChecksUsed(),
+                    usageQuotaLedger.getDailyLimit()
+                ),
+                accentColor = CyberCyan,
+                expanded = isAiDataExpanded,
+                onToggle = { isAiDataExpanded = !isAiDataExpanded },
+                testTag = "settings_section_ai_toggle"
+            ) {
+                // Smart AI Quota, Capability Tiers & Value Receipt Playbook
+                Card(
+                    modifier = Modifier.fillMaxWidth().testTag("quota_ledger_settings_card"),
                 shape = RoundedCornerShape(20.dp),
                 colors = CardDefaults.cardColors(containerColor = ObsidianSurface),
                 border = BorderStroke(
@@ -1330,97 +1436,52 @@ fun SettingsSupportScreen(
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
-            }
-        }
-
-        // 4. Audio Narration & Offline Expedition Pack Settings
-        item {
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(20.dp),
-                colors = CardDefaults.cardColors(containerColor = ObsidianSurface),
-                border = BorderStroke(1.dp, SlateCardSurface)
-            ) {
-                Column(
-                    modifier = Modifier.padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.VolumeUp,
-                            contentDescription = null,
-                            tint = CyberCyan,
-                            modifier = Modifier.size(20.dp)
-                        )
-                        Text(
-                            text = stringResource(id = R.string.voice_offline_settings_eyebrow),
-                            style = MaterialTheme.typography.labelLarge,
-                            color = CyberCyan
-                        )
-                    }
-
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = stringResource(id = R.string.auto_narrate_title),
-                                style = MaterialTheme.typography.titleSmall,
-                                color = Color.White,
-                                fontWeight = FontWeight.Bold
-                            )
-                            Text(
-                                text = stringResource(id = R.string.auto_narrate_desc),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                        Switch(
-                            checked = autoNarrate,
-                            onCheckedChange = { viewModel.voiceNarrator.toggleAutoNarrate() },
-                            modifier = Modifier.testTag("settings_auto_narrate_switch")
-                        )
-                    }
-
-                    HorizontalDivider(color = SlateCardSurface)
-
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = stringResource(id = R.string.precache_pack_title),
-                                style = MaterialTheme.typography.titleSmall,
-                                color = Color.White,
-                                fontWeight = FontWeight.Bold
-                            )
-                            Text(
-                                text = stringResource(id = R.string.precache_pack_desc),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                        Switch(
-                            checked = isOfflineCached,
-                            onCheckedChange = { viewModel.toggleOfflineExpeditionCache() },
-                            modifier = Modifier.testTag("settings_offline_cache_switch")
-                        )
-                    }
                 }
+
+                // Onboarding Tour, App Event Logging & Smart Lifecycle Prompts Card
+                EngagementTelemetryAndPromptsCard(
+                    telemetryState = telemetryState,
+                    onReplayOnboarding = onReplayOnboarding,
+                    onOpenRatePrompt = {
+                        viewModel.openSmartPromptManually(com.example.util.SmartPromptType.RATE_APP)
+                    },
+                    onOpenSharePrompt = {
+                        viewModel.openSmartPromptManually(com.example.util.SmartPromptType.SHARE_APP)
+                    },
+                    onOpenUpdatePrompt = {
+                        viewModel.openSmartPromptManually(com.example.util.SmartPromptType.UPDATE_APP)
+                    }
+                )
             }
         }
 
-        // 5. Adventurer's Guild Pass & Local Merchant Stop Tools
+        // 4. Section 3 — Support & Account
         item {
-            Card(
-                modifier = Modifier.fillMaxWidth(),
+            ExpandableSettingsSection(
+                icon = Icons.Default.Favorite,
+                title = stringResource(id = R.string.settings_section_support_title),
+                subtitle = stringResource(id = R.string.settings_section_support_subtitle),
+                accentColor = GuildGold,
+                expanded = isSupportAccountExpanded,
+                onToggle = { isSupportAccountExpanded = !isSupportAccountExpanded },
+                testTag = "settings_section_support_toggle"
+            ) {
+                SupportDevelopmentScreen(
+                    onBackToSettings = null,
+                    onStatusMessage = { msg ->
+                        viewModel.logDonationInteraction(msg)
+                        viewModel.showDonationStatusBanner(msg)
+                    },
+                    isPermanentSupporter = engagementState.isPermanentSupporter,
+                    supporterTierTitle = engagementState.supporterTierTitle,
+                    onCompleteGooglePlayPurchase = { tier ->
+                        viewModel.completeGooglePlaySupporterPurchase(tier)
+                    }
+                )
+
+                // Adventurer's Guild Pass & Local Merchant Stop Tools
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(20.dp),
                 colors = CardDefaults.cardColors(containerColor = ObsidianSurface),
                 border = BorderStroke(1.dp, GuildGold.copy(alpha = 0.45f))
@@ -1543,31 +1604,131 @@ fun SettingsSupportScreen(
                     }
                 }
             }
-        }
 
-        // 6. Account & Sign Out
-        item {
-            OutlinedButton(
-                onClick = onSignOut,
+                // Account & Sign Out
+                OutlinedButton(
+                    onClick = onSignOut,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 48.dp)
+                        .testTag("settings_sign_out_button"),
+                    shape = RoundedCornerShape(14.dp),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.7f))
+                ) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.Logout,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.error,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(
+                        text = stringResource(id = R.string.sign_out_adventurer_btn),
+                        color = MaterialTheme.colorScheme.error,
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ExpandableSettingsSection(
+    icon: ImageVector,
+    title: String,
+    subtitle: String,
+    accentColor: Color,
+    expanded: Boolean,
+    onToggle: () -> Unit,
+    testTag: String,
+    content: @Composable () -> Unit
+) {
+    val chevronRotation by animateFloatAsState(
+        targetValue = if (expanded) 180f else 0f,
+        label = "settings_section_chevron"
+    )
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        Surface(
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 60.dp)
+                .clip(RoundedCornerShape(18.dp))
+                .clickable(onClick = onToggle)
+                .testTag(testTag),
+            shape = RoundedCornerShape(18.dp),
+            color = if (expanded) ElevatedSanctum else ObsidianSurface,
+            border = BorderStroke(
+                width = 1.dp,
+                color = if (expanded) accentColor.copy(alpha = 0.65f) else SlateCardSurface
+            )
+        ) {
+            Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .testTag("settings_sign_out_button"),
-                shape = RoundedCornerShape(14.dp),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.7f))
+                    .padding(horizontal = 14.dp, vertical = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.Logout,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.error,
-                    modifier = Modifier.size(18.dp)
-                )
+                Row(
+                    modifier = Modifier.weight(1f),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(40.dp)
+                            .clip(CircleShape)
+                            .background(accentColor.copy(alpha = 0.16f)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = icon,
+                            contentDescription = null,
+                            tint = accentColor,
+                            modifier = Modifier.size(20.dp)
+                        )
+                    }
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = title,
+                            style = MaterialTheme.typography.titleMedium,
+                            color = Color.White,
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        Text(
+                            text = subtitle,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                }
                 Spacer(modifier = Modifier.width(8.dp))
-                Text(
-                    text = stringResource(id = R.string.sign_out_adventurer_btn),
-                    color = MaterialTheme.colorScheme.error,
-                    style = MaterialTheme.typography.labelLarge,
-                    fontWeight = FontWeight.Bold
+                Icon(
+                    imageVector = Icons.Default.ExpandMore,
+                    contentDescription = null,
+                    tint = if (expanded) accentColor else MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier
+                        .size(24.dp)
+                        .rotate(chevronRotation)
                 )
+            }
+        }
+
+        AnimatedVisibility(visible = expanded) {
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                content()
             }
         }
     }

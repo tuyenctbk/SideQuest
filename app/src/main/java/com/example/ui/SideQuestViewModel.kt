@@ -28,6 +28,10 @@ import com.example.model.NeighborhoodStanding
 import com.example.model.OfficialHeritageTrail
 import com.example.model.PartyMemberStatus
 import com.example.model.PartyRole
+import com.example.model.SharedPartyPing
+import com.example.model.SkillCheckAttribute
+import com.example.model.SkillCheckEngine
+import com.example.model.SkillCheckOutcome
 import com.example.model.PresetCityRegion
 import com.example.model.RealLandmark
 import com.example.model.RelicArtUiState
@@ -36,6 +40,20 @@ import com.example.model.SmartQuotaRecoveryState
 import com.example.model.TavernVoucher
 import com.example.model.UsageQuotaLedger
 import com.example.model.VisionScanResult
+import com.example.model.ActiveLoadoutSummary
+import com.example.model.BranchingStoryEngine
+import com.example.model.ExpeditionStoryState
+import com.example.model.GearLoadoutEngine
+import com.example.model.HeroRpgProfileSnapshot
+import com.example.model.HeroStatsAndForgeEngine
+import com.example.model.LoadoutSlot
+import com.example.model.PhotoProofSource
+import com.example.model.RankUpCelebrationEvent
+import com.example.model.StoryChoiceOption
+import com.example.model.StoryTrait
+import com.example.model.WalkingStreakEngine
+import com.example.model.WalkingStreakState
+import com.example.model.WalkingStreakStore
 import com.example.model.WorldAtmosphereEvent
 import com.example.util.AiModelConfig
 import com.example.util.AiModelConfig.AiCapability
@@ -43,8 +61,13 @@ import com.example.util.AiModelConfig.AiExecutionTier
 import com.example.util.AppEngagementTracker
 import com.example.util.AppEventType
 import com.example.util.EngagementTelemetryState
+import com.example.util.LiveNavigationState
+import com.example.util.LiveNavigationTracker
+import com.example.util.NavigationSignalMode
+import com.example.util.RpgTrophyCardRenderer
 import com.example.util.SmartPromptType
 import com.example.util.VoiceNarrator
+import com.example.util.WaypointCuePlayer
 import com.google.firebase.Firebase
 import com.google.firebase.Timestamp
 import com.google.firebase.ai.type.QuotaExceededException
@@ -59,6 +82,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -230,6 +254,14 @@ class SideQuestViewModel(
         _guestInventoryState.asStateFlow()
     }
 
+    val activeLoadoutSummary: StateFlow<ActiveLoadoutSummary> = inventoryState
+        .map { items -> GearLoadoutEngine.computeLoadout(items) }
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.Eagerly,
+            initialValue = ActiveLoadoutSummary()
+        )
+
     val artifactsState: StateFlow<List<FoundArtifact>> = if (isAuthenticatedSession) {
         firestoreRepo.observeArtifacts(currentUserId)
             .catch { error ->
@@ -296,6 +328,42 @@ class SideQuestViewModel(
 
     private val _rewardBanner = MutableStateFlow<String?>(null)
     val rewardBanner: StateFlow<String?> = _rewardBanner.asStateFlow()
+
+    // Daily Walking Streak & Milestone Relics
+    private val walkingStreakStore = WalkingStreakStore(appContext)
+    private val _walkingStreakState = MutableStateFlow(walkingStreakStore.loadState())
+    val walkingStreakState: StateFlow<WalkingStreakState> = _walkingStreakState.asStateFlow()
+
+    // Walker QoL Preferences (Distance Units, Voice Speed, Haptic Arrival Alerts)
+    private val walkerPreferencesStore = com.example.model.WalkerPreferencesStore(appContext)
+    private val _walkerPreferences = MutableStateFlow(walkerPreferencesStore.load())
+    val walkerPreferences: StateFlow<com.example.model.WalkerPreferences> = _walkerPreferences.asStateFlow()
+
+    // Saved Favorite Custom Walks (persistent across sessions)
+    private val savedWalkPlanStore = com.example.model.SavedWalkPlanStore(appContext)
+    private val _savedWalkPlans = MutableStateFlow(savedWalkPlanStore.load())
+    val savedWalkPlans: StateFlow<List<com.example.model.SavedWalkPlan>> = _savedWalkPlans.asStateFlow()
+
+    // Weekly Walking Goals (Distance, Stops, Completed Walks)
+    private val weeklyGoalsStore = com.example.model.WeeklyGoalsStore(appContext)
+    private val _weeklyGoalsState = MutableStateFlow(weeklyGoalsStore.load())
+    val weeklyGoalsState: StateFlow<com.example.model.WeeklyGoalsState> = _weeklyGoalsState.asStateFlow()
+
+    // Daily Rotating Micro-Quests / Bounties (with Streak Bonus XP & midnight reset)
+    private val dailyBountiesStore = com.example.model.DailyBountiesStore(appContext)
+    private val _dailyBountiesState = MutableStateFlow(dailyBountiesStore.load())
+    val dailyBountiesState: StateFlow<com.example.model.DailyBountiesState> = _dailyBountiesState.asStateFlow()
+
+    // Expedition Completion Recap Celebration Modal
+    private val _activeExpeditionRecap = MutableStateFlow<com.example.model.ExpeditionRecapData?>(null)
+    val activeExpeditionRecap: StateFlow<com.example.model.ExpeditionRecapData?> = _activeExpeditionRecap.asStateFlow()
+
+    // Real Camera / Gallery Photo Proof Cache (for Vision verification & visual Trophy Cards)
+    private val _lastCapturedPhoto = MutableStateFlow<Bitmap?>(null)
+    val lastCapturedPhoto: StateFlow<Bitmap?> = _lastCapturedPhoto.asStateFlow()
+
+    private val _lastPhotoProofSource = MutableStateFlow(PhotoProofSource.PLAQUE_FALLBACK)
+    val lastPhotoProofSource: StateFlow<PhotoProofSource> = _lastPhotoProofSource.asStateFlow()
 
     private val _chatMessages = MutableStateFlow<List<ChatMessage>>(emptyList())
     val chatMessages: StateFlow<List<ChatMessage>> = _chatMessages.asStateFlow()
@@ -376,12 +444,91 @@ class SideQuestViewModel(
     private val _isOfflinePackCached = MutableStateFlow(false)
     val isOfflinePackCached: StateFlow<Boolean> = _isOfflinePackCached.asStateFlow()
 
+    // Live GPS Proximity, Compass Bearing & Indoor Fallback Navigation
+    private val liveNavTracker: LiveNavigationTracker? = appContext?.let { ctx ->
+        LiveNavigationTracker(ctx) { walkedDelta ->
+            _dailyWalkMetersLogged.value = (_dailyWalkMetersLogged.value + walkedDelta).coerceAtMost(5000)
+        }
+    }
+    private val _fallbackLiveNavState = MutableStateFlow(LiveNavigationState())
+    val liveNavState: StateFlow<LiveNavigationState> = liveNavTracker?.state ?: _fallbackLiveNavState.asStateFlow()
+
+    // Branching Story Choices & Lasting Expedition Consequences
+    private val _expeditionStoryState = MutableStateFlow(ExpeditionStoryState())
+    val expeditionStoryState: StateFlow<ExpeditionStoryState> = _expeditionStoryState.asStateFlow()
+
+    private val _rankUpCelebration = MutableStateFlow<RankUpCelebrationEvent?>(null)
+    val rankUpCelebration: StateFlow<RankUpCelebrationEvent?> = _rankUpCelebration.asStateFlow()
+
+    val heroRpgSnapshot: StateFlow<HeroRpgProfileSnapshot> = combine(
+        combine(profileState, _selectedStyle, activeLoadoutSummary) { profile, style, loadout ->
+            Triple(profile, style, loadout)
+        },
+        combine(_expeditionStoryState, inventoryState, artifactsState) { story, inv, arts ->
+            Triple(story, inv, arts)
+        }
+    ) { (profile, style, loadout), (story, inv, arts) ->
+        HeroStatsAndForgeEngine.computeHeroSnapshot(
+            profile = profile,
+            style = style,
+            loadout = loadout,
+            storyState = story,
+            inventory = inv,
+            artifacts = arts
+        )
+    }.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.Eagerly,
+        initialValue = HeroRpgProfileSnapshot()
+    )
+
+    fun dismissRankUpCelebration() {
+        _rankUpCelebration.value = null
+    }
+
+    val districtMasterySnapshot: StateFlow<com.example.model.DistrictMasterySnapshot> = combine(
+        _regionName,
+        _landmarks,
+        completedQuestsState,
+        artifactsState
+    ) { region, activeLandmarks, quests, arts ->
+        com.example.model.DistrictMasteryEngine.computeSnapshot(
+            activeRegionName = region,
+            activeLandmarks = activeLandmarks,
+            completedQuests = quests,
+            artifacts = arts,
+            defaultDistrictLabel = getStr(R.string.district_default_name, "Local Sector")
+        )
+    }.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.Eagerly,
+        initialValue = com.example.model.DistrictMasterySnapshot()
+    )
+
+    private var lastAnnouncedApproachLandmarkId: String? = null
+    private var lastAnnouncedArrivalLandmarkId: String? = null
+
     // Suggestion 5: Hands-Free "Pocket Dungeon Master" Auto-Proximity Walk Mode
     private val _isPocketWalkModeActive = MutableStateFlow(false)
     val isPocketWalkModeActive: StateFlow<Boolean> = _isPocketWalkModeActive.asStateFlow()
 
     private val _pocketWalkProximityMeters = MutableStateFlow(110)
     val pocketWalkProximityMeters: StateFlow<Int> = _pocketWalkProximityMeters.asStateFlow()
+
+    private val _pocketWalkPacePreset = MutableStateFlow(com.example.model.WalkPacePreset.STEADY)
+    val pocketWalkPacePreset: StateFlow<com.example.model.WalkPacePreset> = _pocketWalkPacePreset.asStateFlow()
+
+    private val _isAutoTurnCueEnabled = MutableStateFlow(true)
+    val isAutoTurnCueEnabled: StateFlow<Boolean> = _isAutoTurnCueEnabled.asStateFlow()
+
+    private val _isRestBreakDismissed = MutableStateFlow(false)
+    val isRestBreakDismissed: StateFlow<Boolean> = _isRestBreakDismissed.asStateFlow()
+
+    private val _pocketWalkStartEpochMs = MutableStateFlow<Long?>(null)
+    val pocketWalkStartEpochMs: StateFlow<Long?> = _pocketWalkStartEpochMs.asStateFlow()
+
+    private val _pocketWalkSessionMeters = MutableStateFlow(0)
+    val pocketWalkSessionMeters: StateFlow<Int> = _pocketWalkSessionMeters.asStateFlow()
 
     private var pocketWalkJob: Job? = null
 
@@ -489,6 +636,48 @@ class SideQuestViewModel(
     )
     val partyMembers: StateFlow<List<PartyMemberStatus>> = _partyMembers.asStateFlow()
 
+    private val _sharedPartyPings = MutableStateFlow<List<SharedPartyPing>>(
+        listOf(
+            SharedPartyPing(
+                id = "ping_1",
+                senderName = "Aria_Vanguard",
+                landmarkId = "lm_1",
+                landmarkName = "Ferry Building",
+                latitude = 37.7955,
+                longitude = -122.3937,
+                note = "Found historic cornerstone inscription here!",
+                timestampEpochMs = System.currentTimeMillis() - 120_000L
+            )
+        )
+    )
+    val sharedPartyPings: StateFlow<List<SharedPartyPing>> = _sharedPartyPings.asStateFlow()
+
+    fun sendSharedPartyPing(landmarkId: String, landmarkName: String, lat: Double, lon: Double, note: String) {
+        val profileName = profileState.value?.displayName?.ifBlank { null } ?: "Adventurer"
+        val newPing = SharedPartyPing(
+            id = "ping_${System.currentTimeMillis()}",
+            senderName = profileName,
+            landmarkId = landmarkId,
+            landmarkName = landmarkName,
+            latitude = lat,
+            longitude = lon,
+            note = note.ifBlank { "Shared waypoint ping from party radar." },
+            timestampEpochMs = System.currentTimeMillis()
+        )
+        _sharedPartyPings.value = listOf(newPing) + _sharedPartyPings.value.take(4)
+        val dayKey = com.example.model.DailyBountiesEngine.currentDayKey()
+        val updatedDaily = com.example.model.DailyBountiesEngine.recordPartyPingShared(
+            state = _dailyBountiesState.value,
+            dayKey = dayKey
+        )
+        _dailyBountiesState.value = updatedDaily
+        dailyBountiesStore.save(updatedDaily)
+        _rewardBanner.value = getStr(
+            R.string.radar_ping_broadcast_banner,
+            "Co-Op Party Waypoint Ping Broadcasted! +50 Shared XP"
+        )
+    }
+
     private val _dailyBounties = MutableStateFlow(
         listOf(
             GuildBounty(
@@ -533,6 +722,11 @@ class SideQuestViewModel(
             )
         }
         _landmarks.value = seeded
+        voiceNarrator.setSpeechRateMultiplier(_walkerPreferences.value.voiceSpeed)
+        voiceNarrator.setStoryTone(_walkerPreferences.value.storyTone)
+        syncNavigationTarget()
+        observeLiveNavigationUpdates()
+        observeLoadoutRadarBonus()
         _chatMessages.value = listOf(
             ChatMessage(
                 id = UUID.randomUUID().toString(),
@@ -816,6 +1010,7 @@ class SideQuestViewModel(
                     "Honor Pledge Verified! +${fallbackResult.bonusXp} XP & Walking Streak Preserved (0 cloud tokens)!",
                     fallbackResult.bonusXp
                 )
+                recordWalkingStreakActivity(landmarkName = fallbackResult.landmarkTitle)
                 recordCoreOperationSuccess("Honor Pledge (${fallbackResult.landmarkTitle})")
                 engagementTracker.logEvent(
                     type = AppEventType.VISION_SCAN_VERIFIED,
@@ -1220,17 +1415,170 @@ class SideQuestViewModel(
         }
     }
 
-    // Suggestion 5: Hands-Free Pocket Dungeon Master Walk Mode
+    private fun observeLoadoutRadarBonus() {
+        viewModelScope.launch {
+            activeLoadoutSummary.collect { loadout ->
+                liveNavTracker?.setArrivalRadiusBonusMeters(loadout.radarRangeBonusMeters)
+            }
+        }
+    }
+
+    private fun observeLiveNavigationUpdates() {
+        val tracker = liveNavTracker ?: return
+        viewModelScope.launch {
+            tracker.state.collect { nav ->
+                _pocketWalkProximityMeters.value = nav.distanceToTargetMeters
+                if (!_isPocketWalkModeActive.value) return@collect
+                val currentLm = _landmarks.value.getOrNull(_selectedLandmarkIndex.value) ?: return@collect
+
+                if (nav.isWithinArrivalZone && lastAnnouncedArrivalLandmarkId != currentLm.id) {
+                    lastAnnouncedArrivalLandmarkId = currentLm.id
+                    lastAnnouncedApproachLandmarkId = currentLm.id
+                    val arrival = "Waypoint reached: ${currentLm.name}. ${currentLm.loreSnippet} Challenge: ${currentLm.questChallenge}"
+                    _rewardBanner.value = getStr(
+                        R.string.vm_pocket_arrived_format,
+                        "Arrived at ${currentLm.name}! Auto-narrating waypoint briefing.",
+                        currentLm.name
+                    )
+                    voiceNarrator.speak(
+                        arrival,
+                        _selectedStyle.value,
+                        title = getStr(R.string.vm_pocket_arrived_title_format, "Arrived • ${currentLm.name}", currentLm.name)
+                    )
+                } else if (nav.isApproachingTarget && !nav.isWithinArrivalZone && lastAnnouncedApproachLandmarkId != currentLm.id) {
+                    lastAnnouncedApproachLandmarkId = currentLm.id
+                    val cue = "Proximity alert: ${nav.distanceToTargetMeters} meters ${nav.cardinalDirection} to ${currentLm.name}. ${currentLm.rpgNodeTitle} energy signature rising."
+                    voiceNarrator.speak(
+                        cue,
+                        _selectedStyle.value,
+                        title = getStr(R.string.vm_pocket_proximity_title_format, "45m to ${currentLm.name}", currentLm.name)
+                    )
+                }
+            }
+        }
+    }
+
+    private fun syncNavigationTarget() {
+        val lm = _landmarks.value.getOrNull(_selectedLandmarkIndex.value) ?: return
+        val (origLat, origLon) = _userCoordinates.value
+        val tracker = liveNavTracker
+        if (tracker != null) {
+            tracker.setNavigationTarget(
+                originLatitude = origLat,
+                originLongitude = origLon,
+                targetLatitude = lm.latitude,
+                targetLongitude = lm.longitude,
+                fallbackDistanceMeters = lm.distanceMeters
+            )
+            _pocketWalkProximityMeters.value = tracker.state.value.distanceToTargetMeters
+        } else {
+            val bearing = com.example.util.LiveNavigationMath.computeBearingDegrees(
+                origLat, origLon, lm.latitude, lm.longitude
+            )
+            _fallbackLiveNavState.value = _fallbackLiveNavState.value.copy(
+                bearingToTargetDegrees = bearing,
+                relativeArrowAngleDegrees = bearing,
+                cardinalDirection = com.example.util.LiveNavigationMath.cardinalDirection(bearing),
+                distanceToTargetMeters = lm.distanceMeters,
+                isWithinArrivalZone = lm.distanceMeters <= com.example.util.LiveNavigationMath.ARRIVAL_RADIUS_METERS,
+                isApproachingTarget = lm.distanceMeters <= com.example.util.LiveNavigationMath.APPROACH_RADIUS_METERS
+            )
+            _pocketWalkProximityMeters.value = lm.distanceMeters
+        }
+    }
+
+    fun startLiveNavigationTracking() {
+        syncNavigationTarget()
+        liveNavTracker?.startTracking()
+    }
+
+    fun stopLiveNavigationTracking() {
+        liveNavTracker?.stopTracking()
+    }
+
+    fun toggleIndoorNavigationFallback() {
+        val tracker = liveNavTracker ?: return
+        val currentlyIndoor = tracker.state.value.signalMode == NavigationSignalMode.INDOOR_FALLBACK &&
+            tracker.state.value.hasLocationPermission &&
+            tracker.state.value.userLat != null
+        tracker.setIndoorFallbackForced(!currentlyIndoor)
+        val newMode = tracker.state.value.signalMode
+        _rewardBanner.value = if (newMode == NavigationSignalMode.LIVE_GPS) {
+            getStr(R.string.hud_gps_live_active, "Live GPS proximity & compass bearing active.")
+        } else {
+            getStr(R.string.hud_indoor_fallback_active, "Indoor fallback active — tap Step Closer to advance to the waypoint.")
+        }
+    }
+
+    fun advanceIndoorApproachStep(stepMeters: Int = 45) {
+        val tracker = liveNavTracker
+        val updatedNav = if (tracker != null) {
+            tracker.advanceIndoorApproach(stepMeters)
+        } else {
+            val nextDist = (_fallbackLiveNavState.value.distanceToTargetMeters - stepMeters).coerceAtLeast(0)
+            val updated = _fallbackLiveNavState.value.copy(
+                distanceToTargetMeters = nextDist,
+                isWithinArrivalZone = nextDist <= com.example.util.LiveNavigationMath.ARRIVAL_RADIUS_METERS,
+                isApproachingTarget = nextDist <= com.example.util.LiveNavigationMath.APPROACH_RADIUS_METERS,
+                indoorSimulatedWalkedMeters = _fallbackLiveNavState.value.indoorSimulatedWalkedMeters + stepMeters
+            )
+            _fallbackLiveNavState.value = updated
+            updated
+        }
+        _dailyWalkMetersLogged.value = (_dailyWalkMetersLogged.value + stepMeters).coerceAtMost(5000)
+        if (_isPocketWalkModeActive.value) {
+            _pocketWalkSessionMeters.value = (_pocketWalkSessionMeters.value + stepMeters).coerceAtMost(50_000)
+        }
+        _pocketWalkProximityMeters.value = updatedNav.distanceToTargetMeters
+
+        val activeLm = _landmarks.value.getOrNull(_selectedLandmarkIndex.value)
+        if (activeLm != null && updatedNav.isWithinArrivalZone) {
+            _rewardBanner.value = getStr(
+                R.string.vm_pocket_arrived_format,
+                "Arrived at ${activeLm.name}! Auto-narrating waypoint briefing.",
+                activeLm.name
+            )
+            if (_isPocketWalkModeActive.value || voiceNarrator.autoNarrate.value) {
+                if (lastAnnouncedArrivalLandmarkId != activeLm.id) {
+                    lastAnnouncedArrivalLandmarkId = activeLm.id
+                    voiceNarrator.speak(
+                        text = "Waypoint reached: ${activeLm.name}. ${activeLm.loreSnippet}",
+                        style = _selectedStyle.value,
+                        title = getStr(R.string.vm_pocket_arrived_title_format, "Arrived • ${activeLm.name}", activeLm.name)
+                    )
+                }
+            }
+        }
+    }
+
+    fun getBranchingChoicesForLandmark(landmark: RealLandmark): List<StoryChoiceOption> {
+        return BranchingStoryEngine.buildOptionsForLandmark(
+            landmark = landmark,
+            style = _selectedStyle.value,
+            storyState = _expeditionStoryState.value
+        )
+    }
+
+    // Suggestion 5: Hands-Free Pocket Dungeon Master Walk Mode (Live GPS + Indoor Fallback)
     fun togglePocketWalkMode() {
         val next = !_isPocketWalkModeActive.value
         _isPocketWalkModeActive.value = next
         pocketWalkJob?.cancel()
 
         if (next) {
+            _pocketWalkStartEpochMs.value = System.currentTimeMillis()
+            _pocketWalkSessionMeters.value = 0
+            _isRestBreakDismissed.value = false
+            startLiveNavigationTracking()
             val activeLm = _landmarks.value.getOrNull(_selectedLandmarkIndex.value)
-            _pocketWalkProximityMeters.value = 95
-            val startMsg = "Pocket Dungeon Master active. Keep your phone in your pocket—I will narrate spatial proximity cues as you approach ${activeLm?.name ?: "your next waypoint"}."
+            val nav = liveNavState.value
+            _pocketWalkProximityMeters.value = nav.distanceToTargetMeters
             val waypointFallback = activeLm?.name ?: "waypoint"
+            val startMsg = if (nav.isLiveGpsLocked) {
+                "Pocket Dungeon Master active with live GPS lock. ${nav.distanceToTargetMeters} meters ${nav.cardinalDirection} to $waypointFallback."
+            } else {
+                "Pocket Dungeon Master active in indoor fallback. Keep walking or tap Step Closer to approach $waypointFallback."
+            }
             _rewardBanner.value = getStr(
                 R.string.vm_pocket_dm_on_format,
                 "Hands-Free Pocket DM Mode ON • Tracking proximity to $waypointFallback",
@@ -1241,42 +1589,30 @@ class SideQuestViewModel(
                 _selectedStyle.value,
                 title = getStr(R.string.vm_pocket_dm_title, "Pocket DM • Hands-Free Mode")
             )
-
-            pocketWalkJob = viewModelScope.launch {
-                val steps = listOf(75, 45, 15, 0)
-                for (dist in steps) {
-                    delay(4500L)
-                    if (!_isPocketWalkModeActive.value) break
-                    _pocketWalkProximityMeters.value = dist
-                    val currentLm = _landmarks.value.getOrNull(_selectedLandmarkIndex.value) ?: break
-                    when (dist) {
-                        45 -> {
-                            val cue = "Proximity alert: 45 meters to ${currentLm.name}. ${currentLm.rpgNodeTitle} energy signature rising."
-                            voiceNarrator.speak(
-                                cue,
-                                _selectedStyle.value,
-                                title = getStr(R.string.vm_pocket_proximity_title_format, "45m to ${currentLm.name}", currentLm.name)
-                            )
-                        }
-                        0 -> {
-                            val arrival = "Waypoint reached: ${currentLm.name}. ${currentLm.loreSnippet} Challenge: ${currentLm.questChallenge}"
-                            _rewardBanner.value = getStr(
-                                R.string.vm_pocket_arrived_format,
-                                "Arrived at ${currentLm.name}! Auto-narrating waypoint briefing.",
-                                currentLm.name
-                            )
-                            voiceNarrator.speak(
-                                arrival,
-                                _selectedStyle.value,
-                                title = getStr(R.string.vm_pocket_arrived_title_format, "Arrived • ${currentLm.name}", currentLm.name)
-                            )
-                        }
-                    }
-                }
-            }
         } else {
+            _pocketWalkStartEpochMs.value = null
             _rewardBanner.value = getStr(R.string.vm_pocket_dm_paused, "Hands-Free Pocket DM Mode paused.")
         }
+    }
+
+    fun setPocketWalkPacePreset(preset: com.example.model.WalkPacePreset) {
+        _pocketWalkPacePreset.value = preset
+    }
+
+    fun toggleAutoTurnCue() {
+        _isAutoTurnCueEnabled.value = !_isAutoTurnCueEnabled.value
+    }
+
+    fun dismissRestBreakSuggestion() {
+        _isRestBreakDismissed.value = true
+    }
+
+    fun speakTurnCueAnnouncement(spokenText: String) {
+        voiceNarrator.speak(
+            text = spokenText,
+            style = _selectedStyle.value,
+            title = getStr(R.string.pocket_walk_card_title, "Pocket Walk Guide")
+        )
     }
 
     // Suggestion 2: Activate Curated Official Heritage Trail
@@ -1306,8 +1642,222 @@ class SideQuestViewModel(
         )
     }
 
+    fun setDistanceUnit(unit: com.example.model.DistanceUnit) {
+        val updated = _walkerPreferences.value.copy(distanceUnit = unit)
+        _walkerPreferences.value = updated
+        walkerPreferencesStore.save(updated)
+    }
+
+    fun setVoiceSpeed(speed: Float) {
+        val clamped = speed.coerceIn(
+            com.example.model.WalkerPreferences.MIN_VOICE_SPEED,
+            com.example.model.WalkerPreferences.MAX_VOICE_SPEED
+        )
+        val updated = _walkerPreferences.value.copy(voiceSpeed = clamped)
+        _walkerPreferences.value = updated
+        walkerPreferencesStore.save(updated)
+        voiceNarrator.setSpeechRateMultiplier(clamped)
+    }
+
+    fun setHapticsEnabled(enabled: Boolean) {
+        val updated = _walkerPreferences.value.copy(hapticsEnabled = enabled)
+        _walkerPreferences.value = updated
+        walkerPreferencesStore.save(updated)
+    }
+
+    fun setStoryTone(tone: com.example.model.DmStoryTone) {
+        val updated = _walkerPreferences.value.copy(storyTone = tone)
+        _walkerPreferences.value = updated
+        walkerPreferencesStore.save(updated)
+        voiceNarrator.setStoryTone(tone)
+    }
+
+    fun setNarrationLength(length: com.example.model.DmNarrationLength) {
+        val updated = _walkerPreferences.value.copy(narrationLength = length)
+        _walkerPreferences.value = updated
+        walkerPreferencesStore.save(updated)
+    }
+
+    fun previewToneSample(tone: com.example.model.DmStoryTone) {
+        setStoryTone(tone)
+        val style = _selectedStyle.value
+        val sample = when (tone) {
+            com.example.model.DmStoryTone.COZY -> getStr(
+                R.string.dm_tone_sample_cozy,
+                "Warm morning air and quiet cobblestones ahead—let us enjoy this corner together."
+            )
+            com.example.model.DmStoryTone.MYSTERIOUS -> getStr(
+                R.string.dm_tone_sample_mysterious,
+                "Hush now... that carved stone ahead hides a secret most walkers pass without a glance."
+            )
+            com.example.model.DmStoryTone.EPIC -> getStr(
+                R.string.dm_tone_sample_epic,
+                "Lift your lantern high, adventurer—a legendary landmark rises just ahead on your path!"
+            )
+            com.example.model.DmStoryTone.WITTY -> getStr(
+                R.string.dm_tone_sample_witty,
+                "Try not to look suspiciously heroic while staring at that plaque, alright?"
+            )
+        }
+        voiceNarrator.speak(sample, style, title = style.narratorTitle, toneOverride = tone)
+    }
+
+    fun previewVoiceSpeedNarration() {
+        val style = _selectedStyle.value
+        val sample = getStr(
+            R.string.walker_prefs_voice_sample,
+            "Compass locked. Your next landmark awaits just ahead."
+        )
+        voiceNarrator.speak(sample, style, title = style.narratorTitle)
+    }
+
+    fun applyCustomWalkPlan(plan: com.example.model.CustomWalkPlan) {
+        _activeQuestTitle.value = plan.title
+        _activeQuestIntro.value = getStr(
+            R.string.walk_planner_applied_intro_format,
+            "Custom ${plan.duration.minutes}-minute walk plotted with ${plan.stops.size} stops.",
+            plan.duration.minutes,
+            plan.stops.size
+        )
+        _regionName.value = plan.regionName
+        _landmarks.value = plan.stops
+        _selectedLandmarkIndex.value = 0
+        _activeFirestoreQuestId.value = null
+        _lastVisionScanResult.value = null
+        _expeditionStoryState.value = ExpeditionStoryState()
+        syncNavigationTarget()
+
+        val formattedDist = _walkerPreferences.value.distanceUnit.formatShort(plan.totalDistanceMeters)
+        _rewardBanner.value = getStr(
+            R.string.walk_planner_applied_banner_format,
+            "Planned Walk Ready: ${plan.title} • $formattedDist • ${plan.stops.size} stops",
+            plan.title,
+            formattedDist,
+            plan.stops.size
+        )
+
+        if (voiceNarrator.autoNarrate.value) {
+            voiceNarrator.speak(
+                _activeQuestIntro.value,
+                _selectedStyle.value,
+                title = plan.title
+            )
+        }
+    }
+
+    fun saveFavoriteWalkPlan(plan: com.example.model.CustomWalkPlan) {
+        val candidate = com.example.model.SavedWalkPlan.fromCustomPlan(plan)
+        val deduped = _savedWalkPlans.value.filterNot {
+            it.id == candidate.id || it.title.equals(candidate.title, ignoreCase = true)
+        }
+        val updated = (listOf(candidate) + deduped).take(com.example.model.SavedWalkPlanStore.MAX_SAVED_WALKS)
+        _savedWalkPlans.value = updated
+        savedWalkPlanStore.save(updated)
+        _rewardBanner.value = getStr(
+            R.string.walk_planner_saved_banner_format,
+            "Saved favorite walk: ${candidate.title}",
+            candidate.title
+        )
+    }
+
+    fun deleteSavedWalkPlan(planId: String) {
+        val updated = _savedWalkPlans.value.filterNot { it.id == planId }
+        _savedWalkPlans.value = updated
+        savedWalkPlanStore.save(updated)
+    }
+
+    fun dismissExpeditionRecap() {
+        _activeExpeditionRecap.value = null
+    }
+
+    fun claimWeeklyGoalReward(type: com.example.model.WeeklyGoalType) {
+        val weekKey = com.example.model.WeeklyGoalsEngine.currentWeekKey()
+        val (updated, rewardXp) = com.example.model.WeeklyGoalsEngine.claimGoal(
+            state = _weeklyGoalsState.value,
+            type = type,
+            weekKey = weekKey
+        )
+        if (rewardXp <= 0L) return
+        _weeklyGoalsState.value = updated
+        weeklyGoalsStore.save(updated)
+        viewModelScope.launch {
+            try {
+                persistAwardProgress(xpDelta = rewardXp, landmarksDelta = 0L, questsCompletedDelta = 0L)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.w(TAG, "Failed awarding weekly goal XP", e)
+            }
+        }
+        _rewardBanner.value = getStr(
+            R.string.weekly_goal_claimed_banner_format,
+            "Weekly Goal Claimed! +$rewardXp XP",
+            rewardXp
+        )
+    }
+
+    fun claimDailyBountyReward(challengeId: String) {
+        val dayKey = com.example.model.DailyBountiesEngine.currentDayKey()
+        val streakDays = _walkingStreakState.value.currentStreakDays
+        val (updated, rewardXp) = com.example.model.DailyBountiesEngine.claimChallenge(
+            state = _dailyBountiesState.value,
+            challengeId = challengeId,
+            streakDays = streakDays,
+            dayKey = dayKey
+        )
+        if (rewardXp <= 0L) return
+        _dailyBountiesState.value = updated
+        dailyBountiesStore.save(updated)
+        WaypointCuePlayer.playArrivalChime()
+        viewModelScope.launch {
+            try {
+                persistAwardProgress(xpDelta = rewardXp, landmarksDelta = 0L, questsCompletedDelta = 0L)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.w(TAG, "Failed awarding daily bounty XP", e)
+            }
+        }
+        _rewardBanner.value = getStr(
+            R.string.daily_bounty_claimed_banner_format,
+            "Daily Bounty Claimed! +$rewardXp XP",
+            rewardXp
+        )
+    }
+
+    fun claimDailyBountyAllClearBonus() {
+        val dayKey = com.example.model.DailyBountiesEngine.currentDayKey()
+        val streakDays = _walkingStreakState.value.currentStreakDays
+        val (updated, rewardXp) = com.example.model.DailyBountiesEngine.claimAllClearBonus(
+            state = _dailyBountiesState.value,
+            streakDays = streakDays,
+            dayKey = dayKey
+        )
+        if (rewardXp <= 0L) return
+        _dailyBountiesState.value = updated
+        dailyBountiesStore.save(updated)
+        WaypointCuePlayer.playArrivalChime()
+        viewModelScope.launch {
+            try {
+                persistAwardProgress(xpDelta = rewardXp, landmarksDelta = 0L, questsCompletedDelta = 0L)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.w(TAG, "Failed awarding daily bounty all-clear XP", e)
+            }
+        }
+        _rewardBanner.value = getStr(
+            R.string.daily_bounty_all_clear_banner_format,
+            "All Daily Bounties Cleared! +$rewardXp Bonus XP",
+            rewardXp
+        )
+    }
+
     // Suggestion 4: Multimodal Camera / Photo Relic Scan with Gemini Vision
-    fun scanLandmarkPhotoWithGemini(bitmap: Bitmap) {
+    fun scanLandmarkPhotoWithGemini(
+        bitmap: Bitmap,
+        source: PhotoProofSource = PhotoProofSource.PLAQUE_FALLBACK
+    ) {
         if (_isScanningVision.value) return
         val activeLandmark = _landmarks.value.getOrNull(_selectedLandmarkIndex.value)
         val style = _selectedStyle.value
@@ -1321,13 +1871,16 @@ class SideQuestViewModel(
         }
 
         val preferredTier = (quotaResult as com.example.model.QuotaAcquisitionResult.Allowed).tier
+        val safeBitmap = RpgTrophyCardRenderer.downscaleBitmapForVision(bitmap, 960)
+        _lastCapturedPhoto.value = safeBitmap
+        _lastPhotoProofSource.value = source
 
         viewModelScope.launch {
             _isScanningVision.value = true
             _aiErrorBanner.value = null
             try {
                 val scanResult = aiRepo.analyzeLandmarkPhotoWithGemini(
-                    bitmap = bitmap,
+                    bitmap = safeBitmap,
                     style = style,
                     landmark = activeLandmark,
                     regionName = _regionName.value,
@@ -1337,25 +1890,34 @@ class SideQuestViewModel(
                     if (result.usedCloudQuota) {
                         usageQuotaManager?.recordUsageSuccess(AiCapability.VISION_PROOF, currentUserId)
                     }
-                    val multiplier = if (_isGuildPassActive.value) 1.5 else 1.0
-                    val finalXp = (result.bonusXp * multiplier).toInt()
+                    val guildMultiplier = if (_isGuildPassActive.value) 1.5 else 1.0
+                    val streakMultiplier = _walkingStreakState.value.xpMultiplier
+                    val baseWithPhotoProof = result.bonusXp + source.bonusXp
+                    val finalXp = (baseWithPhotoProof * guildMultiplier * streakMultiplier).toInt()
                     val finalResult = result.copy(bonusXp = finalXp)
                     _lastVisionScanResult.value = finalResult
+                    val dayKey = com.example.model.DailyBountiesEngine.currentDayKey()
+                    val updatedDaily = com.example.model.DailyBountiesEngine.recordVisionScanVerified(
+                        state = _dailyBountiesState.value,
+                        dayKey = dayKey
+                    )
+                    _dailyBountiesState.value = updatedDaily
+                    dailyBountiesStore.save(updatedDaily)
 
                     persistAddInventoryItem(
                         name = finalResult.awardedRelicName,
-                        loreDescription = "Vision-Verified at ${finalResult.landmarkTitle}: ${finalResult.historicalVerification}",
+                        loreDescription = "Vision-Verified (${source.id}) at ${finalResult.landmarkTitle}: ${finalResult.historicalVerification}",
                         itemType = "CHRONICLE",
                         rarity = "EPIC",
                         originLandmark = activeLandmark?.name ?: finalResult.landmarkTitle,
                         characterStyle = style,
-                        powerBonus = 48,
-                        equipped = true
+                        powerBonus = if (source == PhotoProofSource.PLAQUE_FALLBACK) 48 else 62,
+                        equipped = false
                     )
 
                     val (scanLat, scanLon) = _userCoordinates.value
                     persistRecordFoundArtifact(
-                        artifactCode = "VISION_SCAN",
+                        artifactCode = if (source == PhotoProofSource.PLAQUE_FALLBACK) "VISION_SCAN" else "PHOTO_PROOF_${source.id}",
                         name = finalResult.awardedRelicName,
                         loreInscription = finalResult.inCharacterAnalysis,
                         category = ArtifactCategory.VISION_SCAN,
@@ -1365,9 +1927,9 @@ class SideQuestViewModel(
                         characterStyle = style,
                         latitude = activeLandmark?.latitude ?: scanLat,
                         longitude = activeLandmark?.longitude ?: scanLon,
-                        resonanceValue = 65,
+                        resonanceValue = if (source == PhotoProofSource.PLAQUE_FALLBACK) 65 else 80,
                         isFavorite = true,
-                        inspectionNotes = "Optical verification: ${finalResult.historicalVerification}"
+                        inspectionNotes = "Optical verification (${source.id}): ${finalResult.historicalVerification}"
                     )
 
                     persistAwardProgress(
@@ -1407,6 +1969,7 @@ class SideQuestViewModel(
                         finalXp,
                         finalResult.awardedRelicName
                     )
+                    recordWalkingStreakActivity(landmarkName = activeLandmark?.name ?: finalResult.landmarkTitle)
                     recordCoreOperationSuccess("Gemini Vision Scan (${finalResult.landmarkTitle})")
                     engagementTracker.logEvent(
                         type = AppEventType.VISION_SCAN_VERIFIED,
@@ -1485,67 +2048,89 @@ class SideQuestViewModel(
         }
     }
 
-    // Suggestion 3: Relic Alchemy Forge (Combine 2 Relics into a Legendary Artifact)
+    // Relic Upgrade Forge: Fuse 2 selected satchel relics into an upgraded higher-rarity relic
     fun forgeLegendaryRelic() {
-        val currentItems = inventoryState.value
-        if (currentItems.size < 2) {
+        val pair = HeroStatsAndForgeEngine.selectDefaultFusionPair(inventoryState.value)
+        if (pair == null) {
             _aiErrorBanner.value = getStr(R.string.vm_forge_need_2, "Collect at least 2 Relics from waypoints or scans to use the Relic Alchemy Forge!")
             return
         }
-        val first = currentItems[0]
-        val second = currentItems[1]
+        fuseInventoryRelics(pair.first.id, pair.second.id)
+    }
+
+    fun fuseInventoryRelics(firstItemId: String, secondItemId: String) {
+        val currentItems = inventoryState.value
+        val first = currentItems.firstOrNull { it.id == firstItemId }
+        val second = currentItems.firstOrNull { it.id == secondItemId && it.id != firstItemId }
+        if (first == null || second == null) {
+            _aiErrorBanner.value = getStr(R.string.vm_forge_need_2, "Collect at least 2 Relics from waypoints or scans to use the Relic Alchemy Forge!")
+            return
+        }
+
         val style = _selectedStyle.value
-        val forgedName = "${style.title}'s Astral Singularity Core"
-        val combinedPower = (first.powerBonus + second.powerBonus + 45L).coerceAtMost(500L).toInt()
+        val preview = HeroStatsAndForgeEngine.previewFusion(first, second, style)
+        val loreDesc = "Forged in the Relic Upgrade Bench by fusing '${first.name}' (${first.rarity}) and '${second.name}' (${second.rarity}) into a ${preview.resultRarity} heirloom."
 
         viewModelScope.launch {
             try {
+                // Unequip any existing item in the target slot if not one of the consumed items
+                val existingInSlot = activeLoadoutSummary.value.itemForSlot(preview.targetSlot)
+                if (existingInSlot != null && existingInSlot.id != first.id && existingInSlot.id != second.id && existingInSlot.id.isNotBlank()) {
+                    persistToggleEquipItem(existingInSlot.id, false)
+                }
+
                 persistAddInventoryItem(
-                    name = forgedName,
-                    loreDescription = "Synthesized in the Guild Alchemy Forge by fusing '${first.name}' and '${second.name}'. Radiates mythic neighborhood resonance.",
-                    itemType = "KEYSTONE",
-                    rarity = "LEGENDARY",
-                    originLandmark = "Guild Alchemy Forge • ${_regionName.value}",
+                    name = preview.resultName,
+                    loreDescription = loreDesc,
+                    itemType = preview.resultItemType,
+                    rarity = preview.resultRarity,
+                    originLandmark = "Relic Upgrade Forge • ${_regionName.value}",
                     characterStyle = style,
-                    powerBonus = combinedPower,
+                    powerBonus = preview.resultPowerBonus,
                     equipped = true
                 )
+                if (first.id.isNotBlank()) persistDeleteInventoryItem(first.id)
+                if (second.id.isNotBlank()) persistDeleteInventoryItem(second.id)
+
                 val (forgeLat, forgeLon) = _userCoordinates.value
                 persistRecordFoundArtifact(
-                    artifactCode = "ALCHEMY_FORGE",
-                    name = forgedName,
-                    loreInscription = "Synthesized in the Guild Alchemy Forge by fusing '${first.name}' and '${second.name}'. Radiates mythic neighborhood resonance.",
+                    artifactCode = "RELIC_FORGE_${preview.resultRarity}",
+                    name = preview.resultName,
+                    loreInscription = loreDesc,
                     category = ArtifactCategory.RELIC_SHARD,
-                    rarity = "LEGENDARY",
-                    landmarkName = "Guild Alchemy Forge • ${_regionName.value}",
+                    rarity = preview.resultRarity,
+                    landmarkName = "Relic Upgrade Forge • ${_regionName.value}",
                     regionName = _regionName.value,
                     characterStyle = style,
                     latitude = forgeLat,
                     longitude = forgeLon,
-                    resonanceValue = combinedPower,
+                    resonanceValue = preview.resultPowerBonus,
                     isFavorite = true,
-                    inspectionNotes = "Alchemical fusion of ${first.name} + ${second.name}."
+                    inspectionNotes = "Fused ${first.name} + ${second.name} → ${preview.resultRarity}."
                 )
-                persistAwardProgress(xpDelta = 225L, landmarksDelta = 0L, questsCompletedDelta = 0L)
+                persistAwardProgress(xpDelta = preview.xpReward.toLong(), landmarksDelta = 0L, questsCompletedDelta = 0L)
                 persistUnlockBadgeIfAbsent(
                     badgeId = "badge_relic_alchemist",
                     badgeCode = "RELIC_ALCHEMIST_MASTER",
                     title = "Grand Relic Alchemist",
-                    description = "Forged $forgedName by combining relics in the Codex.",
+                    description = "Forged ${preview.resultName} (${preview.resultRarity}) in the Codex Relic Forge.",
                     category = "MASTERY",
-                    rarity = "LEGENDARY",
+                    rarity = preview.resultRarity,
                     landmarkName = _regionName.value
                 )
+                WaypointCuePlayer.playArrivalChime()
                 _rewardBanner.value = getStr(
-                    R.string.vm_forge_success_format,
-                    "Forged Legendary '$forgedName' (+$combinedPower Resonance & +225 XP)!",
-                    forgedName,
-                    combinedPower
+                    R.string.vm_forge_upgrade_success_format,
+                    "Forged %1\$s '%2\$s' (+%3\$d Power & +%4\$d XP)!",
+                    preview.resultRarity,
+                    preview.resultName,
+                    preview.resultPowerBonus,
+                    preview.xpReward
                 )
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                Log.e(TAG, "Failed forging legendary relic", e)
+                Log.e(TAG, "Failed forging upgraded relic", e)
                 _aiErrorBanner.value = e.localizedMessage ?: getStr(R.string.vm_forge_failed, "Failed to forge relic.")
             }
         }
@@ -1826,6 +2411,7 @@ class SideQuestViewModel(
                     cleanName,
                     xpEarned
                 )
+                recordWalkingStreakActivity(landmarkName = cleanLocation)
                 engagementTracker.logEvent(
                     type = AppEventType.QUEST_COMPLETED,
                     detail = "Logged '$cleanName' in $cleanLocation (+$xpEarned XP)",
@@ -2585,6 +3171,7 @@ class SideQuestViewModel(
         if (index !in list.indices) return
         _selectedLandmarkIndex.value = index
         _lastVisionScanResult.value = null
+        syncNavigationTarget()
         val lm = list[index]
         if (narrateAloud || voiceNarrator.autoNarrate.value) {
             voiceNarrator.speak(
@@ -2733,11 +3320,14 @@ class SideQuestViewModel(
                     null -> AiExecutionTier.TIER_1_STANDARD
                 }
 
+                val prefs = _walkerPreferences.value
                 val aiResult = aiRepo.generateWalkingQuestWithGemini(
                     style = style,
                     regionName = regionLabel,
                     landmarks = discovered,
-                    preferredTier = preferredTier
+                    preferredTier = preferredTier,
+                    storyTone = prefs.storyTone,
+                    narrationLength = prefs.narrationLength
                 )
 
                 val narrative = aiResult.getOrNull()
@@ -2758,6 +3348,10 @@ class SideQuestViewModel(
                 }
 
                 _landmarks.value = finalLandmarks
+                _expeditionStoryState.value = ExpeditionStoryState()
+                lastAnnouncedApproachLandmarkId = null
+                lastAnnouncedArrivalLandmarkId = null
+                syncNavigationTarget()
                 _activeQuestTitle.value = questTitle
                 _activeQuestIntro.value = questIntro
 
@@ -2805,6 +3399,26 @@ class SideQuestViewModel(
         val currentList = _landmarks.value
         if (landmarkIndex !in currentList.indices) return
         val landmark = currentList[landmarkIndex]
+        val options = getBranchingChoicesForLandmark(landmark)
+        val matchedOption = options.firstOrNull { it.label == chosenAction }
+            ?: options.firstOrNull()
+            ?: StoryChoiceOption(
+                index = 0,
+                label = chosenAction,
+                trait = StoryTrait.BOLD,
+                xpBonusPercent = StoryTrait.BOLD.baseXpBonusPercent,
+                resonanceBonus = StoryTrait.BOLD.baseResonanceBonus,
+                unlocksSecretHint = false,
+                isSynergyMatch = false
+            )
+        performBranchingLandmarkEncounter(landmarkIndex, matchedOption)
+    }
+
+    fun performBranchingLandmarkEncounter(landmarkIndex: Int, chosenOption: StoryChoiceOption) {
+        val currentList = _landmarks.value
+        if (landmarkIndex !in currentList.indices) return
+        val landmark = currentList[landmarkIndex]
+        val chosenAction = chosenOption.label
         val style = _selectedStyle.value
         val wasAlreadyCleared = landmark.isCleared
 
@@ -2816,10 +3430,43 @@ class SideQuestViewModel(
         if (!wasAlreadyCleared) {
             _dailyWalkMetersLogged.value = (_dailyWalkMetersLogged.value + landmark.distanceMeters)
                 .coerceAtMost(5000)
+            val weekKey = com.example.model.WeeklyGoalsEngine.currentWeekKey()
+            val updatedWeekly = com.example.model.WeeklyGoalsEngine.recordStopCleared(
+                state = _weeklyGoalsState.value,
+                distanceMeters = landmark.distanceMeters,
+                completedFullWalk = updatedList.all { it.isCleared },
+                weekKey = weekKey
+            )
+            _weeklyGoalsState.value = updatedWeekly
+            weeklyGoalsStore.save(updatedWeekly)
+
+            val dayKey = com.example.model.DailyBountiesEngine.currentDayKey()
+            val updatedDaily = com.example.model.DailyBountiesEngine.recordStopCleared(
+                state = _dailyBountiesState.value,
+                distanceMeters = landmark.distanceMeters,
+                category = landmark.category,
+                dayKey = dayKey
+            )
+            _dailyBountiesState.value = updatedDaily
+            dailyBountiesStore.save(updatedDaily)
         }
 
         val clearedCount = updatedList.count { it.isCleared }
         val allCleared = clearedCount == updatedList.size
+
+        val storyOutcome = if (!wasAlreadyCleared) {
+            BranchingStoryEngine.applyDecision(
+                currentState = _expeditionStoryState.value,
+                stopIndex = landmarkIndex,
+                landmark = landmark,
+                option = chosenOption,
+                isFinalStop = allCleared
+            ).also { outcome ->
+                _expeditionStoryState.value = outcome.updatedState
+            }
+        } else {
+            null
+        }
 
         // Check if this encounter completes any Daily Guild Bounty
         var bountyBonusXp = 0
@@ -2849,6 +3496,11 @@ class SideQuestViewModel(
                     val atmosphere = _activeAtmosphereEvent.value
                     val isWeatherFavored = atmosphere.favoredCategory == landmark.category
                     val weatherResonanceMultiplier = if (isWeatherFavored) atmosphere.xpMultiplier else 1.0
+                    val storyXpMultiplier = storyOutcome?.appliedXpMultiplier ?: 1.0
+                    val storyResonanceBonus = storyOutcome?.appliedResonanceBonus ?: 0
+                    val activeLoadout = activeLoadoutSummary.value
+                    val loadoutXpMultiplier = activeLoadout.xpMultiplier
+                    val loadoutResonanceBonus = activeLoadout.resonanceBonus
 
                     persistAddInventoryItem(
                         name = landmark.rewardItemName,
@@ -2863,7 +3515,8 @@ class SideQuestViewModel(
 
                     val artifactCat = ArtifactCategory.fromLandmarkCategory(landmark.category)
                     val baseResonance = (landmark.xpReward / 3).coerceAtLeast(25)
-                    val finalResonance = (baseResonance * weatherResonanceMultiplier).toInt()
+                    val finalResonance = (baseResonance * weatherResonanceMultiplier).toInt() +
+                        storyResonanceBonus + loadoutResonanceBonus
 
                     persistRecordFoundArtifact(
                         artifactCode = "WAYPOINT_CLEAR",
@@ -2878,19 +3531,21 @@ class SideQuestViewModel(
                         longitude = landmark.longitude,
                         resonanceValue = finalResonance,
                         isFavorite = allCleared || landmark.rewardRarity == "LEGENDARY",
-                        inspectionNotes = "Recovered via action '$chosenAction' under ${atmosphere.title}."
+                        inspectionNotes = "Recovered via ${chosenOption.trait.id} choice '$chosenAction' under ${atmosphere.title} (+${storyResonanceBonus + loadoutResonanceBonus} resonance)."
                     )
 
                     val questBonusXp = if (allCleared) 200L else 0L
                     val rawXp = landmark.xpReward.toLong() + questBonusXp + bountyBonusXp.toLong()
                     val guildMultiplier = if (_isGuildPassActive.value) 1.5 else 1.0
-                    val totalDeltaXp = (rawXp * guildMultiplier * weatherResonanceMultiplier).toLong()
+                    val streakMultiplier = _walkingStreakState.value.xpMultiplier
+                    val totalDeltaXp = (rawXp * guildMultiplier * weatherResonanceMultiplier * storyXpMultiplier * loadoutXpMultiplier * streakMultiplier).toLong()
 
                     persistAwardProgress(
                         xpDelta = totalDeltaXp,
                         landmarksDelta = 1L,
                         questsCompletedDelta = if (allCleared) 1L else 0L
                     )
+                    recordWalkingStreakActivity(landmarkName = landmark.name)
 
                     val (badgeId, badgeTitle, badgeCat) = when (landmark.category) {
                         LandmarkCategory.PARK -> Triple(
@@ -2939,10 +3594,11 @@ class SideQuestViewModel(
                     val existingQuestId = _activeFirestoreQuestId.value
                     val totalXpEarned = updatedList.filter { it.isCleared }.sumOf { it.xpReward } + bountyBonusXp
                     val newStatus = if (allCleared) "COMPLETED" else "ACTIVE"
+                    val endingTraitTag = storyOutcome?.expeditionEndingTrait?.id ?: chosenOption.trait.id
                     val summaryText = if (allCleared) {
-                        "Completed all ${updatedList.size} real-world waypoints in ${_regionName.value}, culminating at ${landmark.name}."
+                        "Completed all ${updatedList.size} real-world waypoints in ${_regionName.value} on the $endingTraitTag Path, culminating at ${landmark.name}."
                     } else {
-                        "Cleared $clearedCount of ${updatedList.size} waypoints. Latest discovery: ${landmark.name}."
+                        "Cleared $clearedCount of ${updatedList.size} waypoints ($endingTraitTag Path). Latest discovery: ${landmark.name}."
                     }
 
                     if (existingQuestId != null) {
@@ -2979,11 +3635,12 @@ class SideQuestViewModel(
                         }
                     }
 
-                    val bountySuffix = if (completedBountyTitle != null) {
+                    val bountyTitle = completedBountyTitle
+                    val bountySuffix = if (bountyTitle != null) {
                         getStr(
                             R.string.vm_bounty_unlocked_suffix_format,
-                            " • Bounty '$completedBountyTitle' & Partner Voucher Unlocked!",
-                            completedBountyTitle!!
+                            " • Bounty '$bountyTitle' & Partner Voucher Unlocked!",
+                            bountyTitle
                         )
                     } else {
                         ""
@@ -3003,6 +3660,22 @@ class SideQuestViewModel(
                             totalDeltaXp,
                             landmark.rewardItemName,
                             bountySuffix
+                        )
+                    }
+                    if (allCleared && !wasAlreadyCleared) {
+                        _activeExpeditionRecap.value = com.example.model.ExpeditionRecapData(
+                            title = _activeQuestTitle.value,
+                            regionName = _regionName.value,
+                            style = style,
+                            totalDistanceMeters = updatedList.sumOf { it.distanceMeters.toLong() },
+                            stopsCleared = clearedCount,
+                            totalStops = updatedList.size,
+                            xpEarned = totalXpEarned.toLong(),
+                            streakDays = _walkingStreakState.value.currentStreakDays,
+                            endingTrait = storyOutcome?.expeditionEndingTrait ?: chosenOption.trait,
+                            summary = summaryText,
+                            unlockedRelics = updatedList.map { it.rewardItemName },
+                            stopsSummary = updatedList.map { it.name }
                         )
                     }
                     recordCoreOperationSuccess(
@@ -3025,15 +3698,17 @@ class SideQuestViewModel(
             }
         }
 
+        val storyContextPrefix = "[${chosenOption.trait.id} Path • +${_expeditionStoryState.value.cumulativeBonusXpPercent}% Expedition XP]"
         sendChatMessageToDungeonMaster(
-            userText = "At ${landmark.name}: $chosenAction",
+            userText = "$storyContextPrefix At ${landmark.name}: $chosenAction",
             overrideLandmark = landmark
         )
     }
 
     fun sendChatMessageToDungeonMaster(
         userText: String,
-        overrideLandmark: RealLandmark? = null
+        overrideLandmark: RealLandmark? = null,
+        speakReplyAloud: Boolean = false
     ) {
         val trimmed = userText.trim()
         if (trimmed.isBlank() || _isDungeonMasterStreaming.value) return
@@ -3078,17 +3753,46 @@ class SideQuestViewModel(
         _isDungeonMasterStreaming.value = true
         _aiErrorBanner.value = null
 
+        val story = _expeditionStoryState.value
+        val nav = liveNavState.value
+        val loadout = activeLoadoutSummary.value
+        val contextBits = buildList {
+            story.dominantTrait?.let { trait ->
+                add("StoryPath=${trait.id}(+${story.cumulativeBonusXpPercent}%XP)")
+            }
+            if (story.secretHintUnlockedForNextStop) {
+                add("SecretClueUnlocked=true")
+            }
+            if (loadout.equippedSlotCount > 0) {
+                val equippedNames = listOfNotNull(
+                    loadout.relicItem?.name,
+                    loadout.toolItem?.name,
+                    loadout.chronicleItem?.name
+                ).joinToString(", ")
+                add("EquippedGear=[$equippedNames]")
+            }
+            add("Proximity=${nav.distanceToTargetMeters}m ${nav.cardinalDirection}")
+        }
+        val enrichedPrompt = if (contextBits.isNotEmpty()) {
+            "[Context: ${contextBits.joinToString("; ")}]\n$trimmed"
+        } else {
+            trimmed
+        }
+
         viewModelScope.launch {
             var finalReplyText = ""
             var usedCloudQuota = false
             try {
+                val prefs = _walkerPreferences.value
                 aiRepo.streamDungeonMasterReplyEvents(
                     style = style,
                     regionName = _regionName.value,
                     activeLandmark = activeLandmark,
                     recentMessages = historySnapshot,
-                    userMessage = trimmed,
-                    preferredTier = preferredTier
+                    userMessage = enrichedPrompt,
+                    preferredTier = preferredTier,
+                    storyTone = prefs.storyTone,
+                    narrationLength = prefs.narrationLength
                 ).collect { chunk ->
                     finalReplyText = chunk.text
                     usedCloudQuota = chunk.usedCloudQuota
@@ -3105,15 +3809,18 @@ class SideQuestViewModel(
                     usageQuotaManager?.recordUsageSuccess(AiCapability.COMPANION_CHAT, currentUserId)
                 }
 
+                val resolvedReplyText = finalReplyText.ifBlank {
+                    getStr(R.string.vm_dm_interrupted, "Dungeon Master connection interrupted.")
+                }
                 _chatMessages.value = _chatMessages.value.map { msg ->
                     if (msg.id == dmMessageId) {
-                        msg.copy(text = finalReplyText, isStreaming = false)
+                        msg.copy(text = resolvedReplyText, isStreaming = false)
                     } else {
                         msg
                     }
                 }
 
-                if (voiceNarrator.autoNarrate.value && finalReplyText.isNotBlank()) {
+                if ((speakReplyAloud || voiceNarrator.autoNarrate.value) && finalReplyText.isNotBlank()) {
                     voiceNarrator.speak(
                         text = finalReplyText,
                         style = style,
@@ -3170,15 +3877,180 @@ class SideQuestViewModel(
         _chatMessages.value = _chatMessages.value + msg
     }
 
+    fun triggerInlineSkillCheck(attributeOverride: SkillCheckAttribute? = null) {
+        val style = _selectedStyle.value
+        val activeLandmark = _landmarks.value.getOrNull(_selectedLandmarkIndex.value)
+            ?: _landmarks.value.firstOrNull()
+        val loadout = activeLoadoutSummary.value
+        val story = _expeditionStoryState.value
+        val check = SkillCheckEngine.buildChallengeForLandmark(
+            landmark = activeLandmark,
+            style = style,
+            loadout = loadout,
+            storyState = story,
+            attributeOverride = attributeOverride
+        )
+        val introText = getStr(
+            R.string.skill_check_dm_intro_format,
+            "A field challenge emerges at ${check.landmarkName}. Roll a d20 with your active gear and persona modifiers.",
+            check.landmarkName
+        )
+        val msg = ChatMessage(
+            id = UUID.randomUUID().toString(),
+            isUser = false,
+            senderName = style.narratorTitle,
+            text = introText,
+            landmarkName = activeLandmark?.name,
+            groundingSources = listOfNotNull(activeLandmark?.name, _regionName.value),
+            skillCheck = check
+        )
+        _chatMessages.value = _chatMessages.value + msg
+    }
+
+    fun rollInlineSkillCheck(messageId: String) {
+        val targetMsg = _chatMessages.value.firstOrNull { it.id == messageId } ?: return
+        val existingCheck = targetMsg.skillCheck ?: return
+        if (existingCheck.isResolved) return
+
+        val loadout = activeLoadoutSummary.value
+        val d20Roll = (1..20).random()
+        val resolved = SkillCheckEngine.resolveRoll(
+            check = existingCheck,
+            d20Roll = d20Roll,
+            xpMultiplier = loadout.xpMultiplier
+        )
+
+        _chatMessages.value = _chatMessages.value.map { msg ->
+            if (msg.id == messageId) {
+                msg.copy(skillCheck = resolved)
+            } else {
+                msg
+            }
+        }
+        val dailyKey = com.example.model.DailyBountiesEngine.currentDayKey()
+        val updatedDailyAfterCheck = com.example.model.DailyBountiesEngine.recordSkillCheckRolled(
+            state = _dailyBountiesState.value,
+            dayKey = dailyKey
+        )
+        _dailyBountiesState.value = updatedDailyAfterCheck
+        dailyBountiesStore.save(updatedDailyAfterCheck)
+
+        val xpDelta = resolved.xpAwarded.toLong()
+        if (xpDelta > 0L) {
+            viewModelScope.launch {
+                try {
+                    persistAwardProgress(xpDelta = xpDelta, landmarksDelta = 0L, questsCompletedDelta = 0L)
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    Log.w(TAG, "Failed persisting skill check XP", e)
+                }
+            }
+        }
+
+        val outcomeLabel = when (resolved.outcome) {
+            SkillCheckOutcome.CRITICAL_SUCCESS -> getStr(R.string.skill_check_outcome_crit, "CRITICAL SUCCESS")
+            SkillCheckOutcome.SUCCESS -> getStr(R.string.skill_check_outcome_success, "SUCCESS")
+            SkillCheckOutcome.CLOSE_FAILURE -> getStr(R.string.skill_check_outcome_close, "CLOSE CALL")
+            SkillCheckOutcome.FAILURE, null -> getStr(R.string.skill_check_outcome_fail, "SETBACK")
+        }
+        _rewardBanner.value = getStr(
+            R.string.skill_check_reward_banner_format,
+            "$outcomeLabel (${resolved.totalRoll} vs DC ${resolved.difficultyClass}) • +${resolved.xpAwarded} XP",
+            outcomeLabel,
+            resolved.totalRoll ?: d20Roll,
+            resolved.difficultyClass,
+            resolved.xpAwarded
+        )
+
+        if (voiceNarrator.autoNarrate.value && !resolved.outcomeNarrative.isNullOrBlank()) {
+            voiceNarrator.speak(
+                text = resolved.outcomeNarrative,
+                style = _selectedStyle.value,
+                title = resolved.title
+            )
+        }
+    }
+
     fun toggleEquipInventoryItem(item: InventoryItem) {
         viewModelScope.launch {
             try {
-                persistToggleEquipItem(item.id, !item.equipped)
+                val targetEquipped = !item.equipped
+                if (targetEquipped) {
+                    val targetSlot = GearLoadoutEngine.slotForItem(item)
+                    val sameSlotEquipped = inventoryState.value.filter { existing ->
+                        existing.equipped && existing.id != item.id && GearLoadoutEngine.slotForItem(existing) == targetSlot
+                    }
+                    sameSlotEquipped.forEach { oldItem ->
+                        persistToggleEquipItem(oldItem.id, false)
+                    }
+                }
+                persistToggleEquipItem(item.id, targetEquipped)
+
+                val perkVal = GearLoadoutEngine.itemPrimaryPerkValue(item)
+                val slot = GearLoadoutEngine.slotForItem(item)
+                if (targetEquipped) {
+                    _rewardBanner.value = when (slot) {
+                        LoadoutSlot.RELIC -> getStr(R.string.loadout_equipped_relic_format, "Equipped ${item.name} (+$perkVal% XP on stops)", item.name, perkVal)
+                        LoadoutSlot.TOOL -> getStr(R.string.loadout_equipped_tool_format, "Equipped ${item.name} (+${perkVal}m arrival radar)", item.name, perkVal)
+                        LoadoutSlot.CHRONICLE -> getStr(R.string.loadout_equipped_chronicle_format, "Equipped ${item.name} (+$perkVal Relic Resonance)", item.name, perkVal)
+                    }
+                }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
                 Log.e(TAG, "Failed toggling equip state", e)
             }
+        }
+    }
+
+    private suspend fun recordWalkingStreakActivity(landmarkName: String) {
+        val (today, yesterday, recentSeven) = WalkingStreakEngine.todayAndYesterdayIso()
+        val outcome = WalkingStreakEngine.recordWalkActivity(
+            current = _walkingStreakState.value,
+            todayIso = today,
+            yesterdayIso = yesterday,
+            recentSevenDatesIso = recentSeven
+        )
+        _walkingStreakState.value = outcome.updatedState
+        walkingStreakStore.saveState(outcome.updatedState)
+
+        val milestone = outcome.newlyUnlockedMilestone
+        if (milestone != null && milestone.rewardRelicName != null) {
+            val style = _selectedStyle.value
+            val (lat, lon) = _userCoordinates.value
+            persistAddInventoryItem(
+                name = milestone.rewardRelicName,
+                loreDescription = "Earned for reaching a ${milestone.daysRequired}-day SideQuest walking streak (+${milestone.bonusXpPercent}% Streak XP).",
+                itemType = milestone.rewardRelicType,
+                rarity = milestone.rewardRarity,
+                originLandmark = landmarkName,
+                characterStyle = style,
+                powerBonus = milestone.rewardPowerBonus,
+                equipped = false
+            )
+            persistRecordFoundArtifact(
+                artifactCode = "STREAK_DAY_${milestone.daysRequired}",
+                name = milestone.rewardRelicName,
+                loreInscription = "Forged by walking ${milestone.daysRequired} consecutive days on real-world SideQuest expeditions.",
+                category = ArtifactCategory.RELIC_SHARD,
+                rarity = milestone.rewardRarity,
+                landmarkName = landmarkName,
+                regionName = _regionName.value,
+                characterStyle = style,
+                latitude = lat,
+                longitude = lon,
+                resonanceValue = milestone.rewardPowerBonus,
+                isFavorite = true,
+                inspectionNotes = "Daily Walking Streak Milestone (${milestone.daysRequired} days)."
+            )
+            _rewardBanner.value = getStr(
+                R.string.streak_milestone_unlocked_banner_format,
+                "${milestone.daysRequired}-Day Streak! Unlocked '${milestone.rewardRelicName}' (+${milestone.bonusXpPercent}% XP)",
+                milestone.daysRequired,
+                milestone.rewardRelicName,
+                milestone.bonusXpPercent
+            )
         }
     }
 
@@ -3191,8 +4063,17 @@ class SideQuestViewModel(
         landmarksDelta: Long,
         questsCompletedDelta: Long
     ) {
+        val prevProfile = profileState.value
+        val oldXp = prevProfile?.xp ?: 0L
+        val oldLevel = prevProfile?.level ?: ((oldXp / 250L) + 1L)
+        val projectedNewLevel = ((oldXp + xpDelta).coerceAtLeast(0L) / 250L) + 1L
+
         if (isAuthenticatedSession) {
             firestoreRepo.awardProgress(xpDelta, landmarksDelta, questsCompletedDelta)
+            HeroStatsAndForgeEngine.detectLevelOrRankUp(oldLevel, projectedNewLevel)?.let { event ->
+                _rankUpCelebration.value = event
+                WaypointCuePlayer.playArrivalChime()
+            }
             return
         }
         val current = _guestProfileState.value ?: AdventurerProfile(
@@ -3201,6 +4082,7 @@ class SideQuestViewModel(
             displayName = initialDisplayName.ifBlank { getStr(R.string.guest_explorer_name, "Guest Explorer") },
             characterStyle = _selectedStyle.value.id
         )
+        val guestOldLevel = current.level
         val newXp = (current.xp + xpDelta).coerceAtLeast(0L)
         val newLevel = (newXp / 250L) + 1L
         _guestProfileState.value = current.copy(
@@ -3210,6 +4092,10 @@ class SideQuestViewModel(
             questsCompleted = current.questsCompleted + questsCompletedDelta,
             updatedAt = Timestamp.now()
         )
+        HeroStatsAndForgeEngine.detectLevelOrRankUp(guestOldLevel, newLevel)?.let { event ->
+            _rankUpCelebration.value = event
+            WaypointCuePlayer.playArrivalChime()
+        }
     }
 
     private suspend fun persistUpdateCharacterStyle(style: CharacterStyle) {
@@ -3389,6 +4275,14 @@ class SideQuestViewModel(
             .sortedWith(compareByDescending<InventoryItem> { it.equipped }.thenByDescending { it.powerBonus })
     }
 
+    private suspend fun persistDeleteInventoryItem(itemId: String) {
+        if (isAuthenticatedSession) {
+            firestoreRepo.deleteInventoryItem(itemId)
+            return
+        }
+        _guestInventoryState.value = _guestInventoryState.value.filterNot { it.id == itemId }
+    }
+
     private suspend fun persistRecordFoundArtifact(
         artifactCode: String,
         name: String,
@@ -3465,6 +4359,7 @@ class SideQuestViewModel(
     override fun onCleared() {
         super.onCleared()
         pocketWalkJob?.cancel()
+        liveNavTracker?.stopTracking()
         voiceNarrator.shutdown()
     }
 }

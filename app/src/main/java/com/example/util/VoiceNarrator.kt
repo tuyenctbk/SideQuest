@@ -5,6 +5,7 @@ import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import android.util.Log
 import com.example.model.CharacterStyle
+import com.example.model.DmStoryTone
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -31,6 +32,12 @@ class VoiceNarrator(context: Context) : TextToSpeech.OnInitListener {
 
     private val _autoNarrate = MutableStateFlow(true)
     val autoNarrate: StateFlow<Boolean> = _autoNarrate.asStateFlow()
+
+    private val _speechRateMultiplier = MutableStateFlow(1.0f)
+    val speechRateMultiplier: StateFlow<Float> = _speechRateMultiplier.asStateFlow()
+
+    private val _storyTone = MutableStateFlow(DmStoryTone.EPIC)
+    val storyTone: StateFlow<DmStoryTone> = _storyTone.asStateFlow()
 
     init {
         try {
@@ -84,21 +91,37 @@ class VoiceNarrator(context: Context) : TextToSpeech.OnInitListener {
         }
     }
 
-    fun speak(text: String, style: CharacterStyle, title: String = style.narratorTitle) {
+    fun setSpeechRateMultiplier(multiplier: Float) {
+        _speechRateMultiplier.value = multiplier.coerceIn(0.7f, 1.6f)
+    }
+
+    fun setStoryTone(tone: DmStoryTone) {
+        _storyTone.value = tone
+    }
+
+    fun speak(
+        text: String,
+        style: CharacterStyle,
+        title: String = style.narratorTitle,
+        toneOverride: DmStoryTone? = null
+    ) {
         if (text.isBlank()) return
         val cleanText = text
             .replace("*", "")
             .replace("#", "")
             .replace("_", "")
             .trim()
+        val tone = toneOverride ?: _storyTone.value
         _currentTitle.value = title
         if (!isReady) {
             pendingSpeech = PendingSpeech(cleanText, style, title)
             return
         }
         try {
-            tts?.setPitch(style.voicePitch)
-            tts?.setSpeechRate(style.voiceRate)
+            val effectivePitch = (style.voicePitch + tone.pitchOffset).coerceIn(0.7f, 1.4f)
+            tts?.setPitch(effectivePitch)
+            val effectiveRate = (style.voiceRate * _speechRateMultiplier.value * tone.rateMultiplier).coerceIn(0.6f, 1.8f)
+            tts?.setSpeechRate(effectiveRate)
             val utteranceId = UUID.randomUUID().toString()
             _isSpeaking.value = true
             val speakResult = tts?.speak(cleanText, TextToSpeech.QUEUE_FLUSH, null, utteranceId)

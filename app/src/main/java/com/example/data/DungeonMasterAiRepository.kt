@@ -13,6 +13,8 @@ import android.util.Log
 import com.example.model.AiLandmarkRiddle
 import com.example.model.CharacterStyle
 import com.example.model.ChatMessage
+import com.example.model.DmNarrationLength
+import com.example.model.DmStoryTone
 import com.example.model.LandmarkFactDossier
 import com.example.model.PolishedFieldLogResult
 import com.example.model.RealLandmark
@@ -364,9 +366,11 @@ class DungeonMasterAiRepository {
         style: CharacterStyle,
         regionName: String,
         landmarks: List<RealLandmark>,
-        preferredTier: AiExecutionTier = AiExecutionTier.TIER_1_PRIMARY
+        preferredTier: AiExecutionTier = AiExecutionTier.TIER_1_PRIMARY,
+        storyTone: DmStoryTone = DmStoryTone.EPIC,
+        narrationLength: DmNarrationLength = DmNarrationLength.STANDARD
     ): Result<GeneratedQuestNarrative> {
-        val cacheKey = "${style.id}::${regionName.lowercase()}::${landmarks.joinToString(",") { it.name }}"
+        val cacheKey = "${style.id}::${storyTone.id}::${narrationLength.id}::${regionName.lowercase()}::${landmarks.joinToString(",") { it.name }}"
         questCache[cacheKey]?.let { cached ->
             _cacheHitsSaved.value += 1
             return Result.success(cached.copy(usedCloudQuota = false))
@@ -388,12 +392,14 @@ class DungeonMasterAiRepository {
 
         val prompt = """
             ${style.systemPersonaPrompt}
+            Story Tone Preset: ${storyTone.id.uppercase()} — ${storyTone.promptInstruction}.
+            Narration Length Guide: ${narrationLength.promptInstruction}
             
             Generate an interactive walking RPG quest in "$regionName" using these real-world landmarks:
             $landmarksBlock
             
             Requirements:
-            - Keep each stop grounded in the real landmark's identity, architecture, or history while narrating in the voice of ${style.narratorTitle} (${style.title}).
+            - Keep each stop grounded in the real landmark's identity, architecture, or history while narrating in the voice of ${style.narratorTitle} (${style.title}) with a ${storyTone.id} tone.
             - Provide exactly ${landmarks.size} stops in the same order.
             - Make the lore vivid and ready to be read aloud via Text-To-Speech on a walk.
         """.trimIndent()
@@ -617,10 +623,21 @@ class DungeonMasterAiRepository {
         userMessage: String,
         preferredTier: AiExecutionTier = AiExecutionTier.TIER_1_PRIMARY,
         explorerRank: String = "Urban Pathfinder",
-        totalXp: Long = 250L
+        totalXp: Long = 250L,
+        storyTone: DmStoryTone = DmStoryTone.EPIC,
+        narrationLength: DmNarrationLength = DmNarrationLength.STANDARD
     ): Flow<StreamReplyChunk> = flow {
         if (preferredTier == AiExecutionTier.TIER_3_LOCAL_FALLBACK) {
-            val localReply = generateLocalReflexReply(style, regionName, activeLandmark, userMessage, explorerRank, totalXp)
+            val localReply = generateLocalReflexReply(
+                style = style,
+                regionName = regionName,
+                landmark = activeLandmark,
+                userMessage = userMessage,
+                explorerRank = explorerRank,
+                totalXp = totalXp,
+                storyTone = storyTone,
+                narrationLength = narrationLength
+            )
             emit(StreamReplyChunk(text = localReply, usedCloudQuota = false, executionTier = AiExecutionTier.TIER_3_LOCAL_FALLBACK))
             return@flow
         }
@@ -645,6 +662,8 @@ class DungeonMasterAiRepository {
 
         val fullPrompt = """
             ${style.systemPersonaPrompt}
+            Story Tone Preset: ${storyTone.id.uppercase()} — ${storyTone.promptInstruction}.
+            Narration Length Rule: ${narrationLength.promptInstruction}
             
             You are acting as the live audio RPG Dungeon Master & real-world tour guide for a walker in $regionName.
             $landmarkContext
@@ -654,7 +673,7 @@ class DungeonMasterAiRepository {
             
             Explorer's Action or Question: "$userMessage"
             
-            Respond in character as ${style.narratorTitle} in 2 to 4 vivid, spoken-friendly sentences (around 50-90 words).
+            Respond in character as ${style.narratorTitle} matching the ${storyTone.id} tone and strictly respecting the length rule (${narrationLength.id}).
             Weave real historical, architectural, or cultural facts about ${activeLandmark?.name ?: regionName} into your RPG response, and end with an engaging hook or observation prompt for their walk!
         """.trimIndent()
 
@@ -695,14 +714,23 @@ class DungeonMasterAiRepository {
 
         if (!streamedSuccessfully) {
             Log.w(TAG, "Cloud models unavailable for DM chat, emitting Tier 3 Local Reflex Engine reply")
-            val localReflex = generateLocalReflexReply(style, regionName, activeLandmark, userMessage, explorerRank, totalXp)
+            val localReflex = generateLocalReflexReply(
+                style = style,
+                regionName = regionName,
+                landmark = activeLandmark,
+                userMessage = userMessage,
+                explorerRank = explorerRank,
+                totalXp = totalXp,
+                storyTone = storyTone,
+                narrationLength = narrationLength
+            )
             emit(StreamReplyChunk(text = localReflex, usedCloudQuota = false, executionTier = AiExecutionTier.TIER_3_LOCAL_FALLBACK))
         }
     }
 
     /**
      * Tier 3 Instant Local Reflex Engine (Playbook Section 2).
-     * Deterministic, context-aware reply using the user's real stats, rank, active waypoint, and archetype templates.
+     * Deterministic, context-aware reply using the user's real stats, rank, active waypoint, tone, and narration length.
      * Consumes 0 cloud tokens and executes instantaneously offline.
      */
     fun generateLocalReflexReply(
@@ -711,24 +739,37 @@ class DungeonMasterAiRepository {
         landmark: RealLandmark?,
         userMessage: String = "Status report",
         explorerRank: String = "Explorer",
-        totalXp: Long = 100L
+        totalXp: Long = 100L,
+        storyTone: DmStoryTone = DmStoryTone.EPIC,
+        narrationLength: DmNarrationLength = DmNarrationLength.STANDARD
     ): String {
         val lmName = landmark?.name ?: regionName
         val fact = landmark?.realFactOrAddress ?: "This landmark holds deep architectural significance in the neighborhood."
 
-        return when (style) {
-            CharacterStyle.CYBERPUNK_SCOUT -> {
-                "[$explorerRank // Tactical Node] Netrunner signal locked on $lmName. $fact. Local reflex protocols advise surveying the primary perimeter before initiating extraction. Keep your pace steady!"
-            }
-            CharacterStyle.VICTORIAN_HISTORIAN -> {
-                "Splendid observation, esteemed $explorerRank. In my historical archives, $lmName is noted as follows: $fact. Let us proceed with dignified curiosity along the promenade."
-            }
-            CharacterStyle.ARCANE_CARTOGRAPHER -> {
-                "Greetings, $explorerRank of the Astral Order. The ley-lines hum around $lmName ($totalXp XP recorded). $fact. Heed the whispers in the cobblestones and walk forward with purpose."
-            }
-            CharacterStyle.NOIR_DETECTIVE -> {
-                "Case notes updated for $lmName. Here is what the wire says: $fact. It pays to keep your eyes open in this district, $explorerRank. Let us see where the trail leads next."
-            }
+        val toneOpener = when (storyTone) {
+            DmStoryTone.COZY -> "Easy pace ahead near $lmName."
+            DmStoryTone.MYSTERIOUS -> "Shadows gather softly around $lmName."
+            DmStoryTone.EPIC -> "Stand tall, $explorerRank—your banner nears $lmName!"
+            DmStoryTone.WITTY -> "Alright $explorerRank, try looking like a local while inspecting $lmName."
+        }
+        val toneCloser = when (storyTone) {
+            DmStoryTone.COZY -> "Take a quiet breath and notice the craft along the facade."
+            DmStoryTone.MYSTERIOUS -> "Check the engraved details twice—something here rarely shows on maps."
+            DmStoryTone.EPIC -> "Log the discovery cleanly and push toward the next crest!"
+            DmStoryTone.WITTY -> "Extra style points if you spot the oldest hinge before the locals do."
+        }
+
+        val coreLine = when (style) {
+            CharacterStyle.CYBERPUNK_SCOUT -> "Signal locked on $lmName ($totalXp XP). $fact."
+            CharacterStyle.VICTORIAN_HISTORIAN -> "Archives record $lmName with distinction: $fact."
+            CharacterStyle.ARCANE_CARTOGRAPHER -> "Ley-lines hum around $lmName ($totalXp XP). $fact."
+            CharacterStyle.NOIR_DETECTIVE -> "Case wire flags $lmName: $fact."
+        }
+
+        return when (narrationLength) {
+            DmNarrationLength.CONCISE -> "$toneOpener $fact"
+            DmNarrationLength.STANDARD -> "$toneOpener $coreLine $toneCloser"
+            DmNarrationLength.RICH -> "$toneOpener $coreLine $toneCloser Even offline, your field sensors keep $regionName alive with real street-level history ($totalXp XP)."
         }
     }
 

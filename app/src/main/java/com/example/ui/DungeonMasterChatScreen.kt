@@ -1,11 +1,22 @@
 package com.example.ui
 
+import android.Manifest
 import android.app.Activity
 import android.content.Intent
+import android.graphics.BitmapFactory
 import android.speech.RecognizerIntent
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -13,14 +24,13 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -35,27 +45,29 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Send
+import androidx.compose.material.icons.automirrored.filled.VolumeOff
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.CameraAlt
-import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Casino
+import androidx.compose.material.icons.filled.ExpandLess
+import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Extension
 import androidx.compose.material.icons.filled.FactCheck
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.Place
 import androidx.compose.material.icons.filled.RecordVoiceOver
+import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
@@ -64,12 +76,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -80,9 +94,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.data.DungeonMasterAiRepository
-import com.example.model.AiLandmarkRiddle
 import com.example.model.ChatMessage
-import com.example.model.LandmarkFactDossier
+import com.example.model.DmStoryTone
+import com.example.model.SkillCheckAttribute
+import com.example.model.SkillCheckEngine
 import com.example.ui.theme.ArcaneEmerald
 import com.example.ui.theme.CyberCyan
 import com.example.ui.theme.ElevatedSanctum
@@ -103,6 +118,10 @@ fun DungeonMasterChatScreen(
     val isStreaming by viewModel.isDungeonMasterStreaming.collectAsState()
     val isScanningVision by viewModel.isScanningVision.collectAsState()
     val isSpeaking by viewModel.voiceNarrator.isSpeaking.collectAsState()
+    val autoNarrate by viewModel.voiceNarrator.autoNarrate.collectAsState()
+    val liveNavState by viewModel.liveNavState.collectAsState()
+    val storyState by viewModel.expeditionStoryState.collectAsState()
+    val activeLoadout by viewModel.activeLoadoutSummary.collectAsState()
 
     val isGeneratingFactDossier by viewModel.isGeneratingFactDossier.collectAsState()
     val activeFactDossier by viewModel.activeFactDossier.collectAsState()
@@ -112,18 +131,31 @@ fun DungeonMasterChatScreen(
     val isActiveRiddleSolved by viewModel.isActiveRiddleSolved.collectAsState()
     val isPolishingVoiceNote by viewModel.isPolishingVoiceNote.collectAsState()
     val usageQuotaLedger by viewModel.usageQuotaLedger.collectAsState()
+    val walkerPreferences by viewModel.walkerPreferences.collectAsState()
     val context = LocalContext.current
 
     val activeLandmark = landmarks.getOrNull(selectedIndex) ?: landmarks.firstOrNull()
     var inputText by rememberSaveable { mutableStateOf("") }
-    var showVoiceFieldLogPanel by rememberSaveable { mutableStateOf(false) }
-    var voiceFieldLogDraft by rememberSaveable {
-        mutableStateOf("")
-    }
+    var showToolDrawer by rememberSaveable { mutableStateOf(false) }
+    var showSkillCheckAttrPicker by rememberSaveable { mutableStateOf(false) }
+    var showPhotoProofPicker by rememberSaveable { mutableStateOf(false) }
+    var toolDrawerInitialTab by rememberSaveable { mutableIntStateOf(0) }
+    var voiceFieldLogDraft by rememberSaveable { mutableStateOf("") }
     var speechTargetMode by rememberSaveable { mutableStateOf("CHAT") }
     val listState = rememberLazyListState()
 
-    // Live Speech-to-Text Recognizer Launcher for Voice Conversation & Voice Field Log Transcription
+    val speakingPulse = rememberInfiniteTransition(label = "dm_speaking_pulse")
+    val avatarScale by speakingPulse.animateFloat(
+        initialValue = 1f,
+        targetValue = if (isSpeaking) 1.12f else 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 750, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse
+        ),
+        label = "dm_avatar_scale"
+    )
+
+    // Voice-first speech recognition launcher (always replies aloud when triggered by voice!)
     val speechRecognizerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.StartActivityForResult()
     ) { result ->
@@ -135,9 +167,11 @@ fun DungeonMasterChatScreen(
                     voiceFieldLogDraft = transcript
                     viewModel.transcribeAndMintVoiceFieldLog(transcript)
                 } else {
-                    inputText = transcript
-                    viewModel.sendChatMessageToDungeonMaster(transcript)
                     inputText = ""
+                    viewModel.sendChatMessageToDungeonMaster(
+                        userText = transcript,
+                        speakReplyAloud = true
+                    )
                 }
             }
         }
@@ -160,25 +194,75 @@ fun DungeonMasterChatScreen(
         try {
             speechRecognizerLauncher.launch(intent)
         } catch (_: Exception) {
-            // Fallback in cloud streaming emulator when system speech activity is absent
             if (mode == "FIELD_LOG") {
-                showVoiceFieldLogPanel = true
+                toolDrawerInitialTab = 2
+                showToolDrawer = true
             } else {
                 val lmName = activeLandmark?.name ?: context.getString(R.string.dm_this_landmark)
                 val fallbackPrompt = context.getString(
                     R.string.dm_speech_fallback_prompt_format,
                     lmName,
-                    context.getString(
-                        when (style) {
-                            com.example.model.CharacterStyle.CYBERPUNK_SCOUT -> R.string.style_cyberpunk_title
-                            com.example.model.CharacterStyle.VICTORIAN_HISTORIAN -> R.string.style_victorian_title
-                            com.example.model.CharacterStyle.ARCANE_CARTOGRAPHER -> R.string.style_arcane_title
-                            com.example.model.CharacterStyle.NOIR_DETECTIVE -> R.string.style_noir_title
-                        }
-                    )
+                    context.getString(styleTitleStringRes(style))
                 )
-                viewModel.sendChatMessageToDungeonMaster(fallbackPrompt)
+                viewModel.sendChatMessageToDungeonMaster(
+                    userText = fallbackPrompt,
+                    speakReplyAloud = true
+                )
             }
+        }
+    }
+
+    val cameraPreviewLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.TakePicturePreview()
+    ) { bitmap ->
+        if (bitmap != null) {
+            viewModel.scanLandmarkPhotoWithGemini(bitmap, com.example.model.PhotoProofSource.CAMERA)
+        }
+    }
+
+    val cameraPermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        if (granted) {
+            cameraPreviewLauncher.launch(null)
+        }
+    }
+
+    val photoPickerLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.PickVisualMedia()
+    ) { uri ->
+        if (uri != null) {
+            try {
+                context.contentResolver.openInputStream(uri)?.use { stream ->
+                    val decoded = BitmapFactory.decodeStream(stream)
+                    if (decoded != null) {
+                        viewModel.scanLandmarkPhotoWithGemini(decoded, com.example.model.PhotoProofSource.GALLERY)
+                    }
+                }
+            } catch (_: Exception) {
+            }
+        }
+    }
+
+    fun triggerPlaqueFallbackVisionScan() {
+        if (activeLandmark != null && !isScanningVision) {
+            val bmp = DungeonMasterAiRepository.createLandmarkPlaqueBitmap(
+                landmarkName = activeLandmark.name,
+                categoryLabel = activeLandmark.category.label,
+                realFact = activeLandmark.realFactOrAddress,
+                coordinatesText = context.getString(
+                    R.string.dm_gps_format,
+                    activeLandmark.latitude,
+                    activeLandmark.longitude
+                )
+            )
+            viewModel.scanLandmarkPhotoWithGemini(bmp, com.example.model.PhotoProofSource.PLAQUE_FALLBACK)
+        }
+    }
+
+    fun openPhotoProofFlow() {
+        if (activeLandmark != null && !isScanningVision) {
+            showPhotoProofPicker = true
         }
     }
 
@@ -191,12 +275,25 @@ fun DungeonMasterChatScreen(
     val localizedStyleTitle = style.localizedTitle()
     val thisArea = stringResource(id = R.string.dm_this_area)
     val thisLandmark = stringResource(id = R.string.dm_this_landmark)
-    val quickPrompts = listOf(
-        stringResource(id = R.string.dm_quick_prompt_1_format, activeLandmark?.name ?: thisArea),
-        stringResource(id = R.string.dm_quick_prompt_2_format, localizedStyleTitle),
-        stringResource(id = R.string.dm_quick_prompt_3_format, activeLandmark?.name ?: thisLandmark),
-        stringResource(id = R.string.dm_quick_prompt_4)
-    )
+    val dominantTrait = storyState.dominantTrait
+    val storyPrompt = if (dominantTrait != null) {
+        stringResource(
+            id = R.string.dm_story_prompt_format,
+            stringResource(id = storyTraitTitleRes(dominantTrait)),
+            activeLandmark?.name ?: thisLandmark
+        )
+    } else {
+        null
+    }
+    val quickPrompts = buildList {
+        if (storyPrompt != null) add(storyPrompt)
+        add(stringResource(id = R.string.dm_quick_prompt_1_format, activeLandmark?.name ?: thisArea))
+        add(stringResource(id = R.string.dm_quick_prompt_2_format, localizedStyleTitle))
+        add(stringResource(id = R.string.dm_quick_prompt_3_format, activeLandmark?.name ?: thisLandmark))
+        add(stringResource(id = R.string.dm_quick_prompt_4))
+    }
+
+    val hasActiveToolBadge = activeFactDossier != null || activeAiRiddle != null
 
     Column(
         modifier = Modifier
@@ -204,16 +301,19 @@ fun DungeonMasterChatScreen(
             .padding(horizontal = 16.dp, vertical = 8.dp)
             .testTag("dungeon_master_chat_screen")
     ) {
-        // 1. Active Landmark & Narrator Context Header + AI Power Tools Strip
+        // 1. Voice-First Companion Header Card
         Card(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(18.dp),
+            shape = RoundedCornerShape(20.dp),
             colors = CardDefaults.cardColors(containerColor = ObsidianSurface),
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.45f))
+            border = BorderStroke(
+                width = 1.dp,
+                color = if (isSpeaking) ArcaneEmerald else MaterialTheme.colorScheme.primary.copy(alpha = 0.45f)
+            )
         ) {
             Column(
                 modifier = Modifier.padding(12.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -227,15 +327,18 @@ fun DungeonMasterChatScreen(
                     ) {
                         Box(
                             modifier = Modifier
-                                .size(40.dp)
+                                .size(44.dp)
+                                .scale(avatarScale)
                                 .clip(CircleShape)
-                                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.2f)),
+                                .background(
+                                    (if (isSpeaking) ArcaneEmerald else MaterialTheme.colorScheme.primary).copy(alpha = 0.22f)
+                                ),
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
-                                imageVector = Icons.Default.AutoAwesome,
+                                imageVector = if (isSpeaking) Icons.AutoMirrored.Filled.VolumeUp else Icons.Default.AutoAwesome,
                                 contentDescription = null,
-                                tint = MaterialTheme.colorScheme.primary
+                                tint = if (isSpeaking) ArcaneEmerald else MaterialTheme.colorScheme.primary
                             )
                         }
                         Column(modifier = Modifier.weight(1f, fill = false)) {
@@ -248,57 +351,28 @@ fun DungeonMasterChatScreen(
                                 overflow = TextOverflow.Ellipsis
                             )
                             Text(
-                                text = stringResource(
-                                    id = R.string.anchored_at_format,
-                                    activeLandmark?.name ?: stringResource(id = R.string.local_sector)
-                                ),
+                                text = if (activeLandmark != null) {
+                                    val distLabel = if (liveNavState.isWithinArrivalZone) {
+                                        stringResource(id = R.string.hud_arrived_badge)
+                                    } else {
+                                        "${walkerPreferences.distanceUnit.formatShort(liveNavState.distanceToTargetMeters)} ${liveNavState.cardinalDirection}"
+                                    }
+                                    "${activeLandmark.name} • $distLabel"
+                                } else {
+                                    stringResource(id = R.string.local_sector)
+                                },
                                 style = MaterialTheme.typography.labelMedium,
-                                color = GuildGold,
+                                color = if (liveNavState.isWithinArrivalZone) ArcaneEmerald else GuildGold,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
                             )
                         }
                     }
 
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        if (activeLandmark != null) {
-                            IconButton(
-                                onClick = {
-                                    if (!isScanningVision) {
-                                        val bmp = DungeonMasterAiRepository.createLandmarkPlaqueBitmap(
-                                            landmarkName = activeLandmark.name,
-                                            categoryLabel = activeLandmark.category.label,
-                                            realFact = activeLandmark.realFactOrAddress,
-                                            coordinatesText = context.getString(
-                                                R.string.dm_gps_format,
-                                                activeLandmark.latitude,
-                                                activeLandmark.longitude
-                                            )
-                                        )
-                                        viewModel.scanLandmarkPhotoWithGemini(bmp)
-                                    }
-                                },
-                                modifier = Modifier
-                                    .clip(CircleShape)
-                                    .background(CyberCyan.copy(alpha = 0.16f))
-                                    .testTag("chat_vision_scan_button")
-                            ) {
-                                if (isScanningVision) {
-                                    CircularProgressIndicator(
-                                        modifier = Modifier.size(18.dp),
-                                        color = CyberCyan,
-                                        strokeWidth = 2.dp
-                                    )
-                                } else {
-                                    Icon(
-                                        imageVector = Icons.Default.CameraAlt,
-                                        contentDescription = stringResource(id = R.string.dm_cd_vision_scan),
-                                        tint = CyberCyan
-                                    )
-                                }
-                            }
-                        }
-
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
                         if (isSpeaking) {
                             IconButton(
                                 onClick = { viewModel.voiceNarrator.stop() },
@@ -310,18 +384,479 @@ fun DungeonMasterChatScreen(
                                     tint = GuildGold
                                 )
                             }
+                        } else {
+                            IconButton(
+                                onClick = { viewModel.voiceNarrator.toggleAutoNarrate() },
+                                modifier = Modifier.testTag("dm_auto_voice_toggle")
+                            ) {
+                                Icon(
+                                    imageVector = if (autoNarrate) Icons.AutoMirrored.Filled.VolumeUp else Icons.AutoMirrored.Filled.VolumeOff,
+                                    contentDescription = stringResource(id = R.string.map_cd_auto_narration),
+                                    tint = if (autoNarrate) CyberCyan else Color.White.copy(alpha = 0.65f)
+                                )
+                            }
+                        }
+
+                        Surface(
+                            onClick = { showToolDrawer = true },
+                            modifier = Modifier
+                                .heightIn(min = 48.dp)
+                                .testTag("open_dm_tool_drawer_button"),
+                            shape = RoundedCornerShape(14.dp),
+                            color = if (hasActiveToolBadge) GuildGold.copy(alpha = 0.22f) else ElevatedSanctum,
+                            border = BorderStroke(
+                                1.dp,
+                                if (hasActiveToolBadge) GuildGold else CyberCyan.copy(alpha = 0.6f)
+                            )
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(4.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Build,
+                                    contentDescription = stringResource(id = R.string.dm_tool_drawer_title),
+                                    tint = if (hasActiveToolBadge) GuildGold else CyberCyan,
+                                    modifier = Modifier.size(16.dp)
+                                )
+                                Text(
+                                    text = stringResource(id = R.string.dm_tools_btn),
+                                    style = MaterialTheme.typography.labelMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = if (hasActiveToolBadge) GuildGold else CyberCyan
+                                )
+                            }
                         }
                     }
                 }
 
-                // Live Quota Indicator Pill & Value Receipt shortcut
+                // Compact Story Tone & Narration Length Strip + One-Tap Voice Sample Preview
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .horizontalScroll(rememberScrollState())
+                        .testTag("dm_tone_strip"),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    DmStoryTone.entries.forEach { tone ->
+                        val isSelected = walkerPreferences.storyTone == tone
+                        val accent = storyToneAccentColor(tone)
+                        val chipBg by animateColorAsState(
+                            targetValue = if (isSelected) accent.copy(alpha = 0.22f) else ElevatedSanctum,
+                            label = "dm_tone_bg_${tone.id}"
+                        )
+                        val chipBorder by animateColorAsState(
+                            targetValue = if (isSelected) accent else SlateCardSurface,
+                            label = "dm_tone_border_${tone.id}"
+                        )
+                        Surface(
+                            onClick = { viewModel.setStoryTone(tone) },
+                            modifier = Modifier
+                                .heightIn(min = 48.dp)
+                                .testTag("dm_tone_chip_${tone.id}"),
+                            shape = RoundedCornerShape(14.dp),
+                            color = chipBg,
+                            border = BorderStroke(if (isSelected) 1.5.dp else 1.dp, chipBorder)
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(4.dp)
+                            ) {
+                                Text(
+                                    text = tone.localizedTitle(),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = if (isSelected) accent else Color.White,
+                                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
+                                )
+                            }
+                        }
+                    }
+
+                    // One-tap Voice Sample Preview for active tone
+                    IconButton(
+                        onClick = { viewModel.previewToneSample(walkerPreferences.storyTone) },
+                        modifier = Modifier.testTag("dm_tone_sample_preview_btn")
+                    ) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.VolumeUp,
+                            contentDescription = stringResource(
+                                id = R.string.dm_tone_preview_cd_format,
+                                walkerPreferences.storyTone.localizedTitle()
+                            ),
+                            tint = storyToneAccentColor(walkerPreferences.storyTone),
+                            modifier = Modifier.size(18.dp)
+                        )
+                    }
+
+                    // Cycle Narration Length Pill (Concise / Standard / Rich)
+                    Surface(
+                        onClick = { viewModel.setNarrationLength(walkerPreferences.narrationLength.next()) },
+                        modifier = Modifier
+                            .heightIn(min = 48.dp)
+                            .testTag("dm_narration_length_cycle_pill"),
+                        shape = RoundedCornerShape(14.dp),
+                        color = CyberCyan.copy(alpha = 0.14f),
+                        border = BorderStroke(1.dp, CyberCyan.copy(alpha = 0.55f))
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            AnimatedContent(
+                                targetState = walkerPreferences.narrationLength,
+                                label = "dm_length_anim"
+                            ) { len ->
+                                Text(
+                                    text = len.localizedTitle(),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = CyberCyan,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
+                        }
+                    }
+                }
+
+                // Story Path & Loadout Context Strip (tells user the DM knows their choices & gear)
+                if (dominantTrait != null || activeLoadout.equippedSlotCount > 0) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        if (dominantTrait != null) {
+                            StoryTraitPill(trait = dominantTrait)
+                        }
+                        if (activeLoadout.equippedSlotCount > 0) {
+                            Surface(
+                                shape = RoundedCornerShape(50),
+                                color = GuildGold.copy(alpha = 0.14f),
+                                border = BorderStroke(0.75.dp, GuildGold.copy(alpha = 0.55f))
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.Shield,
+                                        contentDescription = null,
+                                        tint = GuildGold,
+                                        modifier = Modifier.size(12.dp)
+                                    )
+                                    Text(
+                                        text = stringResource(
+                                            id = R.string.loadout_active_slots_format,
+                                            activeLoadout.equippedSlotCount,
+                                            activeLoadout.xpBonusPercent
+                                        ),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = GuildGold,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // Compact Single-Row Tool Drawer Shortcuts + Quota Indicator
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    AssistChip(
+                        onClick = { showSkillCheckAttrPicker = !showSkillCheckAttrPicker },
+                        modifier = Modifier
+                            .heightIn(min = 48.dp)
+                            .testTag("dm_quick_skill_check_chip"),
+                        label = {
+                            Text(
+                                text = stringResource(id = R.string.skill_check_quick_chip),
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.Bold
+                            )
+                        },
+                        leadingIcon = {
+                            Icon(
+                                imageVector = Icons.Default.Casino,
+                                contentDescription = null,
+                                tint = GuildGold,
+                                modifier = Modifier.size(15.dp)
+                            )
+                        },
+                        trailingIcon = {
+                            Icon(
+                                imageVector = if (showSkillCheckAttrPicker) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
+                                contentDescription = stringResource(id = R.string.dm_skill_picker_toggle_cd),
+                                tint = GuildGold,
+                                modifier = Modifier.size(16.dp)
+                            )
+                        },
+                        colors = AssistChipDefaults.assistChipColors(
+                            containerColor = if (showSkillCheckAttrPicker) GuildGold.copy(alpha = 0.28f) else GuildGold.copy(alpha = 0.18f),
+                            labelColor = GuildGold
+                        )
+                    )
+
+                    AssistChip(
+                        onClick = {
+                            toolDrawerInitialTab = 0
+                            showToolDrawer = true
+                            if (activeFactDossier == null && !isGeneratingFactDossier) {
+                                viewModel.requestLandmarkFactCheckDossier()
+                            }
+                        },
+                        modifier = Modifier
+                            .heightIn(min = 48.dp)
+                            .testTag("dm_quick_dossier_chip"),
+                        label = {
+                            Text(
+                                text = stringResource(id = R.string.dm_tool_tab_dossier),
+                                style = MaterialTheme.typography.labelSmall
+                            )
+                        },
+                        leadingIcon = {
+                            Icon(
+                                imageVector = Icons.Default.FactCheck,
+                                contentDescription = null,
+                                tint = CyberCyan,
+                                modifier = Modifier.size(15.dp)
+                            )
+                        },
+                        colors = AssistChipDefaults.assistChipColors(
+                            containerColor = CyberCyan.copy(alpha = 0.14f),
+                            labelColor = CyberCyan
+                        )
+                    )
+
+                    AssistChip(
+                        onClick = {
+                            toolDrawerInitialTab = 1
+                            showToolDrawer = true
+                            if (activeAiRiddle == null && !isGeneratingRiddle) {
+                                viewModel.requestAiLandmarkRiddle()
+                            }
+                        },
+                        modifier = Modifier
+                            .heightIn(min = 48.dp)
+                            .testTag("dm_quick_riddle_chip"),
+                        label = {
+                            Text(
+                                text = stringResource(id = R.string.dm_tool_tab_riddle),
+                                style = MaterialTheme.typography.labelSmall
+                            )
+                        },
+                        leadingIcon = {
+                            Icon(
+                                imageVector = Icons.Default.Extension,
+                                contentDescription = null,
+                                tint = GuildGold,
+                                modifier = Modifier.size(15.dp)
+                            )
+                        },
+                        colors = AssistChipDefaults.assistChipColors(
+                            containerColor = GuildGold.copy(alpha = 0.14f),
+                            labelColor = GuildGold
+                        )
+                    )
+
+                    AssistChip(
+                        onClick = {
+                            toolDrawerInitialTab = 2
+                            showToolDrawer = true
+                        },
+                        modifier = Modifier
+                            .heightIn(min = 48.dp)
+                            .testTag("toggle_voice_field_log_chip"),
+                        label = {
+                            Text(
+                                text = stringResource(id = R.string.dm_tool_tab_voice_log),
+                                style = MaterialTheme.typography.labelSmall
+                            )
+                        },
+                        leadingIcon = {
+                            Icon(
+                                imageVector = Icons.Default.RecordVoiceOver,
+                                contentDescription = null,
+                                tint = ArcaneEmerald,
+                                modifier = Modifier.size(15.dp)
+                            )
+                        },
+                        colors = AssistChipDefaults.assistChipColors(
+                            containerColor = ArcaneEmerald.copy(alpha = 0.14f),
+                            labelColor = ArcaneEmerald
+                        )
+                    )
+
+                    if (activeLandmark != null) {
+                        AssistChip(
+                            onClick = { openPhotoProofFlow() },
+                            enabled = !isScanningVision,
+                            modifier = Modifier
+                                .heightIn(min = 48.dp)
+                                .testTag("chat_vision_scan_button"),
+                            label = {
+                                Text(
+                                    text = stringResource(id = R.string.vision_scan_plaque_btn),
+                                    style = MaterialTheme.typography.labelSmall
+                                )
+                            },
+                            leadingIcon = {
+                                Icon(
+                                    imageVector = Icons.Default.CameraAlt,
+                                    contentDescription = stringResource(id = R.string.dm_cd_vision_scan),
+                                    tint = CyberCyan,
+                                    modifier = Modifier.size(15.dp)
+                                )
+                            },
+                            colors = AssistChipDefaults.assistChipColors(
+                                containerColor = ElevatedSanctum,
+                                labelColor = Color.White
+                            )
+                        )
+                    }
+                }
+
+                // Quick Skill Check Attribute Picker Strip (Auto + live +N modifier preview per attribute)
+                AnimatedVisibility(visible = showSkillCheckAttrPicker) {
+                    Surface(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("dm_skill_check_attribute_picker"),
+                        shape = RoundedCornerShape(14.dp),
+                        color = ElevatedSanctum,
+                        border = BorderStroke(1.dp, GuildGold.copy(alpha = 0.45f))
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            Text(
+                                text = stringResource(id = R.string.dm_skill_picker_prompt),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = GuildGold,
+                                fontWeight = FontWeight.Bold
+                            )
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .horizontalScroll(rememberScrollState()),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Surface(
+                                    onClick = {
+                                        viewModel.triggerInlineSkillCheck(null)
+                                        showSkillCheckAttrPicker = false
+                                    },
+                                    modifier = Modifier
+                                        .heightIn(min = 48.dp)
+                                        .testTag("skill_check_attr_auto_btn"),
+                                    shape = RoundedCornerShape(12.dp),
+                                    color = GuildGold.copy(alpha = 0.2f),
+                                    border = BorderStroke(1.dp, GuildGold.copy(alpha = 0.7f))
+                                ) {
+                                    Row(
+                                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Default.Casino,
+                                            contentDescription = null,
+                                            tint = GuildGold,
+                                            modifier = Modifier.size(16.dp)
+                                        )
+                                        Text(
+                                            text = stringResource(id = R.string.dm_skill_picker_auto),
+                                            style = MaterialTheme.typography.labelMedium,
+                                            color = GuildGold,
+                                            fontWeight = FontWeight.Bold
+                                        )
+                                    }
+                                }
+
+                                SkillCheckAttribute.entries.forEach { attr ->
+                                    val attrColor = skillCheckAttributeColor(attr)
+                                    val modBreakdown = SkillCheckEngine.computeModifierBreakdown(
+                                        attribute = attr,
+                                        style = style,
+                                        loadout = activeLoadout,
+                                        storyState = storyState
+                                    )
+                                    val signedMod = if (modBreakdown.totalModifier >= 0) {
+                                        "+${modBreakdown.totalModifier}"
+                                    } else {
+                                        "${modBreakdown.totalModifier}"
+                                    }
+                                    Surface(
+                                        onClick = {
+                                            viewModel.triggerInlineSkillCheck(attr)
+                                            showSkillCheckAttrPicker = false
+                                        },
+                                        modifier = Modifier
+                                            .heightIn(min = 48.dp)
+                                            .testTag("skill_check_attr_${attr.name}_btn"),
+                                        shape = RoundedCornerShape(12.dp),
+                                        color = attrColor.copy(alpha = 0.14f),
+                                        border = BorderStroke(1.dp, attrColor.copy(alpha = 0.65f))
+                                    ) {
+                                        Row(
+                                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                        ) {
+                                            Icon(
+                                                imageVector = skillCheckAttributeIcon(attr),
+                                                contentDescription = null,
+                                                tint = attrColor,
+                                                modifier = Modifier.size(16.dp)
+                                            )
+                                            Text(
+                                                text = stringResource(id = skillCheckAttributeTitleRes(attr)),
+                                                style = MaterialTheme.typography.labelMedium,
+                                                color = Color.White,
+                                                fontWeight = FontWeight.SemiBold
+                                            )
+                                            Surface(
+                                                shape = RoundedCornerShape(6.dp),
+                                                color = attrColor.copy(alpha = 0.24f)
+                                            ) {
+                                                Text(
+                                                    text = signedMod,
+                                                    style = MaterialTheme.typography.labelSmall,
+                                                    color = attrColor,
+                                                    fontWeight = FontWeight.Bold,
+                                                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                                                )
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // Slim Quota Status Bar (tappable for AI Value Receipt)
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 48.dp)
                         .clip(RoundedCornerShape(8.dp))
                         .background(MidnightAbyss.copy(alpha = 0.55f))
                         .clickable { viewModel.showAiValueReceipt(true) }
-                        .padding(horizontal = 10.dp, vertical = 6.dp),
+                        .padding(horizontal = 10.dp, vertical = 8.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -355,212 +890,12 @@ fun DungeonMasterChatScreen(
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
-
-                // AI Power Action Chips: Fact-Check Dossier, AI Riddle Duel, & Voice Field Log
-                @OptIn(ExperimentalLayoutApi::class)
-                FlowRow(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
-                    AssistChip(
-                        onClick = { viewModel.requestLandmarkFactCheckDossier() },
-                        enabled = !isGeneratingFactDossier,
-                        label = {
-                            Text(
-                                text = stringResource(
-                                    id = if (isGeneratingFactDossier) R.string.dm_verifying else R.string.dm_fact_check_chip
-                                ),
-                                style = MaterialTheme.typography.labelMedium,
-                                maxLines = 1
-                            )
-                        },
-                        leadingIcon = {
-                            Icon(
-                                imageVector = Icons.Default.FactCheck,
-                                contentDescription = null,
-                                modifier = Modifier.size(16.dp)
-                            )
-                        },
-                        colors = AssistChipDefaults.assistChipColors(
-                            containerColor = CyberCyan.copy(alpha = 0.15f),
-                            labelColor = CyberCyan,
-                            leadingIconContentColor = CyberCyan
-                        ),
-                        modifier = Modifier.testTag("ai_fact_check_dossier_chip")
-                    )
-
-                    AssistChip(
-                        onClick = { viewModel.requestAiLandmarkRiddle() },
-                        enabled = !isGeneratingRiddle,
-                        label = {
-                            Text(
-                                text = stringResource(
-                                    id = if (isGeneratingRiddle) R.string.dm_crafting else R.string.dm_riddle_duel_chip
-                                ),
-                                style = MaterialTheme.typography.labelMedium,
-                                maxLines = 1
-                            )
-                        },
-                        leadingIcon = {
-                            Icon(
-                                imageVector = Icons.Default.Extension,
-                                contentDescription = null,
-                                modifier = Modifier.size(16.dp)
-                            )
-                        },
-                        colors = AssistChipDefaults.assistChipColors(
-                            containerColor = GuildGold.copy(alpha = 0.16f),
-                            labelColor = GuildGold,
-                            leadingIconContentColor = GuildGold
-                        ),
-                        modifier = Modifier.testTag("ai_riddle_duel_chip")
-                    )
-
-                    AssistChip(
-                        onClick = { showVoiceFieldLogPanel = !showVoiceFieldLogPanel },
-                        label = {
-                            Text(
-                                text = stringResource(id = R.string.dm_voice_log_chip),
-                                style = MaterialTheme.typography.labelMedium,
-                                maxLines = 1
-                            )
-                        },
-                        leadingIcon = {
-                            Icon(
-                                imageVector = Icons.Default.RecordVoiceOver,
-                                contentDescription = null,
-                                modifier = Modifier.size(16.dp)
-                            )
-                        },
-                        colors = AssistChipDefaults.assistChipColors(
-                            containerColor = ArcaneEmerald.copy(alpha = 0.16f),
-                            labelColor = ArcaneEmerald,
-                            leadingIconContentColor = ArcaneEmerald
-                        ),
-                        modifier = Modifier.testTag("toggle_voice_field_log_chip")
-                    )
-                }
             }
-        }
-
-        // 2. Collapsible Voice Field-Log Transcriber & Gemini Polisher Panel
-        AnimatedVisibility(visible = showVoiceFieldLogPanel) {
-            Card(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 8.dp),
-                shape = RoundedCornerShape(16.dp),
-                colors = CardDefaults.cardColors(containerColor = ElevatedSanctum),
-                border = BorderStroke(1.dp, ArcaneEmerald.copy(alpha = 0.6f))
-            ) {
-                Column(
-                    modifier = Modifier.padding(12.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(
-                            text = stringResource(id = R.string.live_voice_transcriber_title),
-                            style = MaterialTheme.typography.labelLarge,
-                            color = ArcaneEmerald,
-                            modifier = Modifier.weight(1f)
-                        )
-                        IconButton(
-                            onClick = { showVoiceFieldLogPanel = false },
-                            modifier = Modifier.size(24.dp)
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Close,
-                                contentDescription = stringResource(id = R.string.dm_cd_close_voice_log),
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.size(16.dp)
-                            )
-                        }
-                    }
-
-                    OutlinedTextField(
-                        value = voiceFieldLogDraft,
-                        onValueChange = { voiceFieldLogDraft = it },
-                        label = { Text(stringResource(id = R.string.spoken_field_obs_label)) },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .testTag("voice_field_log_input"),
-                        shape = RoundedCornerShape(12.dp)
-                    )
-
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        OutlinedButton(
-                            onClick = { launchVoiceRecognition("FIELD_LOG") },
-                            modifier = Modifier.weight(1f),
-                            shape = RoundedCornerShape(12.dp),
-                            border = BorderStroke(1.dp, ArcaneEmerald)
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Mic,
-                                contentDescription = null,
-                                tint = ArcaneEmerald,
-                                modifier = Modifier.size(16.dp)
-                            )
-                            Spacer(modifier = Modifier.width(6.dp))
-                            Text(stringResource(id = R.string.dictate_voice_btn), color = ArcaneEmerald)
-                        }
-
-                        Button(
-                            onClick = {
-                                viewModel.transcribeAndMintVoiceFieldLog(voiceFieldLogDraft)
-                                showVoiceFieldLogPanel = false
-                            },
-                            enabled = !isPolishingVoiceNote && voiceFieldLogDraft.isNotBlank(),
-                            modifier = Modifier
-                                .weight(1f)
-                                .testTag("mint_voice_field_log_button"),
-                            shape = RoundedCornerShape(12.dp),
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = ArcaneEmerald,
-                                contentColor = MidnightAbyss
-                            )
-                        ) {
-                            Text(
-                                text = stringResource(
-                                    id = if (isPolishingVoiceNote) R.string.dm_polishing else R.string.dm_mint_chronicle_btn
-                                ),
-                                fontWeight = FontWeight.Bold
-                            )
-                        }
-                    }
-                }
-            }
-        }
-
-        // 3. Interactive AI Landmark Riddle & Cipher Duel Card (when active)
-        activeAiRiddle?.let { riddle ->
-            AiLandmarkRiddleDuelCard(
-                riddle = riddle,
-                answerStatus = riddleAnswerStatus,
-                isSolved = isActiveRiddleSolved,
-                onSelectOption = { idx -> viewModel.submitAiRiddleAnswer(idx) },
-                onDismiss = { viewModel.dismissAiRiddle() }
-            )
-        }
-
-        // 4. Interactive Grounded Fact-Check Dossier Card (when active)
-        activeFactDossier?.let { dossier ->
-            LandmarkFactDossierCard(
-                dossier = dossier,
-                onDismiss = { viewModel.dismissFactDossier() }
-            )
         }
 
         Spacer(modifier = Modifier.height(6.dp))
 
-        // 5. Message History List
+        // 2. Clean Unobstructed Conversation Feed
         LazyColumn(
             state = listState,
             modifier = Modifier
@@ -572,19 +907,28 @@ fun DungeonMasterChatScreen(
             items(messages, key = { it.id }) { message ->
                 ChatMessageBubble(
                     message = message,
+                    hapticsEnabled = walkerPreferences.hapticsEnabled,
                     onSpeakMessage = {
                         viewModel.voiceNarrator.speak(message.text, style)
+                    },
+                    onRollSkillCheck = {
+                        viewModel.rollInlineSkillCheck(message.id)
+                    },
+                    onContinueSkillCheckStory = { prompt ->
+                        if (!isStreaming) {
+                            viewModel.sendChatMessageToDungeonMaster(prompt)
+                        }
                     }
                 )
             }
         }
 
-        // 6. Quick Grounded Prompt Chips
+        // 3. Story-Aware & Landmark-Aware Quick Prompts
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .horizontalScroll(rememberScrollState())
-                .padding(vertical = 6.dp),
+                .padding(vertical = 4.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             quickPrompts.forEachIndexed { idx, prompt ->
@@ -604,12 +948,14 @@ fun DungeonMasterChatScreen(
                         containerColor = ObsidianSurface,
                         labelColor = MaterialTheme.colorScheme.onSurface
                     ),
-                    modifier = Modifier.testTag("quick_dm_prompt_$idx")
+                    modifier = Modifier
+                        .heightIn(min = 48.dp)
+                        .testTag("quick_dm_prompt_$idx")
                 )
             }
         }
 
-        // 7. Chat Input Bar + Hands-Free Voice Microphone Button
+        // 4. Voice-First Composer Bar (Prominent Speak Pill + Text Input + Send)
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -617,19 +963,33 @@ fun DungeonMasterChatScreen(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            IconButton(
+            Surface(
                 onClick = { launchVoiceRecognition("CHAT") },
                 modifier = Modifier
-                    .size(50.dp)
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(ElevatedSanctum)
-                    .testTag("dm_voice_mic_button")
+                    .heightIn(min = 52.dp)
+                    .testTag("dm_voice_mic_button"),
+                shape = RoundedCornerShape(16.dp),
+                color = if (isSpeaking) ArcaneEmerald else CyberCyan,
+                shadowElevation = 4.dp
             ) {
-                Icon(
-                    imageVector = Icons.Default.Mic,
-                    contentDescription = stringResource(id = R.string.dm_cd_speak),
-                    tint = CyberCyan
-                )
+                Row(
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Mic,
+                        contentDescription = stringResource(id = R.string.dm_cd_speak),
+                        tint = MidnightAbyss,
+                        modifier = Modifier.size(20.dp)
+                    )
+                    Text(
+                        text = stringResource(id = R.string.dm_speak_btn),
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = MidnightAbyss
+                    )
+                }
             }
 
             OutlinedTextField(
@@ -638,7 +998,9 @@ fun DungeonMasterChatScreen(
                 placeholder = {
                     Text(
                         text = stringResource(id = R.string.ask_narrator_placeholder, style.narratorTitle),
-                        style = MaterialTheme.typography.bodyMedium
+                        style = MaterialTheme.typography.bodyMedium,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
                 },
                 modifier = Modifier
@@ -701,161 +1063,62 @@ fun DungeonMasterChatScreen(
             }
         }
     }
-}
 
-@Composable
-private fun AiLandmarkRiddleDuelCard(
-    riddle: AiLandmarkRiddle,
-    answerStatus: String?,
-    isSolved: Boolean,
-    onSelectOption: (Int) -> Unit,
-    onDismiss: () -> Unit
-) {
-    Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(top = 8.dp)
-            .testTag("ai_riddle_duel_card"),
-        shape = RoundedCornerShape(18.dp),
-        colors = CardDefaults.cardColors(containerColor = ElevatedSanctum),
-        border = BorderStroke(1.5.dp, GuildGold)
-    ) {
-        Column(
-            modifier = Modifier.padding(14.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = stringResource(id = R.string.riddle_duel_header_format, riddle.landmarkName.uppercase()),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = GuildGold,
-                    modifier = Modifier.weight(1f)
-                )
-                IconButton(onClick = onDismiss, modifier = Modifier.size(24.dp)) {
-                    Icon(
-                        imageVector = Icons.Default.Close,
-                        contentDescription = stringResource(id = R.string.dm_cd_dismiss_riddle),
-                        tint = Color.White,
-                        modifier = Modifier.size(16.dp)
-                    )
-                }
-            }
-
-            Text(
-                text = riddle.question,
-                style = MaterialTheme.typography.bodyLarge,
-                color = Color.White,
-                fontWeight = FontWeight.Medium
-            )
-
-            riddle.options.forEachIndexed { idx, option ->
-                OutlinedButton(
-                    onClick = { onSelectOption(idx) },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("riddle_option_$idx"),
-                    shape = RoundedCornerShape(12.dp),
-                    border = BorderStroke(1.dp, GuildGold.copy(alpha = 0.55f))
-                ) {
-                    Text(
-                        text = "${'A' + idx}. $option",
-                        color = Color.White,
-                        style = MaterialTheme.typography.bodyMedium,
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                }
-            }
-
-            if (!answerStatus.isNullOrBlank()) {
-                val solved = isSolved || answerStatus.startsWith(stringResource(id = R.string.riddle_correct_prefix))
-                Surface(
-                    color = if (solved) ArcaneEmerald.copy(alpha = 0.18f) else CyberCyan.copy(alpha = 0.16f),
-                    shape = RoundedCornerShape(10.dp),
-                    border = BorderStroke(1.dp, if (solved) ArcaneEmerald else CyberCyan)
-                ) {
-                    Text(
-                        text = answerStatus,
-                        style = MaterialTheme.typography.labelLarge,
-                        color = if (solved) ArcaneEmerald else CyberCyan,
-                        modifier = Modifier.padding(10.dp)
-                    )
-                }
-            }
-        }
+    if (showToolDrawer) {
+        DungeonMasterToolDrawer(
+            initialTab = toolDrawerInitialTab,
+            isGeneratingFactDossier = isGeneratingFactDossier,
+            activeFactDossier = activeFactDossier,
+            onRequestFactDossier = { viewModel.requestLandmarkFactCheckDossier() },
+            onDismissFactDossier = { viewModel.dismissFactDossier() },
+            isGeneratingRiddle = isGeneratingRiddle,
+            activeAiRiddle = activeAiRiddle,
+            riddleAnswerStatus = riddleAnswerStatus,
+            isActiveRiddleSolved = isActiveRiddleSolved,
+            onRequestRiddle = { viewModel.requestAiLandmarkRiddle() },
+            onSelectRiddleOption = { idx -> viewModel.submitAiRiddleAnswer(idx) },
+            onDismissRiddle = { viewModel.dismissAiRiddle() },
+            voiceFieldLogDraft = voiceFieldLogDraft,
+            onVoiceFieldLogDraftChange = { voiceFieldLogDraft = it },
+            isPolishingVoiceNote = isPolishingVoiceNote,
+            onDictateVoiceLog = { launchVoiceRecognition("FIELD_LOG") },
+            onMintVoiceFieldLog = {
+                val draftToMint = voiceFieldLogDraft
+                voiceFieldLogDraft = ""
+                viewModel.transcribeAndMintVoiceFieldLog(draftToMint)
+            },
+            isScanningVision = isScanningVision,
+            canScanVision = activeLandmark != null,
+            onTriggerPlaqueVisionScan = {
+                showToolDrawer = false
+                openPhotoProofFlow()
+            },
+            onDismiss = { showToolDrawer = false }
+        )
     }
-}
 
-@Composable
-private fun LandmarkFactDossierCard(
-    dossier: LandmarkFactDossier,
-    onDismiss: () -> Unit
-) {
-    Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(top = 8.dp)
-            .testTag("landmark_fact_dossier_card"),
-        shape = RoundedCornerShape(18.dp),
-        colors = CardDefaults.cardColors(containerColor = ElevatedSanctum),
-        border = BorderStroke(1.5.dp, CyberCyan)
-    ) {
-        Column(
-            modifier = Modifier.padding(14.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp)
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = stringResource(id = R.string.fact_check_header_format, dossier.verifiedEra.uppercase()),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = CyberCyan,
-                    modifier = Modifier.weight(1f)
+    if (showPhotoProofPicker && activeLandmark != null) {
+        PhotoProofPickerSheet(
+            landmarkName = activeLandmark.name,
+            onTakeCameraPhoto = { cameraPermissionLauncher.launch(Manifest.permission.CAMERA) },
+            onPickGalleryPhoto = {
+                photoPickerLauncher.launch(
+                    PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
                 )
-                IconButton(onClick = onDismiss, modifier = Modifier.size(24.dp)) {
-                    Icon(
-                        imageVector = Icons.Default.Close,
-                        contentDescription = stringResource(id = R.string.dm_cd_dismiss_dossier),
-                        tint = Color.White,
-                        modifier = Modifier.size(16.dp)
-                    )
-                }
-            }
-
-            Text(
-                text = stringResource(id = R.string.dm_dossier_title_format, dossier.landmarkName, dossier.architecturalStyle),
-                style = MaterialTheme.typography.titleMedium,
-                color = Color.White,
-                fontWeight = FontWeight.Bold
-            )
-
-            dossier.verifiedHistoricalFacts.forEach { fact ->
-                Text(
-                    text = "• $fact",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-
-            Text(
-                text = stringResource(id = R.string.walker_tip_format, dossier.localInsiderTip),
-                style = MaterialTheme.typography.labelMedium,
-                color = GuildGold
-            )
-        }
+            },
+            onUsePlaqueFallback = { triggerPlaqueFallbackVisionScan() },
+            onDismiss = { showPhotoProofPicker = false }
+        )
     }
 }
 
 @Composable
 private fun ChatMessageBubble(
     message: ChatMessage,
-    onSpeakMessage: () -> Unit
+    hapticsEnabled: Boolean,
+    onSpeakMessage: () -> Unit,
+    onRollSkillCheck: () -> Unit,
+    onContinueSkillCheckStory: (String) -> Unit
 ) {
     val alignment = if (message.isUser) Alignment.End else Alignment.Start
     val bubbleColor = when {
@@ -886,7 +1149,7 @@ private fun ChatMessageBubble(
         ) {
             Column(
                 modifier = Modifier.padding(14.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp)
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -906,10 +1169,7 @@ private fun ChatMessageBubble(
                         overflow = TextOverflow.Ellipsis
                     )
                     if (!message.isUser) {
-                        IconButton(
-                            onClick = onSpeakMessage,
-                            modifier = Modifier.size(28.dp)
-                        ) {
+                        IconButton(onClick = onSpeakMessage) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.VolumeUp,
                                 contentDescription = stringResource(id = R.string.dm_cd_narrate_message),
@@ -925,6 +1185,16 @@ private fun ChatMessageBubble(
                     style = MaterialTheme.typography.bodyLarge,
                     color = Color.White
                 )
+
+                val inlineCheck = message.skillCheck
+                if (inlineCheck != null) {
+                    InlineSkillCheckCard(
+                        skillCheck = inlineCheck,
+                        hapticsEnabled = hapticsEnabled,
+                        onRollDice = onRollSkillCheck,
+                        onContinueStory = onContinueSkillCheckStory
+                    )
+                }
 
                 if (!message.landmarkName.isNullOrBlank()) {
                     Row(

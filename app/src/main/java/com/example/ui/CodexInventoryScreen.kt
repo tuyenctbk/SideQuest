@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -103,6 +104,10 @@ fun CodexInventoryScreen(
     val isCoOpRiddleSolved by viewModel.isCoOpRiddleSolved.collectAsState()
     val regionName by viewModel.regionName.collectAsState()
     val donationEngagementState by viewModel.donationEngagementState.collectAsState()
+    val activeLoadout by viewModel.activeLoadoutSummary.collectAsState()
+    val walkerPreferences by viewModel.walkerPreferences.collectAsState()
+    val selectedStyle by viewModel.selectedStyle.collectAsState()
+    val heroRpgSnapshot by viewModel.heroRpgSnapshot.collectAsState()
 
     var selectedSection by rememberSaveable { mutableIntStateOf(0) }
 
@@ -299,96 +304,140 @@ fun CodexInventoryScreen(
             }
         }
 
-        // 2. Section Selector Chips (Artifacts & Badges Vault / Satchel & Forge / Quests & Creator Studio / Party & Leaderboard)
+        // 2. Clean 3-Tab Sub-Navigation (Gear / Vault / Guild)
         item {
-            Row(
+            Surface(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    .testTag("codex_segmented_tabs"),
+                shape = RoundedCornerShape(16.dp),
+                color = ObsidianSurface,
+                border = BorderStroke(1.dp, Color.White.copy(alpha = 0.12f))
             ) {
-                FilterChip(
-                    selected = selectedSection == 0,
-                    onClick = { selectedSection = 0 },
-                    label = { Text(stringResource(id = R.string.codex_tab_artifacts_badges_format, artifacts.size + badges.size)) },
-                    leadingIcon = {
-                        Icon(
-                            imageVector = Icons.Default.MilitaryTech,
-                            contentDescription = null,
-                            modifier = Modifier.size(16.dp)
-                        )
-                    },
-                    colors = FilterChipDefaults.filterChipColors(
-                        selectedContainerColor = CyberCyan.copy(alpha = 0.24f),
-                        selectedLabelColor = CyberCyan
-                    ),
-                    modifier = Modifier.testTag("subtab_badges")
-                )
-                FilterChip(
-                    selected = selectedSection == 1,
-                    onClick = { selectedSection = 1 },
-                    label = { Text(stringResource(id = R.string.codex_tab_satchel_forge_format, inventory.size)) },
-                    leadingIcon = {
-                        Icon(
-                            imageVector = Icons.Default.Inventory2,
-                            contentDescription = null,
-                            modifier = Modifier.size(16.dp)
-                        )
-                    },
-                    colors = FilterChipDefaults.filterChipColors(
-                        selectedContainerColor = GuildGold.copy(alpha = 0.22f),
-                        selectedLabelColor = GuildGold
-                    ),
-                    modifier = Modifier.testTag("subtab_inventory")
-                )
-                FilterChip(
-                    selected = selectedSection == 2,
-                    onClick = { selectedSection = 2 },
-                    label = { Text(stringResource(id = R.string.codex_tab_quests_studio_format, quests.size)) },
-                    leadingIcon = {
-                        Icon(
-                            imageVector = Icons.Default.HistoryEdu,
-                            contentDescription = null,
-                            modifier = Modifier.size(16.dp)
-                        )
-                    },
-                    colors = FilterChipDefaults.filterChipColors(
-                        selectedContainerColor = GuildGold.copy(alpha = 0.22f),
-                        selectedLabelColor = GuildGold
-                    ),
-                    modifier = Modifier.testTag("subtab_quests")
-                )
-                FilterChip(
-                    selected = selectedSection == 3,
-                    onClick = { selectedSection = 3 },
-                    label = { Text(stringResource(id = R.string.codex_tab_party_rank)) },
-                    leadingIcon = {
-                        Icon(
-                            imageVector = Icons.Default.Group,
-                            contentDescription = null,
-                            modifier = Modifier.size(16.dp)
-                        )
-                    },
-                    colors = FilterChipDefaults.filterChipColors(
-                        selectedContainerColor = CyberCyan.copy(alpha = 0.22f),
-                        selectedLabelColor = CyberCyan
-                    ),
-                    modifier = Modifier.testTag("subtab_party_leaderboard")
-                )
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(4.dp),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    val tabs = listOf(
+                        Triple(0, Icons.Default.Inventory2, stringResource(id = R.string.codex_tab_gear_short)),
+                        Triple(1, Icons.Default.MilitaryTech, stringResource(id = R.string.codex_tab_vault_short)),
+                        Triple(2, Icons.Default.Group, stringResource(id = R.string.codex_tab_guild_short))
+                    )
+                    tabs.forEach { (idx, icon, label) ->
+                        val isSelected = selectedSection == idx
+                        val accent = when (idx) {
+                            0 -> GuildGold
+                            1 -> CyberCyan
+                            else -> ArcaneEmerald
+                        }
+                        val tag = when (idx) {
+                            0 -> "codex_tab_gear"
+                            1 -> "codex_tab_vault"
+                            else -> "codex_tab_guild"
+                        }
+                        val countBadge = when (idx) {
+                            0 -> inventory.size
+                            1 -> artifacts.size + badges.size
+                            else -> quests.size
+                        }
+                        Surface(
+                            onClick = { selectedSection = idx },
+                            modifier = Modifier
+                                .weight(1f)
+                                .heightIn(min = 48.dp)
+                                .testTag(tag),
+                            shape = RoundedCornerShape(12.dp),
+                            color = if (isSelected) accent.copy(alpha = 0.2f) else Color.Transparent,
+                            border = if (isSelected) BorderStroke(1.dp, accent.copy(alpha = 0.7f)) else null
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 10.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.Center
+                            ) {
+                                Icon(
+                                    imageVector = icon,
+                                    contentDescription = null,
+                                    tint = if (isSelected) accent else Color.White.copy(alpha = 0.7f),
+                                    modifier = Modifier.size(16.dp)
+                                )
+                                Spacer(modifier = Modifier.width(5.dp))
+                                Text(
+                                    text = "$label ($countBadge)",
+                                    style = MaterialTheme.typography.labelLarge,
+                                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                                    color = if (isSelected) accent else Color.White.copy(alpha = 0.85f),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
+                        }
+                    }
+                }
             }
         }
 
-        // 3. Content List based on selected section
+        // 3. Focused Content based on selected tab (Gear / Vault / Guild)
         when (selectedSection) {
             0 -> {
+                // Gear Tab: Live Hero RPG Stats Sheet + Active 3-Slot Loadout + Interactive Relic Upgrade Forge + Satchel Inventory
+                item(key = "codex_hero_rpg_stats_sheet") {
+                    HeroRpgStatsSheetCard(
+                        snapshot = heroRpgSnapshot,
+                        style = selectedStyle
+                    )
+                }
+
+                item(key = "codex_active_gear_loadout") {
+                    ActiveGearLoadoutCard(
+                        loadout = activeLoadout,
+                        onSelectSlotToEquip = {}
+                    )
+                }
+
+                item(key = "codex_interactive_relic_forge") {
+                    InteractiveRelicUpgradeForgeCard(
+                        inventory = inventory,
+                        style = selectedStyle,
+                        onFuseItems = { firstId, secondId ->
+                            viewModel.fuseInventoryRelics(firstId, secondId)
+                        }
+                    )
+                }
+
+                if (inventory.isEmpty()) {
+                    item {
+                        EmptyCodexStateCard(
+                            title = stringResource(id = R.string.codex_satchel_empty_title),
+                            subtitle = stringResource(id = R.string.codex_satchel_empty_desc)
+                        )
+                    }
+                } else {
+                    items(inventory, key = { it.id.ifBlank { it.name } }) { item ->
+                        InventoryItemCard(
+                            item = item,
+                            onToggleEquip = { viewModel.toggleEquipInventoryItem(item) }
+                        )
+                    }
+                }
+            }
+            1 -> {
+                // Vault Tab: Found Artifacts, Earned Badges, Trophy Cards & AI Relic Art Studio
                 item {
                     val relicArtState by viewModel.relicArtUiState.collectAsState()
                     val isPaidImageApiApproved by viewModel.isPaidImageApiApproved.collectAsState()
                     val cacheHitsSaved by viewModel.cacheHitsSaved.collectAsState()
+                    val walkingStreak by viewModel.walkingStreakState.collectAsState()
+                    val lastCapturedPhoto by viewModel.lastCapturedPhoto.collectAsState()
                     ArtifactBadgeVaultComponent(
                         artifacts = artifacts,
                         badges = badges,
                         currentRegionName = regionName,
+                        adventurerName = profile?.displayName.orEmpty(),
+                        streakDays = walkingStreak.currentStreakDays,
+                        lastCapturedPhoto = lastCapturedPhoto,
                         onToggleFavoriteArtifact = { viewModel.toggleFavoriteArtifact(it) },
                         onUpdateArtifactNotes = { id, notes -> viewModel.updateArtifactNotes(id, notes) },
                         onDeleteArtifact = { id -> viewModel.deleteFoundArtifact(id) },
@@ -416,33 +465,28 @@ fun CodexInventoryScreen(
                     )
                 }
             }
-            1 -> {
-                // Suggestion #3: Relic Alchemy Forge Card
+            else -> {
+                // Guild Tab: Co-Op Party + Neighborhood Leaderboard + Creator Studio + Journal link + Support
                 item {
-                    RelicAlchemyForgeCard(
-                        relicCount = inventory.size,
-                        onForgeRelic = { viewModel.forgeLegendaryRelic() }
+                    CoOpPartyExpeditionCard(
+                        partyCode = partyCode,
+                        selectedRole = selectedPartyRole,
+                        partyMembers = partyMembers,
+                        distanceUnit = walkerPreferences.distanceUnit,
+                        isRiddleSolved = isCoOpRiddleSolved,
+                        onSelectRole = { viewModel.selectPartyRole(it) },
+                        onCyclePartyCode = { viewModel.cyclePartyRoomCode() },
+                        onSolveCoOpRiddle = { viewModel.solveCoOpPartyRiddle() }
                     )
                 }
 
-                if (inventory.isEmpty()) {
-                    item {
-                        EmptyCodexStateCard(
-                            title = stringResource(id = R.string.codex_satchel_empty_title),
-                            subtitle = stringResource(id = R.string.codex_satchel_empty_desc)
-                        )
-                    }
-                } else {
-                    items(inventory, key = { it.id.ifBlank { it.name } }) { item ->
-                        InventoryItemCard(
-                            item = item,
-                            onToggleEquip = { viewModel.toggleEquipInventoryItem(item) }
-                        )
-                    }
+                item {
+                    NeighborhoodLeaderboardCard(
+                        regionName = regionName,
+                        standings = leaderboard
+                    )
                 }
-            }
-            2 -> {
-                // Approved Suggestion: Community Creator Quest Builder Studio
+
                 item {
                     CommunityCreatorQuestStudioCard(
                         defaultNeighborhood = regionName,
@@ -457,6 +501,7 @@ fun CodexInventoryScreen(
                         onClick = onOpenQuestJournal,
                         modifier = Modifier
                             .fillMaxWidth()
+                            .heightIn(min = 48.dp)
                             .testTag("open_full_quest_journal_button"),
                         shape = RoundedCornerShape(14.dp),
                         border = BorderStroke(1.dp, GuildGold)
@@ -476,85 +521,13 @@ fun CodexInventoryScreen(
                     }
                 }
 
-                if (quests.isEmpty()) {
-                    item {
-                        EmptyCodexStateCard(
-                            title = stringResource(id = R.string.codex_quests_empty_title),
-                            subtitle = stringResource(id = R.string.codex_quests_empty_desc)
-                        )
-                    }
-                } else {
-                    items(quests, key = { it.id.ifBlank { it.title } }) { quest ->
-                        QuestJournalEntryCard(
-                            quest = quest,
-                            onNarrateQuest = {
-                                viewModel.narrateArtifactOrBadgeLore(
-                                    title = quest.questName,
-                                    loreText = context.getString(R.string.journal_chronicle_narration_format, quest.location, quest.summary)
-                                )
-                            },
-                            onShareQuest = {
-                                val formattedDate = formatQuestCompletionDate(
-                                    timestamp = quest.completedAt,
-                                    justNowLabel = context.getString(R.string.journal_synced_just_now),
-                                    recentlyLabel = context.getString(R.string.journal_completed_recently)
-                                )
-                                val text = context.getString(
-                                    R.string.codex_share_chronicle_format,
-                                    quest.questName,
-                                    quest.location,
-                                    formattedDate,
-                                    quest.completedStops,
-                                    quest.landmarksCount,
-                                    quest.distanceMeters,
-                                    quest.xpEarned
-                                )
-                                val sendIntent = Intent(Intent.ACTION_SEND).apply {
-                                    type = "text/plain"
-                                    putExtra(Intent.EXTRA_TEXT, text)
-                                }
-                                try {
-                                    context.startActivity(
-                                        Intent.createChooser(sendIntent, context.getString(R.string.codex_share_chronicle_chooser))
-                                    )
-                                } catch (_: Exception) {
-                                }
-                            },
-                            onCompleteActiveQuest = { viewModel.completeQuestById(quest) },
-                            onDeleteQuest = { viewModel.deleteQuestFromJournal(quest.id) }
-                        )
-                    }
-                }
-            }
-            else -> {
-                // Suggestion #6: Co-Op Party Expeditions & Neighborhood Sovereignty Leaderboard
                 item {
-                    CoOpPartyExpeditionCard(
-                        partyCode = partyCode,
-                        selectedRole = selectedPartyRole,
-                        partyMembers = partyMembers,
-                        isRiddleSolved = isCoOpRiddleSolved,
-                        onSelectRole = { viewModel.selectPartyRole(it) },
-                        onCyclePartyCode = { viewModel.cyclePartyRoomCode() },
-                        onSolveCoOpRiddle = { viewModel.solveCoOpPartyRiddle() }
-                    )
-                }
-
-                item {
-                    NeighborhoodLeaderboardCard(
-                        regionName = regionName,
-                        standings = leaderboard
+                    StaticSupportDevelopmentSectionCard(
+                        engagementState = donationEngagementState,
+                        onOpenSupportScreen = onOpenDonationDialog
                     )
                 }
             }
-        }
-
-        // 4. Static & Non-Intrusive Support Independent Development Section
-        item {
-            StaticSupportDevelopmentSectionCard(
-                engagementState = donationEngagementState,
-                onOpenSupportScreen = onOpenDonationDialog
-            )
         }
     }
 }
@@ -763,6 +736,7 @@ private fun CoOpPartyExpeditionCard(
     partyCode: String,
     selectedRole: PartyRole,
     partyMembers: List<PartyMemberStatus>,
+    distanceUnit: com.example.model.DistanceUnit = com.example.model.DistanceUnit.METRIC,
     isRiddleSolved: Boolean,
     onSelectRole: (PartyRole) -> Unit,
     onCyclePartyCode: () -> Unit,
@@ -884,7 +858,10 @@ private fun CoOpPartyExpeditionCard(
                             )
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
-                                text = stringResource(id = R.string.codex_member_distance_ready_format, member.distanceMetersAway),
+                                text = stringResource(
+                                    id = R.string.codex_member_distance_ready_text_format,
+                                    distanceUnit.formatCompact(member.distanceMetersAway)
+                                ),
                                 style = MaterialTheme.typography.labelMedium,
                                 color = ArcaneEmerald,
                                 maxLines = 1
@@ -1051,6 +1028,13 @@ private fun InventoryItemCard(
     onToggleEquip: () -> Unit
 ) {
     val rarityColor = rarityColor(item.rarity)
+    val slot = com.example.model.GearLoadoutEngine.slotForItem(item)
+    val perkValue = com.example.model.GearLoadoutEngine.itemPrimaryPerkValue(item, slot)
+    val perkLabel = when (slot) {
+        com.example.model.LoadoutSlot.RELIC -> stringResource(id = R.string.loadout_perk_xp_format, perkValue)
+        com.example.model.LoadoutSlot.TOOL -> stringResource(id = R.string.loadout_perk_radar_format, perkValue)
+        com.example.model.LoadoutSlot.CHRONICLE -> stringResource(id = R.string.loadout_perk_res_format, perkValue)
+    }
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(18.dp),
@@ -1075,16 +1059,17 @@ private fun InventoryItemCard(
                     border = BorderStroke(1.dp, rarityColor)
                 ) {
                     Text(
-                        text = "${localizedRarityLabel(item.rarity)} • ${item.itemType}",
+                        text = "${localizedRarityLabel(item.rarity)} • ${stringResource(id = loadoutSlotTitleRes(slot))}",
                         style = MaterialTheme.typography.labelMedium,
                         color = rarityColor,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                     )
                 }
                 Text(
-                    text = stringResource(id = R.string.codex_resonance_bonus_format, item.powerBonus),
+                    text = perkLabel,
                     style = MaterialTheme.typography.labelLarge,
-                    color = GuildGold
+                    color = ArcaneEmerald,
+                    fontWeight = FontWeight.Bold
                 )
             }
 
@@ -1183,7 +1168,7 @@ private fun EarnedBadgeCard(badge: EarnedBadge) {
             }
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "${localizedRarityLabel(badge.rarity)} • ${badge.category}",
+                    text = "${localizedRarityLabel(badge.rarity)} • ${localizedBadgeCategoryLabel(badge.category)}",
                     style = MaterialTheme.typography.labelMedium,
                     color = color
                 )
@@ -1211,6 +1196,7 @@ private fun EarnedBadgeCard(badge: EarnedBadge) {
 @Composable
 private fun QuestChronicleCard(
     quest: CompletedQuest,
+    distanceUnit: com.example.model.DistanceUnit = com.example.model.DistanceUnit.METRIC,
     onShareQuest: () -> Unit
 ) {
     val isCompleted = quest.status == "COMPLETED"
@@ -1252,13 +1238,16 @@ private fun QuestChronicleCard(
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     Text(
-                        text = stringResource(id = R.string.codex_quest_xp_dist_format, quest.xpEarned, quest.distanceMeters),
+                        text = stringResource(
+                            id = R.string.codex_quest_xp_dist_text_format,
+                            quest.xpEarned,
+                            distanceUnit.formatCompact(quest.distanceMeters)
+                        ),
                         style = MaterialTheme.typography.labelLarge,
                         color = GuildGold
                     )
                     IconButton(
-                        onClick = onShareQuest,
-                        modifier = Modifier.size(30.dp)
+                        onClick = onShareQuest
                     ) {
                         Icon(
                             imageVector = Icons.Default.Share,

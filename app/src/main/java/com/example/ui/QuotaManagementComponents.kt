@@ -207,8 +207,7 @@ fun QuotaSoftNudgeBanner(
                     )
                 }
                 IconButton(
-                    onClick = onDismiss,
-                    modifier = Modifier.size(28.dp)
+                    onClick = onDismiss
                 ) {
                     Icon(
                         imageVector = Icons.Default.Close,
@@ -323,8 +322,7 @@ fun SmartQuotaRecoveryDialog(
                     }
 
                     IconButton(
-                        onClick = onDismiss,
-                        modifier = Modifier.size(32.dp)
+                        onClick = onDismiss
                     ) {
                         Icon(
                             imageVector = Icons.Default.Close,
@@ -571,6 +569,7 @@ fun SmartQuotaRecoveryDialog(
 @Composable
 fun AiValueReceiptDialog(
     receipt: AiValueReceipt,
+    distanceUnit: com.example.model.DistanceUnit = com.example.model.DistanceUnit.METRIC,
     onDismiss: () -> Unit
 ) {
     Dialog(onDismissRequest = onDismiss) {
@@ -609,7 +608,7 @@ fun AiValueReceiptDialog(
                             fontWeight = FontWeight.Bold
                         )
                     }
-                    IconButton(onClick = onDismiss, modifier = Modifier.size(32.dp)) {
+                    IconButton(onClick = onDismiss) {
                         Icon(imageVector = Icons.Default.Close, contentDescription = stringResource(id = R.string.action_close), tint = Color.White)
                     }
                 }
@@ -669,7 +668,11 @@ fun AiValueReceiptDialog(
                         ValueStatRow(
                             icon = Icons.Default.DirectionsWalk,
                             label = stringResource(id = R.string.quota_stat_walk_label),
-                            value = stringResource(id = R.string.quota_stat_walk_val, receipt.distanceMetersWalked, receipt.questsCompleted)
+                            value = stringResource(
+                                id = R.string.quota_stat_walk_text_val,
+                                distanceUnit.formatShort(receipt.distanceMetersWalked),
+                                receipt.questsCompleted
+                            )
                         )
                     }
                 }

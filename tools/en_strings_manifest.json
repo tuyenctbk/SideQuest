@@ -1,0 +1,4782 @@
+[
+  [
+    "app_name",
+    "SideQuest"
+  ],
+  [
+    "app_tagline",
+    "Real-World Audio RPG & Interactive Walking Tour"
+  ],
+  [
+    "sign_in_with_google",
+    "Sign in with Google"
+  ],
+  [
+    "sign_in_as_guest",
+    "Continue as Guest Explorer"
+  ],
+  [
+    "auth_subtitle",
+    "Turn daily walks into an AI-narrated audio RPG anchored to real parks, historical plaques, and coffee shops."
+  ],
+  [
+    "auth_hero_badge",
+    "REAL-WORLD AUDIO RPG & TOUR GUIDE"
+  ],
+  [
+    "auth_onboarding_tour_btn",
+    "Interactive 4-Step Onboarding Tour"
+  ],
+  [
+    "auth_feature_1_title",
+    "Real Parks, Plaques & Coffee Shops"
+  ],
+  [
+    "auth_feature_1_desc",
+    "Pinpoints real-world landmarks around your GPS or any city."
+  ],
+  [
+    "auth_feature_2_title",
+    "Gemini Voice Dungeon Master"
+  ],
+  [
+    "auth_feature_2_desc",
+    "Narrates spoken lore and responds to your choices in real time."
+  ],
+  [
+    "auth_feature_3_title",
+    "Cloud Firestore Inventory & Badges"
+  ],
+  [
+    "auth_feature_3_desc",
+    "Collect RPG relics, unlock badges, and log completed walks."
+  ],
+  [
+    "sign_out",
+    "Sign Out"
+  ],
+  [
+    "tab_map_quest",
+    "World Map"
+  ],
+  [
+    "tab_dungeon_master",
+    "Dungeon Master"
+  ],
+  [
+    "tab_codex_loot",
+    "Guild Codex"
+  ],
+  [
+    "tab_quest_journal",
+    "Quest Journal"
+  ],
+  [
+    "tab_settings",
+    "Settings"
+  ],
+  [
+    "action_close",
+    "Close"
+  ],
+  [
+    "action_dismiss",
+    "Dismiss"
+  ],
+  [
+    "action_back",
+    "Back"
+  ],
+  [
+    "action_next",
+    "Next Step"
+  ],
+  [
+    "action_finish",
+    "Finish & Start Exploring"
+  ],
+  [
+    "action_cancel",
+    "Cancel"
+  ],
+  [
+    "action_confirm",
+    "Confirm"
+  ],
+  [
+    "action_save",
+    "Save"
+  ],
+  [
+    "action_delete",
+    "Delete"
+  ],
+  [
+    "action_copy",
+    "Copy"
+  ],
+  [
+    "action_share",
+    "Share"
+  ],
+  [
+    "action_search",
+    "Search"
+  ],
+  [
+    "action_scan",
+    "Scan"
+  ],
+  [
+    "action_clear",
+    "Clear"
+  ],
+  [
+    "action_filter",
+    "Filter"
+  ],
+  [
+    "action_retry",
+    "Retry"
+  ],
+  [
+    "action_skip",
+    "Skip Tour"
+  ],
+  [
+    "scan_gps_button",
+    "Scan My GPS"
+  ],
+  [
+    "generate_ai_quest",
+    "New AI Quest"
+  ],
+  [
+    "open_google_maps",
+    "Walk Route in Google Maps"
+  ],
+  [
+    "search_place_hint",
+    "Search city or landmark (e.g. Kyoto, Boston Common)..."
+  ],
+  [
+    "select_preset_region",
+    "Select Region"
+  ],
+  [
+    "pocket_walk_mode_on",
+    "Hands-Free Pocket DM Active"
+  ],
+  [
+    "pocket_walk_mode_off",
+    "Hands-Free Pocket DM Paused"
+  ],
+  [
+    "pocket_walk_start",
+    "Start Pocket DM"
+  ],
+  [
+    "pocket_walk_stop",
+    "Stop Pocket DM"
+  ],
+  [
+    "daily_walk_goal",
+    "Daily Walking Cadence"
+  ],
+  [
+    "daily_step_boost",
+    "Log +250m Cadence"
+  ],
+  [
+    "style_cyberpunk_title",
+    "Cyberpunk Scout"
+  ],
+  [
+    "style_victorian_title",
+    "Victorian Historian"
+  ],
+  [
+    "style_arcane_title",
+    "Arcane Cartographer"
+  ],
+  [
+    "style_noir_title",
+    "Noir Detective"
+  ],
+  [
+    "dm_chat_title",
+    "Dungeon Master Audio Comms"
+  ],
+  [
+    "dm_input_placeholder",
+    "Ask your Dungeon Master about nearby landmarks or declare an action..."
+  ],
+  [
+    "dm_voice_log_button",
+    "Spoken Field Note"
+  ],
+  [
+    "dm_send_message",
+    "Send Action"
+  ],
+  [
+    "dm_riddle_duel",
+    "Riddle Challenge"
+  ],
+  [
+    "dm_fact_check",
+    "Fact-Check Dossier"
+  ],
+  [
+    "dm_listening",
+    "Listening to explorer..."
+  ],
+  [
+    "journal_title",
+    "Quest Journal"
+  ],
+  [
+    "journal_subtitle",
+    "Cloud Firestore Walking Chronicle"
+  ],
+  [
+    "journal_filter_completed",
+    "Completed Only"
+  ],
+  [
+    "journal_filter_all",
+    "All Quests"
+  ],
+  [
+    "journal_empty_title",
+    "No Recorded Quests Yet"
+  ],
+  [
+    "journal_empty_desc",
+    "Walk to nearby landmarks or complete quests to chronicle your journeys."
+  ],
+  [
+    "journal_completed_badge",
+    "COMPLETED"
+  ],
+  [
+    "journal_active_badge",
+    "IN PROGRESS"
+  ],
+  [
+    "journal_log_manual_btn",
+    "Log Completed Quest"
+  ],
+  [
+    "codex_title",
+    "Guild Codex & Inventory"
+  ],
+  [
+    "codex_tab_all",
+    "All Vault"
+  ],
+  [
+    "codex_tab_artifacts",
+    "Found Artifacts"
+  ],
+  [
+    "codex_tab_badges",
+    "Earned Badges"
+  ],
+  [
+    "codex_tab_inventory",
+    "Equipment"
+  ],
+  [
+    "codex_empty_artifacts",
+    "No artifacts collected yet. Explore waypoints to discover curios."
+  ],
+  [
+    "codex_empty_badges",
+    "No badges earned yet. Complete walks and challenges to unlock crests."
+  ],
+  [
+    "codex_alchemy_forge",
+    "Relic Alchemy Forge"
+  ],
+  [
+    "codex_relic_art_studio",
+    "AI Relic Art Studio"
+  ],
+  [
+    "settings_title",
+    "Settings & Preferences"
+  ],
+  [
+    "support_dev_title",
+    "Support Development"
+  ],
+  [
+    "support_dev_desc",
+    "Support independent, ad-free, and privacy-first development."
+  ],
+  [
+    "support_paypal_btn",
+    "Support via PayPal"
+  ],
+  [
+    "support_kofi_btn",
+    "Support via Ko-fi"
+  ],
+  [
+    "support_qr_btn",
+    "Show Live QR Code"
+  ],
+  [
+    "support_google_play_title",
+    "Google Play Premium"
+  ],
+  [
+    "support_google_play_upcoming",
+    "Upcoming In-App Billing"
+  ],
+  [
+    "supporter_active_badge",
+    "ACTIVE SUPPORTER"
+  ],
+  [
+    "onboarding_step_1_title",
+    "Real-World Tactical Radar"
+  ],
+  [
+    "onboarding_step_1_desc",
+    "Turn outdoor walks into interactive adventures anchored to real landmarks."
+  ],
+  [
+    "onboarding_step_2_title",
+    "Choose Your Narrator Persona"
+  ],
+  [
+    "onboarding_step_2_desc",
+    "Select your preferred storytelling archetype and preview narrator voices."
+  ],
+  [
+    "onboarding_step_3_title",
+    "Multimodal AI & Zero-Bill Eco Guard"
+  ],
+  [
+    "onboarding_step_3_desc",
+    "Verify monuments with Gemini Vision and enjoy 100% default cost control."
+  ],
+  [
+    "onboarding_step_4_title",
+    "Cloud Firestore Chronicle"
+  ],
+  [
+    "onboarding_step_4_desc",
+    "Permanently archive your completed quests and relic showcase across all devices."
+  ],
+  [
+    "prompt_rate_title",
+    "Enjoying SideQuest?"
+  ],
+  [
+    "prompt_rate_desc",
+    "You have cleared multiple landmarks! A quick rating helps fellow walkers discover SideQuest."
+  ],
+  [
+    "prompt_rate_action",
+    "Rate on Google Play (+100 XP)"
+  ],
+  [
+    "prompt_rate_later",
+    "Later (21 days)"
+  ],
+  [
+    "prompt_share_title",
+    "Recruit Fellow Explorers"
+  ],
+  [
+    "prompt_share_desc",
+    "Share your walking journey with friends and earn bonus Guild XP."
+  ],
+  [
+    "prompt_share_action",
+    "Share App (+75 XP)"
+  ],
+  [
+    "prompt_share_later",
+    "Not Now (14 days)"
+  ],
+  [
+    "prompt_update_title",
+    "Update Available"
+  ],
+  [
+    "prompt_update_desc",
+    "A newer version of SideQuest is ready with enhanced offline packs and maps."
+  ],
+  [
+    "prompt_update_action",
+    "Update Now"
+  ],
+  [
+    "prompt_update_later",
+    "Later (7 days)"
+  ],
+  [
+    "nav_map",
+    "Map"
+  ],
+  [
+    "nav_dungeon",
+    "Dungeon"
+  ],
+  [
+    "nav_dm",
+    "DM"
+  ],
+  [
+    "nav_journal",
+    "Journal"
+  ],
+  [
+    "nav_codex",
+    "Codex"
+  ],
+  [
+    "nav_settings",
+    "Settings"
+  ],
+  [
+    "choose_character_archetype",
+    "CHOOSE CHARACTER ARCHETYPE"
+  ],
+  [
+    "pocket_dm_label",
+    "Pocket DM"
+  ],
+  [
+    "auto_voice_label",
+    "Auto Voice"
+  ],
+  [
+    "muted_label",
+    "Muted"
+  ],
+  [
+    "use_live_gps",
+    "Use Live GPS"
+  ],
+  [
+    "cache_offline_pack",
+    "Cache Offline Pack"
+  ],
+  [
+    "offline_pack_ready",
+    "Offline Pack: Ready"
+  ],
+  [
+    "search_city_placeholder",
+    "Search real city, park, or neighborhood..."
+  ],
+  [
+    "quest_action_btn",
+    "Quest"
+  ],
+  [
+    "guild_pass_hub_title",
+    "GUILD PASS & AI QUOTA HUB"
+  ],
+  [
+    "zero_bill_eco_title",
+    "ZERO-BILL ECO MODE ($0 API COST GUARD)"
+  ],
+  [
+    "paid_image_studio_title",
+    "PAID AI IMAGE STUDIO: OPTED IN"
+  ],
+  [
+    "zero_bill_eco_desc",
+    "Smart Cache + OpenStreetMap + On-Device Voice/TTS keep daily exploration at $0 cost."
+  ],
+  [
+    "guild_pass_title",
+    "ADVENTURER\\'S GUILD PASS"
+  ],
+  [
+    "guild_pass_active_title",
+    "ADVENTURER\\'S GUILD PASS (ACTIVE)"
+  ],
+  [
+    "guild_pass_activate_btn",
+    "Activate Guild Pass Perks"
+  ],
+  [
+    "guild_pass_active_btn",
+    "Guild Pass Active (1.5x XP)"
+  ],
+  [
+    "merchant_creator_title",
+    "LOCAL MERCHANT \\'TAVERN STOP\\' CREATOR"
+  ],
+  [
+    "merchant_creator_desc",
+    "Sponsor a quest stop for cafes, bookstores & museums to drive real-world foot traffic:"
+  ],
+  [
+    "partner_venue_label",
+    "Venue / Cafe Name"
+  ],
+  [
+    "partner_venue_placeholder",
+    "e.g. Neighborhood Roasters & Books"
+  ],
+  [
+    "partner_offer_label",
+    "Explorer Foot-Traffic Perk"
+  ],
+  [
+    "partner_offer_placeholder",
+    "e.g. 20% Off Specialty Brew"
+  ],
+  [
+    "pin_sponsored_stop_btn",
+    "Pin Sponsored Stop to Radar (+Voucher)"
+  ],
+  [
+    "invite_explorer_title",
+    "INVITE A FELLOW EXPLORER (+250 XP)"
+  ],
+  [
+    "invite_explorer_desc",
+    "Share your Guild Invite so friends start with a 7-Day Guild Pass trial."
+  ],
+  [
+    "invite_action_btn",
+    "Invite"
+  ],
+  [
+    "dm_fact_check_chip",
+    "Fact-Check (+110 XP)"
+  ],
+  [
+    "dm_riddle_duel_chip",
+    "Riddle Duel (+175 XP)"
+  ],
+  [
+    "dm_voice_log_chip",
+    "Voice Log (+140 XP)"
+  ],
+  [
+    "dm_voice_field_placeholder",
+    "Describe an architectural detail, plaque, or observation..."
+  ],
+  [
+    "catalog_note_placeholder",
+    "Enter field observation notes..."
+  ],
+  [
+    "splash_subtitle",
+    "SOLOPRONO • REAL-WORLD AUDIO RPG"
+  ],
+  [
+    "splash_tap_to_enter",
+    "Tap anywhere to enter immediately"
+  ],
+  [
+    "session_quota_format",
+    "📊 Session Quota: %1$d Calls Saved by Cache • %2$d Free-Tier Flash Calls • %3$d Paid Image Calls"
+  ],
+  [
+    "guild_pass_perks_bullets",
+    "• 1.5x XP on all Landmarks, Bounties & Vision Scans\\n• Offline City Lore & Audio Pack Pre-Caching\\n• Daily Walking Streak Shield & Relic Forge Boost"
+  ],
+  [
+    "live_audio_narration_format",
+    "LIVE AUDIO NARRATION • %1$s"
+  ],
+  [
+    "anchored_at_format",
+    "Anchored at: %1$s"
+  ],
+  [
+    "local_sector",
+    "Local Sector"
+  ],
+  [
+    "live_voice_transcriber_title",
+    "LIVE VOICE FIELD-LOG TRANSCRIBER (GEMINI AI)"
+  ],
+  [
+    "spoken_field_obs_label",
+    "Spoken / Dictated Field Observation"
+  ],
+  [
+    "dictate_voice_btn",
+    "Dictate Voice"
+  ],
+  [
+    "ask_narrator_placeholder",
+    "Ask %1$s or tap mic to speak..."
+  ],
+  [
+    "riddle_duel_header_format",
+    "🧩 AI LANDMARK RIDDLE DUEL • %1$s"
+  ],
+  [
+    "fact_check_header_format",
+    "🏛️ VERIFIED FACT-CHECK DOSSIER • %1$s"
+  ],
+  [
+    "walker_tip_format",
+    "🔍 Walker Tip: %1$s"
+  ],
+  [
+    "journal_ledger_desc",
+    "Your permanent ledger of completed real-world walking quests, locations explored, and completion dates synced with Cloud Firestore."
+  ],
+  [
+    "journal_quests_completed",
+    "Quests Completed"
+  ],
+  [
+    "journal_xp_label",
+    "Journal XP"
+  ],
+  [
+    "journal_distance_walked",
+    "Distance Walked"
+  ],
+  [
+    "journal_record_title",
+    "RECORD COMPLETED QUEST IN FIRESTORE"
+  ],
+  [
+    "journal_quest_name_label",
+    "Quest Name"
+  ],
+  [
+    "journal_location_label",
+    "Location / Neighborhood"
+  ],
+  [
+    "journal_summary_label",
+    "Field Summary & Landmarks Cleared"
+  ],
+  [
+    "journal_save_firestore_btn",
+    "Save to Firestore (+250 XP)"
+  ],
+  [
+    "journal_search_placeholder",
+    "Search by quest name, location, or landmark..."
+  ],
+  [
+    "journal_completed_history_format",
+    "Completed History (%1$d)"
+  ],
+  [
+    "journal_all_quests_active_format",
+    "All Quests (%1$d • %2$d Active)"
+  ],
+  [
+    "journal_all_quests_format",
+    "All Quests (%1$d)"
+  ],
+  [
+    "journal_all_personas",
+    "All Personas"
+  ],
+  [
+    "journal_empty_search_title",
+    "No Matching Quests in Journal"
+  ],
+  [
+    "journal_empty_completed_title",
+    "No Completed Quests Recorded Yet"
+  ],
+  [
+    "journal_empty_search_desc",
+    "Try clearing your search filter or switching persona filters above."
+  ],
+  [
+    "journal_empty_completed_desc",
+    "Complete all waypoints on a walking quest or tap \\'Log Quest\\' above to record your expedition in Cloud Firestore."
+  ],
+  [
+    "journal_log_completed_btn",
+    "Log Completed Quest"
+  ],
+  [
+    "journal_explore_map_btn",
+    "Explore Map"
+  ],
+  [
+    "journal_location_field_label",
+    "Location"
+  ],
+  [
+    "journal_local_sector",
+    "Local Exploration Sector"
+  ],
+  [
+    "journal_date_completed_label",
+    "Date Completed"
+  ],
+  [
+    "journal_started_on_label",
+    "Started On"
+  ],
+  [
+    "journal_distance_stops_format",
+    "%1$dm • %2$d/%3$d stops"
+  ],
+  [
+    "journal_waypoints_format",
+    "Waypoints: %1$s"
+  ],
+  [
+    "journal_narrate_btn",
+    "Narrate"
+  ],
+  [
+    "journal_mark_complete_btn",
+    "Mark Complete"
+  ],
+  [
+    "daily_walking_cadence",
+    "DAILY WALKING CADENCE"
+  ],
+  [
+    "step_boost_btn",
+    "+250m Step Boost (+50 XP)"
+  ],
+  [
+    "world_atmosphere_format",
+    "WORLD ATMOSPHERE: %1$s"
+  ],
+  [
+    "shift_weather_btn",
+    "Shift Weather ↻"
+  ],
+  [
+    "stops_progress_format",
+    "%1$d / %2$d Stops"
+  ],
+  [
+    "walk_stats_format",
+    "🚶 %1$dm • ~%2$d min walk • 🔥 %3$d kcal"
+  ],
+  [
+    "guild_pass_badge",
+    "1.5x GUILD PASS"
+  ],
+  [
+    "pinpointing_landmarks_desc",
+    "Pinpointing real parks, historical plaques & cafes + consulting Gemini Dungeon Master..."
+  ],
+  [
+    "official_trails_header",
+    "OFFICIAL TOURISM & CULTURAL HERITAGE TRAILS (1.5X XP)"
+  ],
+  [
+    "daily_bounties_header",
+    "DAILY GUILD BOUNTIES & LOCAL PARTNER PERKS"
+  ],
+  [
+    "tavern_vouchers_header",
+    "TAVERN REST STOP VOUCHERS (LOCAL CAFE & MUSEUM REWARDS)"
+  ],
+  [
+    "trail_duration_format",
+    "%1$d min"
+  ],
+  [
+    "launch_trail_btn",
+    "Launch →"
+  ],
+  [
+    "tap_waypoint_hint",
+    "Tap any waypoint pin on the map"
+  ],
+  [
+    "audio_lore_btn_format",
+    "%1$s Audio Lore"
+  ],
+  [
+    "real_landmark_intel",
+    "REAL LANDMARK INTEL"
+  ],
+  [
+    "gemini_vision_scanner",
+    "GEMINI VISION RELIC SCANNER"
+  ],
+  [
+    "vision_reward_badge",
+    "+175 XP & Epic Relic"
+  ],
+  [
+    "vision_scanner_desc",
+    "Point your lens at %1$s\\'s plaque, facade, or surroundings so %2$s can inspect it with Gemini Vision."
+  ],
+  [
+    "vision_analyzing_desc",
+    "Gemini Multimodal Vision is analyzing landmark inscription & minting relic..."
+  ],
+  [
+    "vision_camera_btn",
+    "Camera"
+  ],
+  [
+    "vision_photo_btn",
+    "Photo"
+  ],
+  [
+    "vision_scan_plaque_btn",
+    "Scan Plaque"
+  ],
+  [
+    "vision_verified_format",
+    "VISION VERIFIED • +%1$d XP"
+  ],
+  [
+    "dismiss_btn",
+    "Dismiss"
+  ],
+  [
+    "minted_relic_format",
+    "Minted Epic Relic: %1$s"
+  ],
+  [
+    "choose_landmark_action_format",
+    "CHOOSE YOUR ACTION AT THIS LANDMARK (+%1$d XP & \\'%2$s\\')"
+  ],
+  [
+    "google_maps_btn",
+    "Google Maps"
+  ],
+  [
+    "ask_dm_lore_btn",
+    "Ask DM Lore"
+  ],
+  [
+    "onboarding_step_of_4",
+    "Step %1$d of 4"
+  ],
+  [
+    "onboarding_skip_tour",
+    "Skip Tour"
+  ],
+  [
+    "onboarding_back_btn",
+    "Back"
+  ],
+  [
+    "onboarding_step1_eyebrow",
+    "STEP 1 • REAL-WORLD TACTICAL RADAR"
+  ],
+  [
+    "onboarding_step1_title",
+    "Turn Every Walk Into an Audio RPG"
+  ],
+  [
+    "onboarding_step2_eyebrow",
+    "STEP 2 • CHOOSE YOUR NARRATOR ARCHETYPE"
+  ],
+  [
+    "onboarding_step2_title",
+    "Select Your Dungeon Master Persona"
+  ],
+  [
+    "onboarding_step2_desc",
+    "Your chosen persona transforms how real-world parks, plaques, and cafes are narrated and styled across the map."
+  ],
+  [
+    "onboarding_selected_badge",
+    "SELECTED"
+  ],
+  [
+    "onboarding_narrator_format",
+    "Narrator: %1$s"
+  ],
+  [
+    "onboarding_step3_eyebrow",
+    "STEP 3 • MULTIMODAL AI & ZERO-BILL ECO GUARD"
+  ],
+  [
+    "onboarding_step3_title",
+    "Gemini Vision, Riddles & Smart Caching"
+  ],
+  [
+    "onboarding_step4_eyebrow",
+    "STEP 4 • CLOUD FIRESTORE CHRONICLE"
+  ],
+  [
+    "onboarding_step4_title",
+    "Your Quest Journal & Artifact Vault"
+  ],
+  [
+    "onboarding_banner_eyebrow",
+    "NEW EXPLORER ONBOARDING GUIDE"
+  ],
+  [
+    "onboarding_banner_desc",
+    "Take the 4-step interactive tour & customize your AI persona"
+  ],
+  [
+    "onboarding_start_tour_btn",
+    "Start Tour"
+  ],
+  [
+    "prompt_milestone_eyebrow",
+    "MILESTONE REACHED • VALUE REALIZED"
+  ],
+  [
+    "prompt_rate_heading",
+    "Enjoying Your SideQuest Walks?"
+  ],
+  [
+    "prompt_rate_body",
+    "You\\'ve cleared multiple real-world landmarks! A quick rating helps fellow walkers discover SideQuest. Once rated, we\\'ll never ask again."
+  ],
+  [
+    "prompt_optional_note_label",
+    "Optional Explorer Note"
+  ],
+  [
+    "prompt_later_btn",
+    "Later"
+  ],
+  [
+    "prompt_rate_submit_format",
+    "Rate (%1$d★) +100 XP"
+  ],
+  [
+    "prompt_share_heading",
+    "Recruit Fellow Explorers!"
+  ],
+  [
+    "prompt_share_body_format",
+    "%1$s, you\\'ve chronicled %2$d walking quest(s)! Invite a friend to join your Co-Op Party on SideQuest and earn +75 Guild XP."
+  ],
+  [
+    "prompt_share_xp_btn",
+    "Share (+75 XP)"
+  ],
+  [
+    "prompt_update_title_format",
+    "SideQuest v%1$s Update Ready"
+  ],
+  [
+    "prompt_update_body_format",
+    "You are currently on v%1$s. Version %2$s brings expanded offline heritage packs, faster radar rendering, and new Quest Journal filters."
+  ],
+  [
+    "prompt_later_7d_btn",
+    "Later (7d)"
+  ],
+  [
+    "prompt_update_now_btn",
+    "Update Now"
+  ],
+  [
+    "lifecycle_section_eyebrow",
+    "ONBOARDING, EVENT LOGGING & SMART PROMPTS"
+  ],
+  [
+    "lifecycle_section_title",
+    "Anti-Spam Algorithm & Lifecycle Actions"
+  ],
+  [
+    "lifecycle_tour_btn",
+    "Onboarding Tour"
+  ],
+  [
+    "lifecycle_decision_format",
+    "Smart Algorithm Decision: %1$s"
+  ],
+  [
+    "lifecycle_rate_btn",
+    "Rate App"
+  ],
+  [
+    "lifecycle_share_btn",
+    "Share App"
+  ],
+  [
+    "lifecycle_update_btn",
+    "Update"
+  ],
+  [
+    "lifecycle_tracked_events_format",
+    "Tracked App Events (%1$d)"
+  ],
+  [
+    "codex_tab_artifacts_badges_format",
+    "Artifacts & Badges (%1$d)"
+  ],
+  [
+    "codex_tab_satchel_forge_format",
+    "Satchel & Forge (%1$d)"
+  ],
+  [
+    "codex_tab_quests_studio_format",
+    "Quests & Studio (%1$d)"
+  ],
+  [
+    "codex_tab_party_rank",
+    "Party & District Rank"
+  ],
+  [
+    "codex_open_full_journal_btn",
+    "Open Full Quest Journal Screen"
+  ],
+  [
+    "codex_creator_studio_eyebrow",
+    "CREATOR QUEST BUILDER STUDIO"
+  ],
+  [
+    "codex_creator_studio_title",
+    "Author & Publish Local Walking Trails (+200 XP)"
+  ],
+  [
+    "codex_creator_studio_desc",
+    "Design a custom real-world landmark riddle for fellow explorers. Publishing mints a Creator Trailblazer Artifact & unlocks the \\'Community Quest Architect\\' Badge."
+  ],
+  [
+    "codex_trail_title_label",
+    "Trail Title"
+  ],
+  [
+    "codex_featured_landmark_label",
+    "Featured Real-World Landmark"
+  ],
+  [
+    "codex_onsite_riddle_label",
+    "On-Site Explorer Riddle"
+  ],
+  [
+    "codex_publish_trail_btn",
+    "Publish Creator Trail & Mint Artifact (+200 XP)"
+  ],
+  [
+    "codex_alchemy_eyebrow",
+    "RELIC ALCHEMY FORGE"
+  ],
+  [
+    "codex_alchemy_reward_badge",
+    "+225 XP & Legendary Keystone"
+  ],
+  [
+    "codex_alchemy_desc",
+    "Synthesize resonance from 2 collected relics in your satchel to mint a Legendary Astral Singularity Core."
+  ],
+  [
+    "codex_coop_eyebrow",
+    "CO-OP PARTY EXPEDITION LOBBY"
+  ],
+  [
+    "codex_party_room_format",
+    "Party Room: %1$s (3/3 Squad Synced)"
+  ],
+  [
+    "codex_switch_room_btn",
+    "Switch Room"
+  ],
+  [
+    "codex_select_party_role",
+    "SELECT YOUR PARTY ROLE"
+  ],
+  [
+    "codex_role_perk_format",
+    "Your Role Perk: %1$s"
+  ],
+  [
+    "codex_clue_specialty_format",
+    "Clue Specialty: %1$s"
+  ],
+  [
+    "codex_member_distance_ready_format",
+    "%1$dm away • Ready"
+  ],
+  [
+    "codex_leaderboard_eyebrow",
+    "NEIGHBORHOOD SOVEREIGNTY LEADERBOARD"
+  ],
+  [
+    "codex_leaderboard_title_format",
+    "Weekly Top Explorers in %1$s"
+  ],
+  [
+    "codex_leaderboard_stats_format",
+    "%1$s • %2$d Landmarks"
+  ],
+  [
+    "codex_xp_score_format",
+    "%1$d XP"
+  ],
+  [
+    "codex_resonance_bonus_format",
+    "+%1$d Resonance"
+  ],
+  [
+    "codex_landmark_prefix_format",
+    "Landmark: %1$s"
+  ],
+  [
+    "codex_quest_status_stops_format",
+    "%1$s • %2$d/%3$d STOPS"
+  ],
+  [
+    "codex_quest_xp_dist_format",
+    "+%1$d XP • %2$dm"
+  ],
+  [
+    "vault_filter_all_format",
+    "All (%1$d)"
+  ],
+  [
+    "vault_filter_artifacts_format",
+    "Found Artifacts (%1$d)"
+  ],
+  [
+    "vault_filter_badges_format",
+    "Badges (%1$d)"
+  ],
+  [
+    "vault_search_placeholder",
+    "Search artifacts, badges, or landmarks..."
+  ],
+  [
+    "vault_favorites_format",
+    "★ Favorites (%1$d)"
+  ],
+  [
+    "vault_all_curio_types",
+    "All Curio Types"
+  ],
+  [
+    "vault_artifacts_header_format",
+    "FOUND ARTIFACTS VAULT (%1$d)"
+  ],
+  [
+    "vault_artifacts_subhint",
+    "Tap any curio to inspect & add field notes"
+  ],
+  [
+    "vault_badges_header_format",
+    "UNLOCKED GUILD BADGES (%1$d)"
+  ],
+  [
+    "vault_badges_subhint",
+    "Tap crest for citation & share card"
+  ],
+  [
+    "vault_eyebrow",
+    "FIRESTORE ARTIFACT & BADGE VAULT"
+  ],
+  [
+    "vault_title",
+    "Curio Archive & Honor Roll"
+  ],
+  [
+    "vault_total_resonance_format",
+    "+%1$d Resonance"
+  ],
+  [
+    "vault_rarity_spectrum",
+    "Collection Rarity Spectrum"
+  ],
+  [
+    "vault_catalog_discovery_btn",
+    "Catalog Field Discovery into Firestore (+120 XP)"
+  ],
+  [
+    "vault_field_note_format",
+    "🖋️ Field Note: %1$s"
+  ],
+  [
+    "vault_resonance_method_format",
+    "+%1$d Resonance • %2$s"
+  ],
+  [
+    "vault_earned_at_format",
+    "Earned at: %1$s"
+  ],
+  [
+    "vault_ley_resonance_method_format",
+    "+%1$d Ley-Resonance • Method: %2$s"
+  ],
+  [
+    "vault_lore_inscription",
+    "LORE INSCRIPTION"
+  ],
+  [
+    "vault_landmark_location_format",
+    "📍 Landmark: %1$s (%2$s)"
+  ],
+  [
+    "vault_explorer_notes_firestore_label",
+    "Explorer Field Notes (Saved to Firestore)"
+  ],
+  [
+    "vault_explorer_notes_placeholder",
+    "Add your personal memories or observations..."
+  ],
+  [
+    "vault_listen_btn",
+    "Listen"
+  ],
+  [
+    "vault_save_notes_btn",
+    "Save Notes"
+  ],
+  [
+    "vault_export_postcard_btn",
+    "Export Illustrated Travelogue Postcard"
+  ],
+  [
+    "vault_close_inspector_btn",
+    "Close Inspector"
+  ],
+  [
+    "vault_crest_format",
+    "%1$s • %2$s CREST"
+  ],
+  [
+    "vault_landmark_citation_format",
+    "📍 Landmark Citation: %1$s"
+  ],
+  [
+    "vault_share_crest_btn",
+    "Share Crest"
+  ],
+  [
+    "vault_close_btn",
+    "Close"
+  ],
+  [
+    "vault_catalog_eyebrow",
+    "CATALOG FIELD DISCOVERY"
+  ],
+  [
+    "vault_catalog_title",
+    "Record a Found Artifact in Cloud Firestore"
+  ],
+  [
+    "vault_artifact_title_label",
+    "Artifact Title"
+  ],
+  [
+    "vault_origin_landmark_label",
+    "Origin Landmark"
+  ],
+  [
+    "vault_lore_desc_label",
+    "Lore Inscription / Description"
+  ],
+  [
+    "vault_explorer_notes_label",
+    "Explorer Field Notes"
+  ],
+  [
+    "vault_cancel_btn",
+    "Cancel"
+  ],
+  [
+    "vault_save_xp_btn",
+    "Save (+120 XP)"
+  ],
+  [
+    "studio_eyebrow",
+    "AI RELIC & POSTCARD ART STUDIO"
+  ],
+  [
+    "studio_title",
+    "Generate & Remix Curio Portraits (+150 XP)"
+  ],
+  [
+    "studio_prompt_label",
+    "AI Image Prompt (Text-to-Image)"
+  ],
+  [
+    "studio_remix_label",
+    "Image-to-Image Remix Instruction"
+  ],
+  [
+    "studio_desc",
+    "Use Gemini Image Generation to illustrate your discovered artifacts or remix a landmark plaque into custom RPG concept art."
+  ],
+  [
+    "studio_synthesizing",
+    "Synthesizing AI Relic Art with Gemini (may take 30-60s)..."
+  ],
+  [
+    "studio_clear_btn",
+    "Clear"
+  ],
+  [
+    "studio_error_format",
+    "Error: %1$s"
+  ],
+  [
+    "settings_support_eyebrow",
+    "SETTINGS / SUPPORT DEVELOPMENT"
+  ],
+  [
+    "settings_support_title",
+    "Support Development"
+  ],
+  [
+    "support_us_eyebrow",
+    "SUPPORT US"
+  ],
+  [
+    "support_indie_title",
+    "Support Independent Development"
+  ],
+  [
+    "support_static_badge",
+    "Static • No Pop-Ups"
+  ],
+  [
+    "support_adfree_desc",
+    "SideQuest is 100% ad-free and privacy-first. Choose a predefined amount below to support ongoing development directly via PayPal or Ko-fi."
+  ],
+  [
+    "support_custom_amount_label",
+    "Custom Amount (USD) — Optional (Active: $%1$s USD)"
+  ],
+  [
+    "support_copy_btn",
+    "Copy"
+  ],
+  [
+    "support_scan_qr_format",
+    "Scan with PayPal or Banking App ($%1$s USD)"
+  ],
+  [
+    "gplay_premium_eyebrow",
+    "GOOGLE PLAY PREMIUM"
+  ],
+  [
+    "gplay_premium_title",
+    "Native In-App Billing & Supporter Pass"
+  ],
+  [
+    "gplay_upcoming_badge",
+    "UPCOMING"
+  ],
+  [
+    "gplay_upcoming_desc",
+    "Google Play Premium in-app billing ($1.99 – $19.99 supporter tiers & automatic Active Supporter badge unlocking) is currently upcoming and scheduled for a future release. In the meantime, you can support development via PayPal or Ko-fi above."
+  ],
+  [
+    "gplay_coming_soon_btn",
+    "Google Play Premium Billing — Coming Soon in Upcoming Release"
+  ],
+  [
+    "settings_menu_eyebrow",
+    "SETTINGS MENU"
+  ],
+  [
+    "settings_menu_title",
+    "Support Development & Preferences"
+  ],
+  [
+    "supporter_badge",
+    "★ SUPPORTER"
+  ],
+  [
+    "open_support_screen_title",
+    "Open Dedicated Support Development Screen"
+  ],
+  [
+    "open_support_screen_desc",
+    "Support Us (PayPal / Ko-fi) & Google Play Premium Upcoming Preview"
+  ],
+  [
+    "zero_bill_settings_desc",
+    "Smart in-memory caching + OpenStreetMap + on-device Voice/TTS keep daily exploration at $0 cost."
+  ],
+  [
+    "voice_offline_settings_eyebrow",
+    "VOICE NARRATION & OFFLINE EXPEDITION SETTINGS"
+  ],
+  [
+    "auto_narrate_title",
+    "Auto-Narrate Waypoint Lore & DM Replies"
+  ],
+  [
+    "auto_narrate_desc",
+    "Uses zero-cost on-device Android TextToSpeech with persona pitch modulation."
+  ],
+  [
+    "precache_pack_title",
+    "Pre-Cache Offline Neighborhood Lore Pack"
+  ],
+  [
+    "precache_pack_desc",
+    "Keep current region waypoints & voice scripts cached for zero-data walks."
+  ],
+  [
+    "merchant_sandbox_eyebrow",
+    "LOCAL MERCHANT \\'TAVERN STOP\\' SANDBOX"
+  ],
+  [
+    "sign_out_adventurer_btn",
+    "Sign Out of Adventurer Account"
+  ],
+  [
+    "support_banner_desc",
+    "Navigate to Settings → Support Development (Support Us & Upcoming Google Play Premium)."
+  ],
+  [
+    "open_btn",
+    "Open"
+  ],
+  [
+    "quota_soft_nudge_format",
+    "You\\'ve used %1$d%% of today\\'s standard AI allowance (%2$d checks left • Resets in %3$s)"
+  ],
+  [
+    "quota_switch_to_eco_lite",
+    "Switch to Eco Lite Mode"
+  ],
+  [
+    "quota_eco_lite_active_pill",
+    "⚡ Eco Lite Mode Active (3x-5x Quota Stretch)"
+  ],
+  [
+    "quota_recovery_title",
+    "Smart Quota Recovery"
+  ],
+  [
+    "quota_recovery_subtitle",
+    "Continue your exploration with self-serve recovery options"
+  ],
+  [
+    "quota_suggestion_grace_title",
+    "Claim One-Time Grace Credits (+3 Free Credits)"
+  ],
+  [
+    "quota_suggestion_grace_desc",
+    "Mid-task? Claim +3 Free Grace Credits (once per day) to finish what you\\'re working on right now."
+  ],
+  [
+    "quota_suggestion_grace_btn",
+    "Claim +3 Free Grace Credits"
+  ],
+  [
+    "quota_suggestion_eco_title",
+    "Retry with Eco Lite AI (Fast & Quota-Friendly)"
+  ],
+  [
+    "quota_suggestion_eco_desc",
+    "Run this request using Eco Lite AI — uses a lighter, faster model tier with higher free availability."
+  ],
+  [
+    "quota_suggestion_eco_btn",
+    "Activate Eco Lite AI"
+  ],
+  [
+    "quota_suggestion_local_title",
+    "Use Zero-Quota Local Alternative"
+  ],
+  [
+    "quota_suggestion_local_desc",
+    "Never lose progress! Use on-device deterministic synthesis, honor-pledge walk validation, or local canvas emblems with 0 cloud credits."
+  ],
+  [
+    "quota_suggestion_local_btn",
+    "Use Zero-Quota Alternative"
+  ],
+  [
+    "quota_suggestion_wait_format",
+    "Your free allowance automatically resets in %1$s (at midnight)."
+  ],
+  [
+    "quota_value_receipt_eyebrow",
+    "TODAY\\'S AI VALUE RECEIPT"
+  ],
+  [
+    "quota_value_receipt_title",
+    "Your Explorer Value Summary"
+  ],
+  [
+    "quota_starter_tier_badge",
+    "Starter Tier Active • 25 Daily AI Actions"
+  ],
+  [
+    "quota_micropack_title",
+    "+25 AI Credit Pack ($2.99)"
+  ],
+  [
+    "quota_micropack_desc",
+    "Non-expiring top-up for occasional walkers. No recurring subscription required."
+  ],
+  [
+    "quota_pro_title",
+    "Pro Explorer Pass ($9.99/mo)"
+  ],
+  [
+    "quota_pro_desc",
+    "10x higher daily limits, priority primary models, and unlimited cloud journal history."
+  ],
+  [
+    "quota_byok_title",
+    "Custom Gemini API Key (BYOK)"
+  ],
+  [
+    "quota_byok_desc",
+    "Developer or power user? Configure your own key in AI Studio Secrets for direct pass-through."
+  ],
+  [
+    "auth_error_missing_config",
+    "Missing Google Sign-In configuration."
+  ],
+  [
+    "auth_error_client_id_unconfigured",
+    "Google Sign-In client ID is not configured yet."
+  ],
+  [
+    "auth_error_unexpected_credential",
+    "Unexpected credential type received."
+  ],
+  [
+    "auth_error_signin_failed",
+    "Google Sign-In failed."
+  ],
+  [
+    "auth_hero_banner_cd",
+    "SideQuest RPG Map Hero Banner"
+  ],
+  [
+    "guest_explorer_name",
+    "Guest Explorer"
+  ],
+  [
+    "splash_stage_1",
+    "Attuning GPS Compass & Real-World Ley-Lines..."
+  ],
+  [
+    "splash_stage_2",
+    "Syncing OpenStreetMap Parks, Plaques & Cafes..."
+  ],
+  [
+    "splash_stage_3",
+    "Waking Gemini Audio Dungeon Master..."
+  ],
+  [
+    "splash_compass_cd",
+    "SideQuest Compass Emblem"
+  ],
+  [
+    "header_level_rank_xp_format",
+    "LVL %1$d %2$s • %3$d XP"
+  ],
+  [
+    "header_level_xp_format",
+    "LVL %1$d • %2$d XP"
+  ],
+  [
+    "narrator_tagline_format",
+    "%1$s: %2$s"
+  ],
+  [
+    "voice_preview_title_format",
+    "%1$s • Preview"
+  ],
+  [
+    "cd_onboarding_tour",
+    "Interactive Onboarding Tour"
+  ],
+  [
+    "cd_settings_support",
+    "Settings & Support Development"
+  ],
+  [
+    "cd_guild_pass_hub",
+    "Guild Pass & Partner Hub"
+  ],
+  [
+    "cd_sign_out",
+    "Sign Out"
+  ],
+  [
+    "cd_settings_and_support",
+    "Settings & Support"
+  ],
+  [
+    "cd_dismiss_notification",
+    "Dismiss notification"
+  ],
+  [
+    "cd_stop_voice_narration",
+    "Stop Voice Narration"
+  ],
+  [
+    "invite_share_body",
+    "Join me on SideQuest — turn your daily walk into a live AI Audio RPG! Use Guild Code: SIDEQUEST-VIP"
+  ],
+  [
+    "invite_share_chooser",
+    "Invite Explorer"
+  ],
+  [
+    "cd_share_invite",
+    "Share Invite"
+  ],
+  [
+    "quota_left_format",
+    "%1$d left"
+  ],
+  [
+    "quota_eco_nudge_subtitle",
+    "Turn on Eco Lite Mode to stretch remaining quota 3x-5x further."
+  ],
+  [
+    "quota_eco_lite_short",
+    "Eco Lite"
+  ],
+  [
+    "quota_alt_honor_title",
+    "1-Tap Honor Pledge Check-In"
+  ],
+  [
+    "quota_alt_honor_desc",
+    "Uses verified GPS to authenticate your visit and award relic rubbings so walking streaks are never broken."
+  ],
+  [
+    "quota_alt_reflex_title",
+    "Consult Local Reflex Lore Engine"
+  ],
+  [
+    "quota_alt_reflex_desc",
+    "Instant context-aware reply using your real rank, level, and active landmark (0 cloud tokens)."
+  ],
+  [
+    "quota_alt_canvas_title",
+    "Craft Instant On-Device Collectible Emblem"
+  ],
+  [
+    "quota_alt_canvas_desc",
+    "Renders a high-res styled RPG emblem directly on-device using Android Canvas (0 cloud tokens)."
+  ],
+  [
+    "quota_alt_audio_title",
+    "Save Audio & Raw Spoken Field Note"
+  ],
+  [
+    "quota_alt_audio_desc",
+    "Saves your spoken memo immediately to your journal — auto-process when quota resets."
+  ],
+  [
+    "quota_alt_default_title",
+    "Use On-Device Local Alternative"
+  ],
+  [
+    "quota_alt_default_desc",
+    "Keeps your expedition moving with deterministic local lore."
+  ],
+  [
+    "quota_header_429",
+    "RATE-LIMIT RECOVERY (429)"
+  ],
+  [
+    "quota_header_smart",
+    "SMART QUOTA RECOVERY"
+  ],
+  [
+    "quota_header_sub",
+    "Never Lose Progress"
+  ],
+  [
+    "quota_desc_429",
+    "Cloud AI servers are experiencing peak demand. Choose one of our instant self-serve options below to continue seamlessly."
+  ],
+  [
+    "quota_desc_exhausted",
+    "You have reached today\\'s standard AI free-tier allowance. We never trap your data or block your walking streak mid-task."
+  ],
+  [
+    "quota_step1_title",
+    "1. Claim +3 Free Grace Credits"
+  ],
+  [
+    "quota_step1_btn_claim",
+    "Claim +3 Grace Credits"
+  ],
+  [
+    "quota_step1_btn_claimed",
+    "Grace Claimed Today"
+  ],
+  [
+    "quota_step2_title",
+    "2. Retry with Eco Lite AI (High-Speed)"
+  ],
+  [
+    "quota_step2_desc",
+    "Runs on high-efficiency Flash-Lite — higher RPM availability and 3x-5x lighter quota consumption."
+  ],
+  [
+    "quota_step2_btn",
+    "Switch to Eco Lite & Retry"
+  ],
+  [
+    "quota_step3_title_format",
+    "3. %1$s"
+  ],
+  [
+    "quota_step3_btn",
+    "Use Zero-Quota Alternative (0 Tokens)"
+  ],
+  [
+    "quota_step4_title",
+    "4. Automatic Daily Rollover"
+  ],
+  [
+    "quota_open_receipt_btn",
+    "View Today\\'s AI Value Receipt & Upgrade Options"
+  ],
+  [
+    "quota_stat_landmarks_label",
+    "Landmarks & Plaques Verified"
+  ],
+  [
+    "quota_stat_landmarks_val",
+    "%1$d landmarks"
+  ],
+  [
+    "quota_stat_chats_label",
+    "Companion DM Audio Comms"
+  ],
+  [
+    "quota_stat_chats_val",
+    "%1$d turns"
+  ],
+  [
+    "quota_stat_relics_label",
+    "Relics & Postcards Crafted"
+  ],
+  [
+    "quota_stat_relics_val",
+    "%1$d curios"
+  ],
+  [
+    "quota_stat_walk_label",
+    "Active Exploration Walking"
+  ],
+  [
+    "quota_stat_walk_val",
+    "%1$dm (%2$d quests)"
+  ],
+  [
+    "quota_upgrade_paths_header",
+    "Flexible Upgrade Paths (For Different Walking Styles):"
+  ],
+  [
+    "quota_sync_title",
+    "Google Account Sync & Backup"
+  ],
+  [
+    "quota_sync_desc",
+    "Sign in with Google for free to unlock cross-device cloud sync, persistent journal backup, and standard daily Starter quota."
+  ],
+  [
+    "quota_badge_free_unlock",
+    "FREE UNLOCK"
+  ],
+  [
+    "quota_badge_non_expiring",
+    "NON-EXPIRING"
+  ],
+  [
+    "quota_badge_best_value",
+    "BEST VALUE"
+  ],
+  [
+    "quota_badge_byok",
+    "DIRECT PASS-THROUGH"
+  ],
+  [
+    "quota_close_receipt_btn",
+    "Close Receipt"
+  ],
+  [
+    "dm_speech_prompt_field",
+    "Speak your explorer field observation for Gemini transcription..."
+  ],
+  [
+    "dm_speech_prompt_chat_format",
+    "Speak to %1$s..."
+  ],
+  [
+    "dm_this_landmark",
+    "this landmark"
+  ],
+  [
+    "dm_this_area",
+    "this area"
+  ],
+  [
+    "dm_speech_fallback_prompt_format",
+    "Tell me the hidden historical backstory of %1$s and what my %2$s senses."
+  ],
+  [
+    "dm_quick_prompt_1_format",
+    "Tell me the real history of %1$s"
+  ],
+  [
+    "dm_quick_prompt_2_format",
+    "What hidden secret does my %1$s sense here?"
+  ],
+  [
+    "dm_quick_prompt_3_format",
+    "Give me a field riddle about %1$s"
+  ],
+  [
+    "dm_quick_prompt_4",
+    "What should I look for on the plaque or facade?"
+  ],
+  [
+    "dm_gps_format",
+    "GPS %1$.4f, %2$.4f"
+  ],
+  [
+    "dm_cd_vision_scan",
+    "Gemini Vision Plaque Scan"
+  ],
+  [
+    "dm_cd_stop_voice",
+    "Stop Voice"
+  ],
+  [
+    "dm_tier_eco_lite",
+    "⚡ Eco Lite AI (3x-5x)"
+  ],
+  [
+    "dm_tier_primary",
+    "Primary Standard AI"
+  ],
+  [
+    "dm_quota_checks_format",
+    "%1$d/%2$d checks • Resets %3$s"
+  ],
+  [
+    "dm_verifying",
+    "Verifying..."
+  ],
+  [
+    "dm_crafting",
+    "Crafting..."
+  ],
+  [
+    "dm_cd_close_voice_log",
+    "Close Voice Log"
+  ],
+  [
+    "dm_polishing",
+    "Polishing..."
+  ],
+  [
+    "dm_mint_chronicle_btn",
+    "Mint Chronicle (+140 XP)"
+  ],
+  [
+    "dm_cd_speak",
+    "Speak to Dungeon Master"
+  ],
+  [
+    "dm_cd_send",
+    "Send to Dungeon Master"
+  ],
+  [
+    "dm_cd_dismiss_riddle",
+    "Dismiss Riddle"
+  ],
+  [
+    "dm_cd_dismiss_dossier",
+    "Dismiss Dossier"
+  ],
+  [
+    "dm_dossier_title_format",
+    "%1$s (%2$s)"
+  ],
+  [
+    "dm_cd_narrate_message",
+    "Narrate message aloud"
+  ],
+  [
+    "dm_grounding_vision_format",
+    "Multimodal Gemini Vision • %1$s"
+  ],
+  [
+    "dm_grounding_at_format",
+    "Grounded at %1$s"
+  ],
+  [
+    "riddle_correct_prefix",
+    "CORRECT"
+  ],
+  [
+    "tier_1_label",
+    "Tier 1"
+  ],
+  [
+    "tier_1_title",
+    "Trailblazer Espresso"
+  ],
+  [
+    "tier_1_perks",
+    "Supporter Badge + 200 Bonus XP"
+  ],
+  [
+    "tier_2_label",
+    "Tier 2"
+  ],
+  [
+    "tier_2_title",
+    "Tavern Elixir Ration"
+  ],
+  [
+    "tier_2_perks",
+    "Supporter Badge + Sovereign Crest + 500 Bonus XP"
+  ],
+  [
+    "tier_3_label",
+    "Tier 3"
+  ],
+  [
+    "tier_3_title",
+    "Cartographer\\'s Lantern"
+  ],
+  [
+    "tier_3_perks",
+    "Supporter Badge + Guild Pass Boost + 1,000 Bonus XP"
+  ],
+  [
+    "tier_4_label",
+    "Tier 4"
+  ],
+  [
+    "tier_4_title",
+    "Grand Guild Patron"
+  ],
+  [
+    "tier_4_perks",
+    "Supporter Badge + Founder Patron Relic + 2,500 Bonus XP"
+  ],
+  [
+    "donation_preset_1_label",
+    "$3 USD"
+  ],
+  [
+    "donation_preset_1_subtitle",
+    "Morning Espresso"
+  ],
+  [
+    "donation_preset_2_label",
+    "$5 USD"
+  ],
+  [
+    "donation_preset_2_subtitle",
+    "Trail Ration"
+  ],
+  [
+    "donation_preset_3_label",
+    "$10 USD"
+  ],
+  [
+    "donation_preset_3_subtitle",
+    "Lantern Oil"
+  ],
+  [
+    "donation_preset_4_label",
+    "$25 USD"
+  ],
+  [
+    "donation_preset_4_subtitle",
+    "Guild Patron"
+  ],
+  [
+    "cd_back_to_settings",
+    "Back to Settings"
+  ],
+  [
+    "support_paypal_usd_format",
+    "PayPal ($%1$s USD)"
+  ],
+  [
+    "support_paypal_short_format",
+    "PayPal ($%1$s)"
+  ],
+  [
+    "support_kofi_usd_format",
+    "Ko-fi ($%1$s USD)"
+  ],
+  [
+    "support_kofi_short_format",
+    "Ko-fi ($%1$s)"
+  ],
+  [
+    "support_links_label",
+    "Support Links"
+  ],
+  [
+    "support_copied_links_format",
+    "Copied $%1$s PayPal & Ko-fi links to clipboard!"
+  ],
+  [
+    "support_copy_links_btn",
+    "Copy Links"
+  ],
+  [
+    "support_cd_toggle_qr",
+    "Toggle QR Code"
+  ],
+  [
+    "support_hide_qr",
+    "Hide QR"
+  ],
+  [
+    "support_qr_short",
+    "QR"
+  ],
+  [
+    "support_paypal_qr_desc_format",
+    "PayPal QR Code for $%1$s USD"
+  ],
+  [
+    "supporter_verified_format",
+    "Active Supporter Verified (%1$s)"
+  ],
+  [
+    "supporter_activate_pass_format",
+    "Activate %1$s (%2$s) Supporter Pass (+%3$d XP)"
+  ],
+  [
+    "cd_navigate_support",
+    "Navigate to Support Development"
+  ],
+  [
+    "settings_quota_eyebrow",
+    "AI CAPABILITY & USAGE QUOTA"
+  ],
+  [
+    "settings_quota_used_format",
+    "%1$d / %2$d checks used today"
+  ],
+  [
+    "settings_quota_resets_format",
+    "Resets in %1$s (midnight)"
+  ],
+  [
+    "settings_value_receipt_btn",
+    "Value Receipt"
+  ],
+  [
+    "settings_quota_vision_format",
+    "Vision: %1$d/%2$d"
+  ],
+  [
+    "settings_quota_chat_format",
+    "Chat: %1$d/%2$d"
+  ],
+  [
+    "settings_quota_audio_format",
+    "Audio: %1$d/%2$d"
+  ],
+  [
+    "settings_quota_studio_format",
+    "Studio: %1$d/%2$d"
+  ],
+  [
+    "settings_eco_lite_title",
+    "⚡ Eco Lite AI Mode"
+  ],
+  [
+    "settings_eco_lite_desc",
+    "Runs lightweight high-efficiency Gemini Flash models (3x-5x quota stretch)."
+  ],
+  [
+    "settings_grace_available",
+    "🎁 Claim +3 Daily Grace Credits (Available)"
+  ],
+  [
+    "settings_grace_claimed",
+    "✓ Daily Grace Credits (+3) already claimed for today."
+  ],
+  [
+    "settings_paid_studio_on",
+    "Paid Image Studio: Opted In"
+  ],
+  [
+    "settings_paid_studio_off",
+    "Zero-Bill Free-Tier Guard ($0 API Cost)"
+  ],
+  [
+    "guild_pass_perks_header",
+    "ADVENTURER\\'S GUILD PASS PERKS"
+  ],
+  [
+    "support_card_eyebrow",
+    "SUPPORT DEVELOPMENT"
+  ],
+  [
+    "support_opening_link_format",
+    "Opening %1$s (%2$s) — link also copied to clipboard!"
+  ],
+  [
+    "support_copied_link_format",
+    "%1$s link copied to clipboard: %2$s"
+  ],
+  [
+    "onboarding_prev_step_cd",
+    "Previous step"
+  ],
+  [
+    "onboarding_radar_image_cd",
+    "SideQuest Real-World Radar"
+  ],
+  [
+    "onboarding_step1_b1_title",
+    "Live OpenStreetMap & GPS Discovery"
+  ],
+  [
+    "onboarding_step1_b1_desc",
+    "Scan your real device GPS or search any city worldwide to lock onto real parks, historical plaques, monuments, and coffee shops."
+  ],
+  [
+    "onboarding_step1_b2_title",
+    "Hands-Free Pocket Dungeon Master"
+  ],
+  [
+    "onboarding_step1_b2_desc",
+    "Keep your phone in your pocket while walking—spatial proximity cues automatically narrate lore as you approach each landmark."
+  ],
+  [
+    "onboarding_preview_voice_cd_format",
+    "Preview %1$s Voice"
+  ],
+  [
+    "onboarding_step3_b1_title",
+    "Gemini Multimodal Plaque & Landmark Scanner"
+  ],
+  [
+    "onboarding_step3_b1_desc",
+    "Snap or pick a photo of any real plaque or monument to verify its history and mint an Epic Chronicle Relic."
+  ],
+  [
+    "onboarding_step3_b2_title",
+    "AI Cipher Duels & Grounded Fact Dossiers"
+  ],
+  [
+    "onboarding_step3_b2_desc",
+    "Challenge the Dungeon Master to 3-option historical riddles or generate architectural fact-check dossiers."
+  ],
+  [
+    "onboarding_step3_b3_title",
+    "Zero-Bill Eco Mode ($0 Default Cost Guard)"
+  ],
+  [
+    "onboarding_step3_b3_desc",
+    "In-memory response caching, OpenStreetMap discovery, and on-device TTS keep everyday exploration at $0 API cost."
+  ],
+  [
+    "onboarding_step4_b1_title",
+    "Cloud Firestore Quest Journal"
+  ],
+  [
+    "onboarding_step4_b1_desc",
+    "Every completed walking quest is permanently recorded with its quest name, neighborhood location, and completion timestamp."
+  ],
+  [
+    "onboarding_step4_b2_title",
+    "Respectful, Non-Intrusive Experience"
+  ],
+  [
+    "onboarding_step4_b2_desc",
+    "Zero startup pop-ups or ad clutter. Optional support and app feedback are tucked cleanly in Settings or shown only after major milestones."
+  ],
+  [
+    "onboarding_dismiss_banner_cd",
+    "Dismiss onboarding banner"
+  ],
+  [
+    "prompt_no_comment",
+    "No comment"
+  ],
+  [
+    "prompt_rated_detail_format",
+    "Rated %1$d/5 stars (%2$s)"
+  ],
+  [
+    "prompt_shared_detail",
+    "Shared app invite sheet"
+  ],
+  [
+    "prompt_updated_detail_format",
+    "Opened Google Play update for v%1$s"
+  ],
+  [
+    "prompt_star_cd_format",
+    "%1$d Stars"
+  ],
+  [
+    "lifecycle_summary_format",
+    "• Startup Guard: Active (0 pop-ups at launch)\\n• Session Cap: %1$d/1 shown this session\\n• Value Milestones: %2$d (Satisfaction Score: %3$d)\\n• Cooldowns: Rate=21d (Rated=%4$s) • Share=14d • Update=7d"
+  ],
+  [
+    "lifecycle_hide_log",
+    "Hide Event Log"
+  ],
+  [
+    "lifecycle_view_log",
+    "View Event Log"
+  ],
+  [
+    "share_app_invite_text_format",
+    "🧭 Join me (%1$s) on SideQuest — the real-world Audio RPG! I\\'ve completed %2$d walking quests across local parks, plaques, and coffee shops. %3$s"
+  ],
+  [
+    "share_app_chooser",
+    "Share SideQuest"
+  ],
+  [
+    "journal_chronicle_narration_format",
+    "Completed in %1$s. %2$s"
+  ],
+  [
+    "journal_default_location",
+    "San Francisco — Embarcadero"
+  ],
+  [
+    "journal_default_quest_name",
+    "Shadows of the Ferry Archway"
+  ],
+  [
+    "journal_default_summary",
+    "Investigated the historic waterfront plaques and decoded the brass compass inscription."
+  ],
+  [
+    "journal_cd_back",
+    "Quest Journal"
+  ],
+  [
+    "journal_cd_search",
+    "Search Quest Journal"
+  ],
+  [
+    "journal_cd_clear_search",
+    "Clear search"
+  ],
+  [
+    "journal_share_body_format",
+    "📜 SideQuest Journal — Completed Quest\\n⚔️ Quest: %1$s\\n📍 Location: %2$s\\n🗓️ Completed: %3$s\\n✨ Rewards: +%4$d XP • %5$dm walked (%6$d/%7$d stops)\\n🧭 Waypoints: %8$s\\n📜 %9$s"
+  ],
+  [
+    "journal_share_chooser",
+    "Share Quest Journal Entry"
+  ],
+  [
+    "journal_in_progress_format",
+    "IN PROGRESS (%1$d/%2$d)"
+  ],
+  [
+    "journal_xp_badge_format",
+    "+%1$d XP"
+  ],
+  [
+    "journal_untitled_quest",
+    "Untitled Walking Quest"
+  ],
+  [
+    "journal_cd_location",
+    "Quest Location"
+  ],
+  [
+    "journal_cd_date_completed",
+    "Date Completed"
+  ],
+  [
+    "journal_cd_narrate",
+    "Narrate Quest Chronicle"
+  ],
+  [
+    "journal_cd_share",
+    "Share Quest Journal Entry"
+  ],
+  [
+    "journal_cd_delete",
+    "Delete Quest Journal Entry"
+  ],
+  [
+    "journal_synced_just_now",
+    "Synced • Just now"
+  ],
+  [
+    "journal_completed_recently",
+    "Completed recently"
+  ],
+  [
+    "map_pocket_distance_format",
+    "%1$s: %2$dm"
+  ],
+  [
+    "map_cd_pocket_dm",
+    "Toggle Hands-Free Pocket Dungeon Master"
+  ],
+  [
+    "map_cd_auto_narration",
+    "Toggle Auto Narration"
+  ],
+  [
+    "map_walk_progress_format",
+    "%1$dm / %2$dm"
+  ],
+  [
+    "map_cadence_reached",
+    "Cadence Goal Reached! (+100 XP)"
+  ],
+  [
+    "map_cadence_remaining_format",
+    "%1$dm remaining today"
+  ],
+  [
+    "map_atmosphere_bonus_format",
+    "%1$s (%2$s)"
+  ],
+  [
+    "map_cd_search_location",
+    "Search Location"
+  ],
+  [
+    "map_cd_generate_quest",
+    "Generate Quest"
+  ],
+  [
+    "map_cd_scan_gps",
+    "Scan Live GPS"
+  ],
+  [
+    "map_cd_offline_pack",
+    "Offline Expedition Pack"
+  ],
+  [
+    "map_share_walk_format",
+    "🗺️ SideQuest Walking RPG: %1$s\\n🎭 Archetype: %2$s (%3$s)\\n📍 Current Landmark: %4$s (%5$s)\\n🏆 Progress: %6$d/%7$d real-world stops cleared in %8$s!"
+  ],
+  [
+    "map_share_walk_chooser",
+    "Share SideQuest Walk"
+  ],
+  [
+    "map_voucher_code_label",
+    "SideQuest Voucher Code"
+  ],
+  [
+    "map_cd_copy_code",
+    "Copy Code"
+  ],
+  [
+    "map_copied_badge",
+    "COPIED"
+  ],
+  [
+    "map_perk_claimed_format",
+    "Perk Claimed (%1$s)"
+  ],
+  [
+    "map_claim_perk_btn",
+    "Claim Partner Perk (+100 XP)"
+  ],
+  [
+    "map_bounty_claimed",
+    "BOUNTY CLAIMED"
+  ],
+  [
+    "map_hud_gps_walk_format",
+    "GPS %1$.4f, %2$.4f • %3$dm walk"
+  ],
+  [
+    "map_cd_cycle_zoom",
+    "Cycle Map Zoom"
+  ],
+  [
+    "map_zoom_format",
+    "%1$.1fx"
+  ],
+  [
+    "map_waypoint_cleared_format",
+    "WAYPOINT %1$d/%2$d CLEARED"
+  ],
+  [
+    "map_waypoint_stop_format",
+    "STOP %1$d/%2$d • %3$s"
+  ],
+  [
+    "map_cd_share_passport",
+    "Share Quest Passport"
+  ],
+  [
+    "map_cd_stop_voice",
+    "Stop Voice Narration"
+  ],
+  [
+    "map_cd_play_voice",
+    "Play Voice Narration"
+  ],
+  [
+    "codex_rank_title_format",
+    "%1$s • %2$s"
+  ],
+  [
+    "codex_adventurer_fallback",
+    "Adventurer"
+  ],
+  [
+    "codex_level_format",
+    "LVL %1$d"
+  ],
+  [
+    "codex_xp_progress_format",
+    "Total XP: %1$d (%2$d XP to next Level)"
+  ],
+  [
+    "codex_relic_power_format",
+    "Relic Power: +%1$d"
+  ],
+  [
+    "codex_stat_found_artifacts",
+    "Found Artifacts"
+  ],
+  [
+    "codex_stat_badges_earned",
+    "Badges Earned"
+  ],
+  [
+    "codex_stat_satchel_relics",
+    "Satchel Relics"
+  ],
+  [
+    "codex_guild_pass_active_banner",
+    "ADVENTURER\\'S GUILD PASS • ACTIVE"
+  ],
+  [
+    "codex_guild_pass_inactive_banner",
+    "ADVENTURER\\'S GUILD PASS"
+  ],
+  [
+    "codex_guild_pass_sub_perks",
+    "1.5x XP Boost • Offline Lore Packs • Streak Shield • Relic Forge"
+  ],
+  [
+    "codex_active_short",
+    "Active"
+  ],
+  [
+    "codex_activate_short",
+    "Activate"
+  ],
+  [
+    "codex_satchel_empty_title",
+    "Your Satchel is Empty"
+  ],
+  [
+    "codex_satchel_empty_desc",
+    "Visit a real-world park, historical plaque, or coffee shop on the World Map and perform an action to claim RPG relics!"
+  ],
+  [
+    "codex_quests_empty_title",
+    "No Quests Recorded Yet"
+  ],
+  [
+    "codex_quests_empty_desc",
+    "Start a walking quest on the World Map or publish a trail above to chronicle your real-world adventures in Cloud Firestore."
+  ],
+  [
+    "codex_share_chronicle_format",
+    "📜 SideQuest Journal: %1$s\\n📍 %2$s\\n🗓️ Completed: %3$s\\n✨ %4$d/%5$d stops (%6$dm) • +%7$d XP"
+  ],
+  [
+    "codex_share_chronicle_chooser",
+    "Share Quest Chronicle"
+  ],
+  [
+    "codex_creator_default_title",
+    "Lanterns of the Old Quarter"
+  ],
+  [
+    "codex_creator_default_landmark",
+    "1898 Foundry Archway Plaque"
+  ],
+  [
+    "codex_creator_default_riddle",
+    "Locate the iron compass rose embedded in the walkway and read the motto aloud."
+  ],
+  [
+    "codex_creator_hide",
+    "Hide"
+  ],
+  [
+    "codex_creator_open",
+    "Create Trail"
+  ],
+  [
+    "codex_forge_ready_btn",
+    "Synthesize Legendary Relic (2+ Relics Ready)"
+  ],
+  [
+    "codex_forge_locked_format",
+    "Collect %1$d More Relic(s) to Unlock Forge"
+  ],
+  [
+    "codex_coop_solved_btn",
+    "Co-Op Riddle Solved! (+250 Party XP & Vanguard Badge)"
+  ],
+  [
+    "codex_coop_solve_btn",
+    "Combine Squad Clues & Solve Co-Op Riddle (+250 XP)"
+  ],
+  [
+    "codex_item_equipped",
+    "Equipped"
+  ],
+  [
+    "codex_item_equip_relic",
+    "Equip Relic"
+  ],
+  [
+    "codex_member_role_format",
+    "%1$s • %2$s"
+  ],
+  [
+    "vault_rarity_all",
+    "All Rarities"
+  ],
+  [
+    "vault_rarity_legendary",
+    "Legendary"
+  ],
+  [
+    "vault_rarity_epic",
+    "Epic"
+  ],
+  [
+    "vault_rarity_rare",
+    "Rare"
+  ],
+  [
+    "vault_rarity_common",
+    "Common"
+  ],
+  [
+    "vault_empty_artifacts_title",
+    "No Matching Artifacts in Vault"
+  ],
+  [
+    "vault_empty_artifacts_desc",
+    "Clear real-world waypoints on the World Map, scan plaques with Gemini Vision, or tap \\'Catalog Field Discovery\\' above to record curios in Firestore."
+  ],
+  [
+    "vault_empty_badges_title",
+    "No Matching Guild Badges"
+  ],
+  [
+    "vault_empty_badges_desc",
+    "Complete walking quests, scan landmarks with Gemini Vision, or solve Co-Op Party Riddles to earn Guild Badges."
+  ],
+  [
+    "vault_share_artifact_format",
+    "🧭 SIDEQUEST ARTIFACT CHRONICLE\\n✨ %1$s [%2$s]\\n📍 Origin: %3$s (%4$s)\\n🌐 Coordinates: %5$s\\n⚡ Resonance: +%6$d • Method: %7$s\\n📜 Inscription: \\\"%8$s\\\"\\n🖋️ Explorer Notes: %9$s"
+  ],
+  [
+    "vault_share_artifact_chooser",
+    "Share Illustrated Travelogue Card"
+  ],
+  [
+    "vault_share_badge_format",
+    "🏅 SideQuest Guild Crest Unlocked: %1$s [%2$s]\\n📍 Earned at: %3$s\\n📜 Citation: %4$s"
+  ],
+  [
+    "vault_share_badge_chooser",
+    "Share Guild Badge"
+  ],
+  [
+    "vault_stat_artifacts",
+    "Artifacts"
+  ],
+  [
+    "vault_stat_badges",
+    "Badges"
+  ],
+  [
+    "vault_stat_pinned",
+    "Pinned ★"
+  ],
+  [
+    "vault_stat_legendary",
+    "Legendary"
+  ],
+  [
+    "vault_rarity_counts_format",
+    "%1$dL • %2$dE • %3$dR • %4$dC"
+  ],
+  [
+    "vault_cd_unfavorite",
+    "Unfavorite artifact"
+  ],
+  [
+    "vault_cd_favorite",
+    "Favorite artifact"
+  ],
+  [
+    "vault_cd_narrate_artifact",
+    "Narrate artifact lore"
+  ],
+  [
+    "vault_cd_toggle_favorite",
+    "Toggle favorite"
+  ],
+  [
+    "vault_cd_narrate_badge",
+    "Narrate badge citation"
+  ],
+  [
+    "vault_cd_remove_artifact",
+    "Remove artifact from vault"
+  ],
+  [
+    "vault_cd_list_view",
+    "Switch to detailed list view"
+  ],
+  [
+    "vault_cd_grid_view",
+    "Switch to curio grid view"
+  ],
+  [
+    "vault_gps_telemetry_format",
+    "🌐 GPS Telemetry: %1$.4f, %2$.4f"
+  ],
+  [
+    "studio_default_prompt_format",
+    "Ornate RPG relic \\'%1$s\\' discovered in %2$s, glowing astral runes, studio lighting, concept art"
+  ],
+  [
+    "studio_default_remix",
+    "Transform into a neon cyberpunk hologram with golden ley-line sparks"
+  ],
+  [
+    "studio_hide",
+    "Hide Studio"
+  ],
+  [
+    "studio_open",
+    "Open Studio"
+  ],
+  [
+    "studio_paid_enabled",
+    "PAID IMAGE API ENABLED (USER OPT-IN)"
+  ],
+  [
+    "studio_eco_active",
+    "ZERO-BILL ECO MODE ACTIVE ($0 COST GUARD)"
+  ],
+  [
+    "studio_paid_unlocked_desc_format",
+    "Live Gemini image studio unlocked • %1$d API calls saved by cache"
+  ],
+  [
+    "studio_eco_locked_desc_format",
+    "Paid image APIs locked by default. Toggle on only if you want to use Blaze image quota (%1$d cached calls saved)."
+  ],
+  [
+    "studio_generate_btn",
+    "Generate Art (+150 XP)"
+  ],
+  [
+    "studio_opt_in_generate_btn",
+    "Opt-In Above to Generate"
+  ],
+  [
+    "studio_remix_btn",
+    "Remix Image (+125 XP)"
+  ],
+  [
+    "studio_locked_remix_btn",
+    "Locked ($0 Eco Mode)"
+  ],
+  [
+    "studio_cd_generated_art",
+    "Generated AI Relic Artwork"
+  ],
+  [
+    "vm_err_load_profile",
+    "Failed to load adventurer profile"
+  ],
+  [
+    "vm_err_load_quest_log",
+    "Failed to load quest log"
+  ],
+  [
+    "vm_err_load_journal",
+    "Failed to load quest journal"
+  ],
+  [
+    "vm_welcome_dm_format",
+    "Welcome to SideQuest, explorer. I am %1$s. Your tactical map has locked onto %2$d real-world landmarks in %3$s. Select any waypoint, scan a real plaque with Gemini Vision, or tap \\'Quest\\' to weave a fresh adventure!"
+  ],
+  [
+    "vm_eco_lite_enabled",
+    "⚡ Eco Lite Mode Enabled: Running high-speed lightweight AI (3x-5x quota stretch)!"
+  ],
+  [
+    "vm_primary_ai_active",
+    "Primary Standard AI Mode Active."
+  ],
+  [
+    "vm_grace_claimed_banner",
+    "🎁 +3 Free Grace Credits Claimed! Continue your exploration without interruption."
+  ],
+  [
+    "vm_grace_already_claimed",
+    "Daily Grace Credits already claimed for today. Quota resets at midnight."
+  ],
+  [
+    "vm_voice_preserved_banner",
+    "Spoken note preserved in raw format — auto-cleanup will process when quota resets."
+  ],
+  [
+    "vm_local_dossier_loaded",
+    "Local Historical Fact Dossier Loaded (0 cloud tokens)."
+  ],
+  [
+    "vm_local_riddle_loaded",
+    "Local Architectural Cipher Challenge Loaded (0 cloud tokens)."
+  ],
+  [
+    "vm_honor_pledge_verified_format",
+    "Honor Pledge Verified! +%1$d XP & Walking Streak Preserved (0 cloud tokens)!"
+  ],
+  [
+    "vm_reflex_dm_rendered",
+    "Local Reflex DM briefing rendered (0 cloud tokens)."
+  ],
+  [
+    "vm_reflex_dm_title",
+    "Local Reflex DM"
+  ],
+  [
+    "vm_canvas_emblem_crafted_75",
+    "On-Device Canvas Emblem crafted! +75 XP (0 cloud credits used)!"
+  ],
+  [
+    "vm_support_silenced_14d",
+    "Support banner silenced for 14 days. You can always find it in the Guild Hub or Codex."
+  ],
+  [
+    "vm_onboarding_completed",
+    "Onboarding Tour Completed! Choose any real-world waypoint or scan a plaque to begin."
+  ],
+  [
+    "vm_rated_thanks_xp",
+    "Thank you for rating SideQuest! +100 Explorer XP awarded."
+  ],
+  [
+    "vm_shared_thanks_xp",
+    "SideQuest shared with fellow explorers! +75 Explorer XP awarded."
+  ],
+  [
+    "vm_update_check_format",
+    "Update check completed: v%1$s"
+  ],
+  [
+    "vm_supporter_thanks_full_format",
+    "Thank you, Active Supporter! +%1$d XP, Permanent Supporter Badge unlocked & all donation prompts disabled!"
+  ],
+  [
+    "vm_supporter_thanks_short",
+    "Thank you, Active Supporter! Permanent Supporter status unlocked."
+  ],
+  [
+    "vm_walk_goal_reached",
+    "1,000m Daily Walk Goal Reached! +150 Bonus XP & \\'Daily 1km Vanguard Strider\\' Badge!"
+  ],
+  [
+    "vm_walk_cadence_logged_format",
+    "Logged +250m Walking Cadence (%1$d / %2$dm) • +50 XP!"
+  ],
+  [
+    "vm_sponsored_stop_pinned_format",
+    "Sponsored Waypoint \\'%1$s\\' pinned to map + Voucher %2$s unlocked!"
+  ],
+  [
+    "vm_guild_pass_activated",
+    "Adventurer\\'s Guild Pass Active! 1.5x XP Multiplier, Streak Shield & Offline Lore Pack unlocked."
+  ],
+  [
+    "vm_guild_pass_deactivated",
+    "Switched to Standard Explorer Tier."
+  ],
+  [
+    "vm_pocket_dm_on_format",
+    "Hands-Free Pocket DM Mode ON • Tracking proximity to %1$s"
+  ],
+  [
+    "vm_pocket_dm_title",
+    "Pocket DM • Hands-Free Mode"
+  ],
+  [
+    "vm_pocket_arrived_format",
+    "Arrived at %1$s! Auto-narrating waypoint briefing."
+  ],
+  [
+    "vm_pocket_dm_paused",
+    "Hands-Free Pocket DM Mode paused."
+  ],
+  [
+    "vm_trail_activated_format",
+    "Official Trail Activated: %1$s • %2$s"
+  ],
+  [
+    "vm_vision_verified_format",
+    "Vision Scan Verified! +%1$d XP & Minted \\'%2$s\\'"
+  ],
+  [
+    "vm_vision_err_analyze",
+    "Failed to analyze landmark image."
+  ],
+  [
+    "vm_vision_err_generic",
+    "Vision scanner encountered an error."
+  ],
+  [
+    "vm_voucher_activated_format",
+    "Voucher Activated! Show code %1$s at %2$s (+100 XP)"
+  ],
+  [
+    "vm_forge_need_2",
+    "Collect at least 2 Relics from waypoints or scans to use the Relic Alchemy Forge!"
+  ],
+  [
+    "vm_forge_success_format",
+    "Forged Legendary \\'%1$s\\' (+%2$d Resonance & +225 XP)!"
+  ],
+  [
+    "vm_forge_failed",
+    "Failed to forge relic."
+  ],
+  [
+    "vm_artifact_removed",
+    "Artifact removed from Vault."
+  ],
+  [
+    "vm_artifact_catalog_failed",
+    "Failed to catalog artifact."
+  ],
+  [
+    "vm_atmosphere_shifted_format",
+    "World Atmosphere Shifted: %1$s • %2$s"
+  ],
+  [
+    "vm_creator_published_format",
+    "Published Creator Trail \\'%1$s\\'! +200 XP, Trailblazer Artifact & Architect Badge unlocked!"
+  ],
+  [
+    "vm_quest_recorded_format",
+    "Quest \\'%1$s\\' recorded in Quest Journal (+%2$d XP)!"
+  ],
+  [
+    "vm_quest_record_failed",
+    "Failed to record completed quest."
+  ],
+  [
+    "vm_quest_marked_completed_format",
+    "Quest \\'%1$s\\' marked COMPLETED in Quest Journal (+150 Bonus XP)!"
+  ],
+  [
+    "vm_quest_mark_complete_failed",
+    "Could not mark quest completed."
+  ],
+  [
+    "vm_quest_removed",
+    "Quest chronicle removed from Quest Journal."
+  ],
+  [
+    "vm_quest_remove_failed",
+    "Could not remove quest entry."
+  ],
+  [
+    "vm_paid_studio_unlocked",
+    "Paid Image API Unlocked by User Opt-In. Live Gemini Relic Art Studio enabled."
+  ],
+  [
+    "vm_paid_studio_locked",
+    "Zero-Bill Free-Tier Eco Mode Active ($0 Cost Guard). Paid Image API calls locked."
+  ],
+  [
+    "vm_studio_eco_blocked",
+    "Zero-Bill Eco Mode is active ($0 cost guard). Toggle \\'Allow Paid Image API\\' in the studio card if you decide to run live Gemini Image Generation."
+  ],
+  [
+    "vm_studio_synthesized",
+    "AI Relic Artwork Synthesized! +150 XP & \\'Arcane Relic Illuminator\\' Badge!"
+  ],
+  [
+    "vm_studio_canvas_0",
+    "On-Device Canvas Emblem crafted (0 cloud credits used)!"
+  ],
+  [
+    "vm_studio_no_image",
+    "No image was returned by the model."
+  ],
+  [
+    "vm_studio_timeout",
+    "Image generation timed out after 60 seconds."
+  ],
+  [
+    "vm_studio_rate_limit",
+    "Rate limit exceeded. Try On-Device Canvas Emblem."
+  ],
+  [
+    "vm_studio_failed",
+    "Image generation failed."
+  ],
+  [
+    "vm_studio_remix_eco_blocked",
+    "Zero-Bill Eco Mode is active ($0 cost guard). Toggle \\'Allow Paid Image API\\' in the studio card if you decide to run live Gemini Image Remixing."
+  ],
+  [
+    "vm_studio_remixed",
+    "AI Relic Image Remixed! (+125 XP)"
+  ],
+  [
+    "vm_studio_no_edit_image",
+    "No edited image was returned by the model."
+  ],
+  [
+    "vm_studio_edit_timeout",
+    "Image editing timed out after 60 seconds."
+  ],
+  [
+    "vm_studio_edit_rate_limit",
+    "Rate limit exceeded. Please try again later."
+  ],
+  [
+    "vm_studio_edit_failed",
+    "Image editing failed."
+  ],
+  [
+    "vm_dossier_verified_format",
+    "Verified Fact-Check Dossier for %1$s (+110 XP)!"
+  ],
+  [
+    "vm_dossier_failed",
+    "Could not synthesize Fact-Check Dossier."
+  ],
+  [
+    "vm_dossier_error",
+    "Fact-Check Dossier error."
+  ],
+  [
+    "vm_riddle_failed",
+    "Could not generate AI Riddle."
+  ],
+  [
+    "vm_riddle_correct_status_format",
+    "CORRECT! +%1$d XP — %2$s"
+  ],
+  [
+    "vm_riddle_solved_banner_format",
+    "Riddle Solved! +%1$d XP & \\'Cipher Duel Grandmaster\\' Badge!"
+  ],
+  [
+    "vm_riddle_hint_status_format",
+    "Not quite! Hint: %1$s"
+  ],
+  [
+    "vm_voice_log_raw_banner",
+    "Raw Voice Note preserved in Vault! Auto-cleanup available when quota resets."
+  ],
+  [
+    "vm_voice_log_minted_format",
+    "Voice Field Log Minted as \\'%1$s\\' (+140 XP)!"
+  ],
+  [
+    "vm_voice_log_failed",
+    "Failed to polish voice field note."
+  ],
+  [
+    "vm_coop_role_set_format",
+    "Co-Op Party Role set to %1$s (%2$s)"
+  ],
+  [
+    "vm_coop_room_synced_format",
+    "Synced with Co-Op Party Room %1$s (3/3 Explorers Ready)"
+  ],
+  [
+    "vm_coop_riddle_solved",
+    "Co-Op Party Riddle Solved! +250 Shared Party XP & \\'Guild Co-Op Vanguard\\' Badge Unlocked!"
+  ],
+  [
+    "vm_gps_calibrated_format",
+    "GPS signal indoor/unavailable — calibrated to %1$s."
+  ],
+  [
+    "vm_geocode_failed_format",
+    "Could not geocode \\'%1$s\\'. Try a city or landmark like \\'Kyoto\\', \\'Boston Common\\', or \\'SoHo NYC\\'."
+  ],
+  [
+    "vm_quest_generate_failed",
+    "Failed to generate walking quest."
+  ],
+  [
+    "vm_quest_completed_banner_format",
+    "Quest Completed! +%1$d XP & Looted \\'%2$s\\'%3$s"
+  ],
+  [
+    "vm_waypoint_cleared_banner_format",
+    "Waypoint Cleared! +%1$d XP & Looted \\'%2$s\\'%3$s"
+  ],
+  [
+    "vm_bounty_unlocked_suffix_format",
+    " • Bounty \\'%1$s\\' & Partner Voucher Unlocked!"
+  ],
+  [
+    "vm_dm_consulting",
+    "Consulting the real-world archives..."
+  ],
+  [
+    "vm_dm_timeout",
+    "Dungeon Master transmission timed out after 60 seconds. Please try again."
+  ],
+  [
+    "vm_dm_interrupted",
+    "Dungeon Master connection interrupted."
+  ],
+  [
+    "vm_dm_tx_error_format",
+    "Transmission error: %1$s"
+  ],
+  [
+    "vm_fav_update_failed",
+    "Could not update artifact favorite status."
+  ],
+  [
+    "vm_notes_save_failed",
+    "Could not save field notes."
+  ],
+  [
+    "vm_offline_pack_cached_format",
+    "Offline Expedition Pack cached for %1$s (%2$d landmarks & voice scripts)."
+  ],
+  [
+    "vm_offline_pack_cleared_format",
+    "Offline cache cleared for %1$s."
+  ],
+  [
+    "vm_fav_pinned_format",
+    "Pinned \\'%1$s\\' to Showcase Favorites ★"
+  ],
+  [
+    "vm_fav_removed_format",
+    "Removed \\'%1$s\\' from Showcase Favorites"
+  ],
+  [
+    "vm_notes_saved_cloud",
+    "Explorer field notes saved to Cloud Firestore!"
+  ],
+  [
+    "vm_notes_saved_local",
+    "Explorer field notes saved locally!"
+  ],
+  [
+    "vm_cataloged_artifact_format",
+    "Cataloged \\'%1$s\\' into Vault (+120 XP & \\'Guild Curio Archivist\\' Badge)!"
+  ],
+  [
+    "vm_riddle_gen_failed",
+    "AI Riddle generation failed."
+  ],
+  [
+    "vm_voice_note_failed",
+    "Voice field note failed."
+  ],
+  [
+    "vm_live_gps_sector_format",
+    "Live GPS Sector (%1$.4f, %2$.4f)"
+  ],
+  [
+    "vm_quest_enrichment_err",
+    "Gemini quest enrichment encountered an error."
+  ],
+  [
+    "vm_pocket_proximity_title_format",
+    "45m to %1$s"
+  ],
+  [
+    "vm_pocket_arrived_title_format",
+    "Arrived • %1$s"
+  ],
+  [
+    "vm_dossier_tts_title_format",
+    "Fact Dossier • %1$s"
+  ],
+  [
+    "vm_riddle_tts_title_format",
+    "Riddle Duel • %1$s"
+  ],
+  [
+    "vm_riddle_solved_tts_title",
+    "Riddle Solved!"
+  ],
+  [
+    "vm_you_explorer",
+    "You (Explorer)"
+  ],
+  [
+    "vm_you_suffix_format",
+    "%1$s (You)"
+  ],
+  [
+    "vm_guild_pass_sovereign",
+    "Guild Pass Sovereign"
+  ],
+  [
+    "vm_active_explorer",
+    "Active Explorer"
+  ],
+  [
+    "vm_sender_you_format",
+    "You (%1$s)"
+  ],
+  [
+    "style_cyberpunk_tagline",
+    "Neon-drenched recon through encrypted monuments & synth-cafes"
+  ],
+  [
+    "style_victorian_tagline",
+    "Gaslight antiquarian uncovering forgotten plaques & botanical marvels"
+  ],
+  [
+    "style_arcane_tagline",
+    "Mythic ley-line seeker mapping sacred groves, runes & alchemy taverns"
+  ],
+  [
+    "style_noir_tagline",
+    "Rain-slicked gumshoe piecing together city secrets over black coffee"
+  ],
+  [
+    "rank_initiate_title",
+    "Guild Initiate"
+  ],
+  [
+    "rank_initiate_badge",
+    "Tier I"
+  ],
+  [
+    "rank_initiate_perk",
+    "Base 1.0x XP • Standard Audio Lore"
+  ],
+  [
+    "rank_pathfinder_title",
+    "Urban Pathfinder"
+  ],
+  [
+    "rank_pathfinder_badge",
+    "Tier II"
+  ],
+  [
+    "rank_pathfinder_perk",
+    "+10% Bonus XP • Deep Historical Footnotes"
+  ],
+  [
+    "rank_lorekeeper_title",
+    "Master Lorekeeper"
+  ],
+  [
+    "rank_lorekeeper_badge",
+    "Tier III"
+  ],
+  [
+    "rank_lorekeeper_perk",
+    "+20% Bonus XP • Rare Relic Drop Boost"
+  ],
+  [
+    "rank_cartographer_title",
+    "Grand Cartographer"
+  ],
+  [
+    "rank_cartographer_badge",
+    "Tier IV"
+  ],
+  [
+    "rank_cartographer_perk",
+    "+35% Bonus XP • Priority Local Cafe Perks"
+  ],
+  [
+    "rank_vanguard_title",
+    "Mythic Vanguard"
+  ],
+  [
+    "rank_vanguard_badge",
+    "Tier V"
+  ],
+  [
+    "rank_vanguard_perk",
+    "+50% Bonus XP • Legendary Guild Aura"
+  ],
+  [
+    "cat_plaque_rubbing",
+    "Plaque Rubbing"
+  ],
+  [
+    "cat_relic_shard",
+    "Relic Shard"
+  ],
+  [
+    "cat_botanical_specimen",
+    "Botanical Specimen"
+  ],
+  [
+    "cat_brew_seal",
+    "Roaster Brew Seal"
+  ],
+  [
+    "cat_vision_scan",
+    "Optical Vision Curio"
+  ],
+  [
+    "cat_creator_token",
+    "Trailblazer Crest"
+  ],
+  [
+    "atmos_golden_hour_title",
+    "Golden Hour Ley-Surge"
+  ],
+  [
+    "atmos_golden_hour_bonus",
+    "+25% Bonus XP & Resonance on Monuments"
+  ],
+  [
+    "atmos_noir_rain_title",
+    "Nocturne Fog & Rain"
+  ],
+  [
+    "atmos_noir_rain_bonus",
+    "+25% Bonus XP & Resonance on Plaques"
+  ],
+  [
+    "atmos_solar_canopy_title",
+    "Sunlit Canopy Bloom"
+  ],
+  [
+    "atmos_solar_canopy_bonus",
+    "+25% Bonus XP & Resonance in Parks"
+  ],
+  [
+    "atmos_roaster_hour_title",
+    "Morning Roaster Alchemy"
+  ],
+  [
+    "atmos_roaster_hour_bonus",
+    "+25% Bonus XP & Resonance at Coffee Houses"
+  ],
+  [
+    "role_scout_title",
+    "Recon Scout"
+  ],
+  [
+    "role_scout_perk",
+    "+20% Radar Range & Proximity Alerts"
+  ],
+  [
+    "role_scout_clue",
+    "Detects architectural symbols & compass bearings"
+  ],
+  [
+    "role_lorekeeper_title",
+    "Master Lorekeeper"
+  ],
+  [
+    "role_lorekeeper_perk",
+    "+25% Bonus XP on Plaques & Monuments"
+  ],
+  [
+    "role_lorekeeper_clue",
+    "Deciphers historical dates & brass inscriptions"
+  ],
+  [
+    "role_quartermaster_title",
+    "Alchemical Quartermaster"
+  ],
+  [
+    "role_quartermaster_perk",
+    "2x Tavern Voucher Perks & Relic Resonance"
+  ],
+  [
+    "role_quartermaster_clue",
+    "Identifies local roasters, elixirs & hidden supply caches"
+  ],
+  [
+    "landmark_cat_park",
+    "Sanctuary Park"
+  ],
+  [
+    "landmark_cat_plaque",
+    "Historical Plaque"
+  ],
+  [
+    "landmark_cat_coffee",
+    "Elixir / Coffee House"
+  ],
+  [
+    "landmark_cat_monument",
+    "Landmark Monument"
+  ],
+  [
+    "landmark_cat_museum",
+    "Lore Archive"
+  ],
+  [
+    "event_app_launch",
+    "App Session Started"
+  ],
+  [
+    "event_onboarding_completed",
+    "Onboarding Tour Completed"
+  ],
+  [
+    "event_quest_generated",
+    "AI Walking Quest Generated"
+  ],
+  [
+    "event_waypoint_cleared",
+    "Landmark Waypoint Cleared"
+  ],
+  [
+    "event_quest_completed",
+    "Full Walking Quest Completed"
+  ],
+  [
+    "event_vision_scan",
+    "Gemini Vision Plaque Verified"
+  ],
+  [
+    "event_riddle_solved",
+    "AI Landmark Riddle Solved"
+  ],
+  [
+    "event_artifact_cataloged",
+    "Artifact Cataloged to Firestore"
+  ],
+  [
+    "event_donation_clicked",
+    "Support Channel Opened"
+  ],
+  [
+    "event_prompt_shown",
+    "Smart Suggestion Shown"
+  ],
+  [
+    "event_prompt_accepted",
+    "Smart Suggestion Accepted"
+  ],
+  [
+    "event_prompt_dismissed",
+    "Smart Suggestion Dismissed (Cooldown Applied)"
+  ],
+  [
+    "hud_gps_live_active",
+    "Live GPS proximity & compass bearing active."
+  ],
+  [
+    "hud_indoor_fallback_active",
+    "Indoor fallback active — tap Step Closer to advance to the waypoint."
+  ],
+  [
+    "hud_signal_live_gps",
+    "LIVE GPS"
+  ],
+  [
+    "hud_signal_indoor",
+    "INDOOR"
+  ],
+  [
+    "hud_signal_remote",
+    "REMOTE"
+  ],
+  [
+    "hud_arrived_badge",
+    "ARRIVED"
+  ],
+  [
+    "hud_distance_bearing_format",
+    "%1$dm • %2$s"
+  ],
+  [
+    "hud_step_closer_btn",
+    "Step Closer"
+  ],
+  [
+    "hud_expedition_hub_btn",
+    "Hub"
+  ],
+  [
+    "hud_cd_expedition_hub",
+    "Open Expedition Hub"
+  ],
+  [
+    "hud_cd_toggle_stop_sheet",
+    "Toggle active stop details"
+  ],
+  [
+    "hud_cd_compass_arrow",
+    "Compass bearing to active waypoint"
+  ],
+  [
+    "hud_cd_toggle_gps_mode",
+    "Switch between Live GPS and Indoor fallback"
+  ],
+  [
+    "hud_stop_counter_format",
+    "Stop %1$d/%2$d"
+  ],
+  [
+    "hud_sheet_expand_hint",
+    "Choices & Vision Scan"
+  ],
+  [
+    "hud_next_stop_btn",
+    "Next Stop"
+  ],
+  [
+    "hub_title",
+    "Expedition Hub"
+  ],
+  [
+    "hub_tab_expedition",
+    "Expedition"
+  ],
+  [
+    "hub_tab_trails",
+    "Trails"
+  ],
+  [
+    "hub_tab_bounties",
+    "Bounties"
+  ],
+  [
+    "hub_tab_story_arc",
+    "Story Arc"
+  ],
+  [
+    "story_trait_bold",
+    "Bold"
+  ],
+  [
+    "story_trait_scholarly",
+    "Scholarly"
+  ],
+  [
+    "story_trait_covert",
+    "Covert"
+  ],
+  [
+    "story_trait_mystic",
+    "Mystic"
+  ],
+  [
+    "story_path_badge_format",
+    "%1$s Path • +%2$d%% XP"
+  ],
+  [
+    "story_effect_preview_format",
+    "+%1$d%% XP • +%2$d Res"
+  ],
+  [
+    "story_synergy_badge",
+    "Path Synergy"
+  ],
+  [
+    "story_unlocks_clue_badge",
+    "Unlocks Secret Clue"
+  ],
+  [
+    "story_secret_clue_active",
+    "Secret Clue Active from your prior choice — extra historical insight unlocked at this stop."
+  ],
+  [
+    "story_callback_banner_format",
+    "Lasting Effect (%1$s Path): +%2$d%% XP & +%3$d Relic Resonance active on this stop."
+  ],
+  [
+    "story_ending_title_format",
+    "Expedition Ending: %1$s Chronicler"
+  ],
+  [
+    "story_arc_empty",
+    "Make branching choices at each waypoint to shape your expedition path and unlock lasting bonuses."
+  ],
+  [
+    "story_arc_decisions_header",
+    "Expedition Decisions"
+  ],
+  [
+    "story_branching_choices_title",
+    "Branching Story Choices"
+  ],
+  [
+    "story_branching_choices_subtitle",
+    "Every decision shapes your path and grants lasting bonuses for later stops."
+  ],
+  [
+    "dm_speak_btn",
+    "Speak"
+  ],
+  [
+    "dm_tools_btn",
+    "Tools"
+  ],
+  [
+    "dm_tool_drawer_title",
+    "Dungeon Master Tools"
+  ],
+  [
+    "dm_tool_tab_dossier",
+    "Dossier"
+  ],
+  [
+    "dm_tool_tab_riddle",
+    "Riddle"
+  ],
+  [
+    "dm_tool_tab_voice_log",
+    "Voice Log"
+  ],
+  [
+    "dm_tool_dossier_empty",
+    "Tap above to synthesize a verified historical dossier for this landmark."
+  ],
+  [
+    "dm_tool_riddle_empty",
+    "Challenge the Dungeon Master to an AI riddle duel at this stop for bonus XP."
+  ],
+  [
+    "dm_story_prompt_format",
+    "How does my %1$s path affect %2$s?"
+  ],
+  [
+    "loadout_card_title",
+    "Active Gear Loadout"
+  ],
+  [
+    "loadout_full_set_badge",
+    "FULL SET SYNERGY"
+  ],
+  [
+    "loadout_slot_relic",
+    "Relic"
+  ],
+  [
+    "loadout_slot_tool",
+    "Tool"
+  ],
+  [
+    "loadout_slot_chronicle",
+    "Chronicle"
+  ],
+  [
+    "loadout_empty_slot",
+    "Tap to equip"
+  ],
+  [
+    "loadout_perk_xp_format",
+    "+%1$d%% XP"
+  ],
+  [
+    "loadout_perk_radar_format",
+    "+%1$dm Radar"
+  ],
+  [
+    "loadout_perk_res_format",
+    "+%1$d Res"
+  ],
+  [
+    "loadout_active_slots_format",
+    "%1$d/3 Gear • +%2$d%% XP"
+  ],
+  [
+    "loadout_equipped_relic_format",
+    "Equipped %1$s (+%2$d%% XP on stops)"
+  ],
+  [
+    "loadout_equipped_tool_format",
+    "Equipped %1$s (+%2$dm arrival radar)"
+  ],
+  [
+    "loadout_equipped_chronicle_format",
+    "Equipped %1$s (+%2$d Relic Resonance)"
+  ],
+  [
+    "journal_analytics_title",
+    "Expedition Analytics & Story Paths"
+  ],
+  [
+    "journal_regions_explored_label",
+    "Regions Explored"
+  ],
+  [
+    "journal_completion_rate_label",
+    "Completion Rate"
+  ],
+  [
+    "journal_story_paths_header",
+    "BRANCHING STORY PATH ENDINGS"
+  ],
+  [
+    "journal_recent_walks_chart_label",
+    "RECENT WALKING DISTANCES"
+  ],
+  [
+    "journal_analytics_empty_hint",
+    "Complete your first expedition to chart walk distances and story endings."
+  ],
+  [
+    "photo_proof_sheet_title",
+    "Verify Landmark Proof"
+  ],
+  [
+    "photo_proof_sheet_subtitle",
+    "Capture a real photo or choose one from your gallery for bonus XP and a photo-backed Trophy Card."
+  ],
+  [
+    "photo_proof_camera_title",
+    "Take Live Camera Photo"
+  ],
+  [
+    "photo_proof_camera_sub_format",
+    "+%1$d Bonus XP • Embeds photo in Trophy Card"
+  ],
+  [
+    "photo_proof_gallery_title",
+    "Choose from Photo Picker"
+  ],
+  [
+    "photo_proof_gallery_sub_format",
+    "+%1$d Bonus XP • Zero-permission Photo Picker"
+  ],
+  [
+    "photo_proof_plaque_title",
+    "Instant Landmark Plaque Fallback"
+  ],
+  [
+    "photo_proof_plaque_sub",
+    "Indoor or quick demo verification without a camera"
+  ],
+  [
+    "streak_sheet_title",
+    "Daily Walking Streak"
+  ],
+  [
+    "streak_hud_pill_format",
+    "%1$dd • +%2$d%% XP"
+  ],
+  [
+    "streak_start_pill",
+    "Start Streak"
+  ],
+  [
+    "streak_xp_boost_format",
+    "+%1$d%% Streak XP"
+  ],
+  [
+    "streak_days_best_format",
+    "%1$d-Day Streak • Best: %2$d days"
+  ],
+  [
+    "streak_today_secured",
+    "Today\\'s walk is secured!"
+  ],
+  [
+    "streak_today_pending",
+    "Clear a stop or verify a photo today to extend your streak."
+  ],
+  [
+    "streak_next_milestone_format",
+    "Next milestone (Day %1$d): %2$s"
+  ],
+  [
+    "streak_milestones_header",
+    "ESCALATING XP & MILESTONE RELICS"
+  ],
+  [
+    "streak_milestone_row_title_format",
+    "Day %1$d • +%2$d%% Streak XP"
+  ],
+  [
+    "streak_milestone_relic_format",
+    "Unlocks %1$s (%2$s)"
+  ],
+  [
+    "streak_milestone_unlocked_banner_format",
+    "%1$d-Day Streak! Unlocked %2$s (+%3$d%% XP)"
+  ],
+  [
+    "trophy_card_dialog_title",
+    "RPG Trophy Card"
+  ],
+  [
+    "trophy_create_card_btn",
+    "Create Trophy Card"
+  ],
+  [
+    "trophy_share_card_btn",
+    "Share Trophy Card Image"
+  ],
+  [
+    "trophy_share_chooser_title",
+    "Share SideQuest Trophy Card"
+  ],
+  [
+    "trophy_share_artifact_caption_format",
+    "Discovered %1$s at %2$s on SideQuest!"
+  ],
+  [
+    "trophy_share_expedition_caption_format",
+    "Completed %1$s in %2$s (+%3$d XP) on SideQuest!"
+  ],
+  [
+    "trophy_theme_obsidian",
+    "Obsidian"
+  ],
+  [
+    "trophy_theme_royal_gold",
+    "Royal Gold"
+  ],
+  [
+    "trophy_theme_cyber_neon",
+    "Cyber Neon"
+  ],
+  [
+    "walk_planner_title",
+    "Plan Your Walk"
+  ],
+  [
+    "walk_planner_subtitle",
+    "Build a custom route by time, theme, and pace"
+  ],
+  [
+    "walk_planner_duration_label",
+    "Duration"
+  ],
+  [
+    "walk_planner_dur_15",
+    "15 min"
+  ],
+  [
+    "walk_planner_dur_30",
+    "30 min"
+  ],
+  [
+    "walk_planner_dur_60",
+    "60 min"
+  ],
+  [
+    "walk_planner_dur_15_stops",
+    "3 stops"
+  ],
+  [
+    "walk_planner_dur_30_stops",
+    "4 stops"
+  ],
+  [
+    "walk_planner_dur_60_stops",
+    "6 stops"
+  ],
+  [
+    "walk_planner_theme_label",
+    "Theme"
+  ],
+  [
+    "walk_theme_heritage",
+    "Heritage"
+  ],
+  [
+    "walk_theme_cafe",
+    "Café Crawl"
+  ],
+  [
+    "walk_theme_nature",
+    "Nature"
+  ],
+  [
+    "walk_theme_mystery",
+    "Mystery"
+  ],
+  [
+    "walk_theme_heritage_desc",
+    "Plaques & monuments"
+  ],
+  [
+    "walk_theme_cafe_desc",
+    "Coffee & cozy stops"
+  ],
+  [
+    "walk_theme_nature_desc",
+    "Parks & overlooks"
+  ],
+  [
+    "walk_theme_mystery_desc",
+    "Archives & ciphers"
+  ],
+  [
+    "walk_planner_pace_label",
+    "Pace"
+  ],
+  [
+    "walk_planner_pace_leisurely",
+    "Leisurely"
+  ],
+  [
+    "walk_planner_pace_steady",
+    "Steady"
+  ],
+  [
+    "walk_planner_pace_brisk",
+    "Brisk"
+  ],
+  [
+    "walk_planner_custom_title_hint",
+    "Custom quest name (optional)"
+  ],
+  [
+    "walk_planner_est_min_format",
+    "~%1$d min"
+  ],
+  [
+    "walk_planner_stops_preview_label",
+    "%1$d Stops Along Route"
+  ],
+  [
+    "walk_planner_more_stops_format",
+    "+%1$d more stops"
+  ],
+  [
+    "walk_planner_start_btn",
+    "Start Planned Walk"
+  ],
+  [
+    "walk_planner_hud_pill",
+    "Plan Walk"
+  ],
+  [
+    "walk_planner_journal_btn",
+    "Plan a Custom Walk"
+  ],
+  [
+    "walk_planner_applied_intro_format",
+    "Custom %1$d-minute walk plotted with %2$d stops."
+  ],
+  [
+    "walk_planner_applied_banner_format",
+    "Planned Walk Ready: %1$s • %2$s • %3$d stops"
+  ],
+  [
+    "walker_prefs_title",
+    "Walker Preferences"
+  ],
+  [
+    "walker_prefs_subtitle",
+    "Units, narrator speed, and arrival haptics"
+  ],
+  [
+    "walker_prefs_units_label",
+    "Distance Units"
+  ],
+  [
+    "walker_prefs_unit_metric",
+    "Metric (km / m)"
+  ],
+  [
+    "walker_prefs_unit_imperial",
+    "Imperial (mi / ft)"
+  ],
+  [
+    "walker_prefs_voice_speed_label",
+    "Voice Speed"
+  ],
+  [
+    "walker_prefs_test_voice",
+    "Test"
+  ],
+  [
+    "walker_prefs_haptics_label",
+    "Haptic Arrival Alerts"
+  ],
+  [
+    "walker_prefs_haptics_desc",
+    "Subtle vibration when entering a stop zone"
+  ],
+  [
+    "walker_prefs_voice_sample",
+    "Compass locked. Your next landmark awaits just ahead."
+  ],
+  [
+    "codex_tab_gear_short",
+    "Gear"
+  ],
+  [
+    "codex_tab_vault_short",
+    "Vault"
+  ],
+  [
+    "codex_tab_guild_short",
+    "Guild"
+  ],
+  [
+    "walk_planner_saved_section_label",
+    "Saved Favorites (%1$d)"
+  ],
+  [
+    "walk_planner_saved_banner_format",
+    "Saved favorite walk: %1$s"
+  ],
+  [
+    "walk_planner_cd_save_favorite",
+    "Save favorite walk"
+  ],
+  [
+    "walk_planner_cd_replay_saved",
+    "Replay saved walk"
+  ],
+  [
+    "walk_planner_cd_delete_saved",
+    "Delete saved walk"
+  ],
+  [
+    "pocket_walk_card_title",
+    "Pocket Walk Mode"
+  ],
+  [
+    "pocket_walk_status_speaking",
+    "Narrating waypoint…"
+  ],
+  [
+    "pocket_walk_status_ready",
+    "Audio-first guidance active"
+  ],
+  [
+    "pocket_walk_cd_exit",
+    "Exit Pocket Walk Mode"
+  ],
+  [
+    "pocket_walk_stop_progress_format",
+    "STOP %1$d OF %2$d"
+  ],
+  [
+    "pocket_walk_listen_btn",
+    "Listen to Stop"
+  ],
+  [
+    "pocket_walk_stop_audio",
+    "Stop Audio"
+  ],
+  [
+    "pocket_walk_step_closer",
+    "Step Closer"
+  ],
+  [
+    "pocket_walk_next_stop",
+    "Next Stop"
+  ],
+  [
+    "recap_eyebrow",
+    "EXPEDITION COMPLETE"
+  ],
+  [
+    "recap_story_ending_format",
+    "%1$s Ending"
+  ],
+  [
+    "recap_stat_distance",
+    "Distance"
+  ],
+  [
+    "recap_stat_stops",
+    "Stops"
+  ],
+  [
+    "recap_stat_xp",
+    "Earned"
+  ],
+  [
+    "recap_stat_streak",
+    "Streak"
+  ],
+  [
+    "recap_streak_days_format",
+    "%1$d d"
+  ],
+  [
+    "recap_relics_unlocked_label",
+    "Relics Unlocked"
+  ],
+  [
+    "recap_share_trophy_btn",
+    "Share Trophy Card"
+  ],
+  [
+    "recap_next_walk_btn",
+    "Next Walk"
+  ],
+  [
+    "recap_journal_btn",
+    "Journal"
+  ],
+  [
+    "weekly_goals_title",
+    "Weekly Goals"
+  ],
+  [
+    "weekly_goals_subtitle_format",
+    "%1$d of %2$d completed this week"
+  ],
+  [
+    "weekly_goal_distance_title",
+    "Weekly Distance"
+  ],
+  [
+    "weekly_goal_stops_title",
+    "Stops Cleared"
+  ],
+  [
+    "weekly_goal_walks_title",
+    "Completed Walks"
+  ],
+  [
+    "weekly_goal_claimed",
+    "Claimed"
+  ],
+  [
+    "weekly_goal_claim_format",
+    "Claim +%1$d XP"
+  ],
+  [
+    "weekly_goal_claimed_banner_format",
+    "Weekly Goal Claimed! +%1$d XP"
+  ],
+  [
+    "settings_section_walking_title",
+    "Walking & Audio"
+  ],
+  [
+    "settings_section_walking_subtitle",
+    "%1$s • %2$s voice"
+  ],
+  [
+    "settings_section_ai_title",
+    "AI & Data"
+  ],
+  [
+    "settings_section_ai_subtitle",
+    "%1$d / %2$d daily credits used"
+  ],
+  [
+    "settings_section_support_title",
+    "Support & Account"
+  ],
+  [
+    "settings_section_support_subtitle",
+    "Tip jar, Guild Pass, and sign out"
+  ],
+  [
+    "vault_milestone_progress_format",
+    "Next milestone: %1$d / %2$d (%3$d%%)"
+  ],
+  [
+    "vault_milestone_max_format",
+    "Grand Curator achieved • %1$d collected"
+  ],
+  [
+    "vault_clear_filters_btn",
+    "Clear"
+  ],
+  [
+    "codex_member_distance_ready_text_format",
+    "%1$s away • Ready"
+  ],
+  [
+    "codex_quest_xp_dist_text_format",
+    "+%1$d XP • %2$s"
+  ],
+  [
+    "quota_stat_walk_text_val",
+    "%1$s (%2$d quests)"
+  ],
+  [
+    "map_cadence_remaining_text_format",
+    "%1$s remaining today"
+  ],
+  [
+    "journal_share_body_text_format",
+    "📜 SideQuest Journal — Completed Quest\\n⚔️ Quest: %1$s\\n📍 Location: %2$s\\n🗓️ Completed: %3$s\\n✨ Rewards: +%4$d XP • %5$s walked (%6$d/%7$d stops)\\n🧭 Waypoints: %8$s\\n📜 %9$s"
+  ],
+  [
+    "radar_hud_party_title",
+    "Party Radar • %1$d online • %2$d pings"
+  ],
+  [
+    "radar_ping_btn",
+    "Ping"
+  ],
+  [
+    "radar_cd_toggle_panel",
+    "Expand or collapse party radar"
+  ],
+  [
+    "radar_shared_pings_header",
+    "Shared Waypoint Pings"
+  ],
+  [
+    "radar_ping_sender_format",
+    "%1$s pinged %2$s"
+  ],
+  [
+    "radar_ping_broadcast_banner",
+    "Co-Op Party Waypoint Ping Broadcasted! +50 Shared XP"
+  ],
+  [
+    "map_arrival_chime_title",
+    "Waypoint Reached"
+  ],
+  [
+    "map_arrival_chime_announcement",
+    "You have arrived at %1$s. Your challenge is ready."
+  ],
+  [
+    "skill_check_quick_chip",
+    "Skill Check"
+  ],
+  [
+    "skill_check_dm_intro_format",
+    "A field challenge emerges at %1$s. Roll a d20 with your active gear and persona modifiers."
+  ],
+  [
+    "skill_check_dc_format",
+    "DC %1$d"
+  ],
+  [
+    "skill_check_mod_gear_format",
+    "Gear +%1$d"
+  ],
+  [
+    "skill_check_mod_persona_format",
+    "Persona +%1$d"
+  ],
+  [
+    "skill_check_mod_path_format",
+    "Path +%1$d"
+  ],
+  [
+    "skill_check_roll_d20_btn_format",
+    "Roll d20 (+%1$d)"
+  ],
+  [
+    "skill_check_equation_format",
+    "d20 (%1$d) + %2$d = %3$d vs DC %4$d"
+  ],
+  [
+    "skill_check_xp_badge_format",
+    "+%1$d XP"
+  ],
+  [
+    "skill_check_continue_story_btn",
+    "Ask DM What Happens Next"
+  ],
+  [
+    "skill_check_continue_prompt_format",
+    "I rolled %1$s (total %2$d) at %3$s! Narrate what happens next."
+  ],
+  [
+    "skill_check_reward_banner_format",
+    "%1$s (%2$d vs DC %3$d) • +%4$d XP"
+  ],
+  [
+    "skill_check_attr_perception",
+    "Perception"
+  ],
+  [
+    "skill_check_attr_arcana",
+    "Arcana"
+  ],
+  [
+    "skill_check_attr_lore",
+    "Lore"
+  ],
+  [
+    "skill_check_attr_bravado",
+    "Bravado"
+  ],
+  [
+    "skill_check_outcome_crit",
+    "CRITICAL SUCCESS"
+  ],
+  [
+    "skill_check_outcome_success",
+    "SUCCESS"
+  ],
+  [
+    "skill_check_outcome_close",
+    "CLOSE CALL"
+  ],
+  [
+    "skill_check_outcome_fail",
+    "SETBACK"
+  ],
+  [
+    "map_hud_hide_btn",
+    "Clean Map"
+  ],
+  [
+    "map_hud_hide_cd",
+    "Hide map HUD overlays"
+  ],
+  [
+    "map_hud_show_btn",
+    "Show HUD"
+  ],
+  [
+    "map_hud_show_cd",
+    "Show map HUD overlays"
+  ],
+  [
+    "trophy_share_monthly_caption_format",
+    "My %1$s SideQuest Monthly Recap: %2$s walked across %3$d quests (+%4$d XP)! #SideQuestRPG"
+  ],
+  [
+    "journal_tab_chronicles",
+    "Chronicles"
+  ],
+  [
+    "journal_tab_goals_stats",
+    "Goals & Stats"
+  ],
+  [
+    "journal_tab_saved_walks",
+    "Saved Walks"
+  ],
+  [
+    "journal_monthly_recap_kicker",
+    "MONTHLY TRAIL RECAP"
+  ],
+  [
+    "journal_monthly_recap_all_time_note",
+    "Showing all-time trail totals until your first walk this month"
+  ],
+  [
+    "journal_monthly_stat_walks",
+    "Walks"
+  ],
+  [
+    "journal_monthly_stat_distance",
+    "Distance"
+  ],
+  [
+    "journal_monthly_stat_xp",
+    "XP Earned"
+  ],
+  [
+    "journal_monthly_stat_stops",
+    "Stops"
+  ],
+  [
+    "journal_monthly_top_sector_format",
+    "Top Sector: %1$s"
+  ],
+  [
+    "journal_monthly_recap_share_btn",
+    "Share Monthly Trophy Card"
+  ],
+  [
+    "journal_saved_stops_format",
+    "%1$d stops"
+  ],
+  [
+    "journal_saved_replay_btn",
+    "Replay Walk"
+  ],
+  [
+    "journal_saved_delete_cd",
+    "Delete saved walk"
+  ],
+  [
+    "journal_saved_empty_title",
+    "No Saved Walks Yet"
+  ],
+  [
+    "journal_saved_empty_desc",
+    "Design a custom walk route with your favorite duration and theme, then save it here for one-tap replay anytime."
+  ],
+  [
+    "dm_skill_picker_toggle_cd",
+    "Choose skill check attribute"
+  ],
+  [
+    "dm_skill_picker_prompt",
+    "Pick an attribute to test (includes gear & persona bonuses):"
+  ],
+  [
+    "dm_skill_picker_auto",
+    "Auto"
+  ],
+  [
+    "hero_stats_kicker",
+    "HERO RPG STATS SHEET"
+  ],
+  [
+    "hero_stats_power_format",
+    "PWR %1$d"
+  ],
+  [
+    "hero_stats_xp_bonus_format",
+    "+%1$d%% XP"
+  ],
+  [
+    "hero_stats_next_rank_format",
+    "Next in %1$d lv"
+  ],
+  [
+    "forge_upgrade_title",
+    "Relic Upgrade Forge"
+  ],
+  [
+    "forge_upgrade_subtitle",
+    "Fuse any 2 satchel relics into a higher-rarity heirloom with boosted stats"
+  ],
+  [
+    "forge_upgrade_need_two",
+    "Collect at least 2 relics from walks or scans to unlock rarity fusion upgrades."
+  ],
+  [
+    "forge_select_pair_label",
+    "SELECT 2 RELICS TO FUSE:"
+  ],
+  [
+    "forge_preview_stats_format",
+    "%1$s • +%2$d Power • +%3$d XP"
+  ],
+  [
+    "forge_upgrade_action_format",
+    "Fuse & Upgrade to %1$s"
+  ],
+  [
+    "forge_upgrade_select_two_btn",
+    "Select 2 Relics to Fuse"
+  ],
+  [
+    "vm_forge_upgrade_success_format",
+    "Forged %1$s \\'%2$s\\' (+%3$d Power & +%4$d XP)!"
+  ],
+  [
+    "map_hero_stat_pill_cd",
+    "Open Hero RPG Stats and Codex Gear"
+  ],
+  [
+    "map_hero_stat_pill_format",
+    "PWR %1$d • %2$s"
+  ],
+  [
+    "rank_up_banner_title_format",
+    "RANK UP! %1$s"
+  ],
+  [
+    "level_up_banner_title_format",
+    "LEVEL UP! Level %1$d"
+  ],
+  [
+    "rank_up_banner_perk_format",
+    "Lv %1$d • %2$s"
+  ],
+  [
+    "rank_up_view_stats_btn",
+    "Stats"
+  ],
+  [
+    "daily_bounties_title",
+    "Daily Bounties"
+  ],
+  [
+    "daily_bounties_progress_format",
+    "%1$d / %2$d micro-quests cleared today"
+  ],
+  [
+    "daily_bounties_resets_format",
+    "%1$dh %2$dm left"
+  ],
+  [
+    "daily_bounties_streak_bonus_format",
+    "+%1$d%% Streak Bonus active (%2$d-day streak)"
+  ],
+  [
+    "daily_bounties_streak_tip",
+    "Walk 2+ days in a row to boost Daily Bounty XP up to +50%"
+  ],
+  [
+    "daily_bounties_all_clear_title",
+    "All-Clear Daily Chest"
+  ],
+  [
+    "daily_bounties_all_clear_desc_format",
+    "Clear all 3 daily bounties for +%1$d XP"
+  ],
+  [
+    "daily_bounty_walk_title_format",
+    "Walk %1$s today"
+  ],
+  [
+    "daily_bounty_stops_title_format",
+    "Clear %1$d quest stops"
+  ],
+  [
+    "daily_bounty_category_title_format",
+    "Visit a %1$s stop"
+  ],
+  [
+    "daily_bounty_skill_check_title",
+    "Roll 1 DM Skill Check"
+  ],
+  [
+    "daily_bounty_vision_scan_title",
+    "Scan 1 Landmark Clue"
+  ],
+  [
+    "daily_bounty_coop_ping_title",
+    "Share 1 Party Waypoint Ping"
+  ],
+  [
+    "daily_bounties_map_header_format",
+    "Daily Bounties (%1$d/%2$d)"
+  ],
+  [
+    "daily_bounties_claim_ready_badge_format",
+    "%1$d READY"
+  ],
+  [
+    "daily_bounties_expand_cd",
+    "Expand daily bounties"
+  ],
+  [
+    "daily_bounties_collapse_cd",
+    "Collapse daily bounties"
+  ],
+  [
+    "landmark_filter_all_format",
+    "All (%1$d)"
+  ],
+  [
+    "landmark_filter_category_format",
+    "%1$s (%2$d)"
+  ],
+  [
+    "daily_bounty_claimed_banner_format",
+    "Daily Bounty Claimed! +%1$d XP"
+  ],
+  [
+    "daily_bounty_all_clear_banner_format",
+    "All Daily Bounties Cleared! +%1$d Bonus XP"
+  ],
+  [
+    "pocket_walk_pace_unit_km",
+    "m/km"
+  ],
+  [
+    "pocket_walk_pace_unit_mi",
+    "m/mi"
+  ],
+  [
+    "pocket_walk_auto_cue_cd",
+    "Toggle automatic spoken turn cues"
+  ],
+  [
+    "pocket_walk_auto_cue_on",
+    "Cues"
+  ],
+  [
+    "pocket_walk_auto_cue_off",
+    "Muted"
+  ],
+  [
+    "pocket_walk_stop_and_name_format",
+    "Stop %1$d/%2$d • %3$s"
+  ],
+  [
+    "pocket_walk_eta_value_format",
+    "~%1$dm"
+  ],
+  [
+    "pocket_walk_metric_eta_label",
+    "ETA"
+  ],
+  [
+    "pocket_walk_metric_pace_label",
+    "PACE"
+  ],
+  [
+    "pocket_walk_metric_session_label",
+    "WALK"
+  ],
+  [
+    "pocket_walk_pace_stroll",
+    "Stroll"
+  ],
+  [
+    "pocket_walk_pace_steady",
+    "Steady"
+  ],
+  [
+    "pocket_walk_pace_brisk",
+    "Brisk"
+  ],
+  [
+    "pocket_walk_break_title",
+    "Time for a quick rest break?"
+  ],
+  [
+    "pocket_walk_break_desc_format",
+    "Nearby spot: %1$s (%2$s away)"
+  ],
+  [
+    "pocket_walk_break_keep_going",
+    "Keep going"
+  ],
+  [
+    "pocket_walk_break_detour_btn",
+    "Detour"
+  ],
+  [
+    "pocket_walk_nearby_rest_format",
+    "Nearby break stop: %1$s • %2$s"
+  ],
+  [
+    "pocket_walk_speak_cue_btn",
+    "Cue"
+  ],
+  [
+    "pocket_walk_cue_arrived",
+    "You have arrived!"
+  ],
+  [
+    "pocket_walk_cue_straight_format",
+    "Head straight • %1$s"
+  ],
+  [
+    "pocket_walk_cue_slight_right_format",
+    "Bear right • %1$s"
+  ],
+  [
+    "pocket_walk_cue_turn_right_format",
+    "Turn right • %1$s"
+  ],
+  [
+    "pocket_walk_cue_slight_left_format",
+    "Bear left • %1$s"
+  ],
+  [
+    "pocket_walk_cue_turn_left_format",
+    "Turn left • %1$s"
+  ],
+  [
+    "pocket_walk_cue_uturn_format",
+    "Turn around • %1$s"
+  ],
+  [
+    "pocket_walk_spoken_arrived_format",
+    "You have arrived at %1$s."
+  ],
+  [
+    "pocket_walk_spoken_full_format",
+    "%1$s toward %2$s. Estimated time %3$d minutes."
+  ],
+  [
+    "hub_tab_territory",
+    "Territory"
+  ],
+  [
+    "district_default_name",
+    "Local Sector"
+  ],
+  [
+    "district_map_badge_cd_format",
+    "Open %1$s District Mastery (%2$d%% explored)"
+  ],
+  [
+    "district_map_badge_format",
+    "%1$s • %2$d%%"
+  ],
+  [
+    "district_all_header",
+    "Discovered Districts"
+  ],
+  [
+    "district_all_count_format",
+    "%1$d total"
+  ],
+  [
+    "district_explored_label",
+    "mapped"
+  ],
+  [
+    "district_active_label",
+    "ACTIVE DISTRICT"
+  ],
+  [
+    "district_perk_xp_format",
+    "+%1$d%% XP"
+  ],
+  [
+    "district_milestone_to_next_format",
+    "%1$d%% to %2$s"
+  ],
+  [
+    "district_milestone_max_reached",
+    "District Champion mastered!"
+  ],
+  [
+    "district_stat_stops",
+    "Stops"
+  ],
+  [
+    "district_stat_relics",
+    "Relics"
+  ],
+  [
+    "district_stat_distance",
+    "Walked"
+  ],
+  [
+    "district_summary_discovered_format",
+    "%1$d districts mapped"
+  ],
+  [
+    "district_summary_champions_format",
+    "%1$d Champion"
+  ],
+  [
+    "district_ladder_title",
+    "District Rank Perks"
+  ],
+  [
+    "district_row_meta_format",
+    "%1$s • %2$d stops • %3$s"
+  ],
+  [
+    "district_rank_outsider",
+    "Outsider"
+  ],
+  [
+    "district_rank_visitor",
+    "Visitor"
+  ],
+  [
+    "district_rank_scout",
+    "Scout"
+  ],
+  [
+    "district_rank_warden",
+    "Warden"
+  ],
+  [
+    "district_rank_champion",
+    "Champion"
+  ],
+  [
+    "dm_tone_section_label",
+    "DM Story Tone"
+  ],
+  [
+    "dm_tone_cozy",
+    "Cozy"
+  ],
+  [
+    "dm_tone_mysterious",
+    "Mysterious"
+  ],
+  [
+    "dm_tone_epic",
+    "Epic"
+  ],
+  [
+    "dm_tone_witty",
+    "Witty"
+  ],
+  [
+    "dm_tone_preview_cd_format",
+    "Play voice sample for %1$s tone"
+  ],
+  [
+    "dm_tone_sample_cozy",
+    "Warm morning air and quiet cobblestones ahead—let us enjoy this corner together."
+  ],
+  [
+    "dm_tone_sample_mysterious",
+    "Hush now... that carved stone ahead hides a secret most walkers pass without a glance."
+  ],
+  [
+    "dm_tone_sample_epic",
+    "Lift your lantern high, adventurer—a legendary landmark rises just ahead on your path!"
+  ],
+  [
+    "dm_tone_sample_witty",
+    "Try not to look suspiciously heroic while staring at that plaque, alright?"
+  ],
+  [
+    "dm_length_section_label",
+    "Narration Length"
+  ],
+  [
+    "dm_length_concise",
+    "Concise"
+  ],
+  [
+    "dm_length_standard",
+    "Standard"
+  ],
+  [
+    "dm_length_rich",
+    "Rich"
+  ],
+  [
+    "support_paypal_link_format",
+    "PayPal: %1$s"
+  ],
+  [
+    "support_kofi_link_format",
+    "Ko-fi: %1$s"
+  ],
+  [
+    "badge_cat_exploration",
+    "Exploration"
+  ],
+  [
+    "badge_cat_landmark",
+    "Landmark"
+  ],
+  [
+    "badge_cat_heritage",
+    "Heritage"
+  ],
+  [
+    "badge_cat_vision",
+    "Vision Scan"
+  ],
+  [
+    "badge_cat_supporter",
+    "Supporter"
+  ],
+  [
+    "badge_cat_forge",
+    "Forge"
+  ],
+  [
+    "journal_default_explorer",
+    "SideQuest Explorer"
+  ]
+]
