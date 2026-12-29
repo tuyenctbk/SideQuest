@@ -1309,6 +1309,28 @@ class ExampleUnitTest {
         assertTrue(richWitty.contains("Lorekeeper"))
         assertTrue(richWitty.contains("450 XP"))
     }
+
+    @Test
+    fun weeklyGoalsIsoWeekYearBoundaryAndDailyBountySeedSafety() {
+        val cal = java.util.Calendar.getInstance().apply {
+            clear()
+            set(2024, java.util.Calendar.DECEMBER, 30, 12, 0, 0)
+        }
+        assertEquals("2025-W01", com.example.model.WeeklyGoalsEngine.currentWeekKey(cal.timeInMillis))
+
+        cal.apply {
+            clear()
+            set(2023, java.util.Calendar.JANUARY, 1, 12, 0, 0)
+        }
+        assertEquals("2022-W52", com.example.model.WeeklyGoalsEngine.currentWeekKey(cal.timeInMillis))
+
+        // Verify DailyBountiesEngine never throws even on keys with negative/edge hashCodes
+        val keys = listOf("2026-12-30", "polygenelubricants", "0000-01-01", "")
+        keys.forEach { key ->
+            val challenges = com.example.model.DailyBountiesEngine.generateDailyChallenges(key)
+            assertEquals(3, challenges.size)
+        }
+    }
 }
 
 

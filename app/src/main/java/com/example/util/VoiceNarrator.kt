@@ -19,7 +19,8 @@ class VoiceNarrator(context: Context) : TextToSpeech.OnInitListener {
     private data class PendingSpeech(
         val text: String,
         val style: CharacterStyle,
-        val title: String
+        val title: String,
+        val toneOverride: DmStoryTone? = null
     )
 
     private var pendingSpeech: PendingSpeech? = null
@@ -78,7 +79,7 @@ class VoiceNarrator(context: Context) : TextToSpeech.OnInitListener {
             val queued = pendingSpeech
             if (isReady && queued != null) {
                 pendingSpeech = null
-                speak(queued.text, queued.style, queued.title)
+                speak(queued.text, queued.style, queued.title, queued.toneOverride)
             }
         }
     }
@@ -114,7 +115,7 @@ class VoiceNarrator(context: Context) : TextToSpeech.OnInitListener {
         val tone = toneOverride ?: _storyTone.value
         _currentTitle.value = title
         if (!isReady) {
-            pendingSpeech = PendingSpeech(cleanText, style, title)
+            pendingSpeech = PendingSpeech(cleanText, style, title, toneOverride)
             return
         }
         try {

@@ -8,6 +8,7 @@
 *.apk
 *.ap_
 *.aab
+*.apks
 *.dex
 *.dm
 *.flat
@@ -29,9 +30,12 @@
 # 2. Build Directories & Gradle Cache
 # ------------------------------------------------------------------------------
 .gradle/
+.kotlin/
 build/
 */build/
 app/build/
+app/release/
+app/debug/
 bin/
 out/
 captures/
@@ -49,6 +53,8 @@ CMakeCache.txt
 local.properties
 /local.properties
 secrets.properties
+keystore.properties
+signing.properties
 
 # Environment variable files (preserve templates)
 .env
@@ -60,6 +66,12 @@ secrets.properties
 *.jks
 *.keystore
 *.p12
+*.p8
+*.pfx
+*.cer
+*.crt
+*.der
+*.gpg
 *.key
 *.pem
 debug.keystore
@@ -127,3 +139,13 @@ __pycache__/
 .venv/
 venv/
 env/
+
+# ------------------------------------------------------------------------------
+# 9. Firebase CLI & Emulator Artifacts
+# ------------------------------------------------------------------------------
+.firebase/
+firebase-debug.log*
+firestore-debug.log*
+ui-debug.log*
+auth-debug.log*
+pubsub-debug.log*

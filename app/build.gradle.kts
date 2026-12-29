@@ -35,19 +35,16 @@ android {
           FileInputStream(propFile).use { load(it) }
         }
       }
-      val storeFileName = localProps.getProperty("RELEASE_STORE_FILE")
-        ?: System.getenv("KEYSTORE_PATH")
+      val releaseStoreFile = localProps.getProperty("RELEASE_STORE_FILE")?.takeIf { it.isNotBlank() }
+        ?: System.getenv("KEYSTORE_PATH")?.takeIf { it.isNotBlank() }
         ?: "common_release_key.jks"
-      storeFile = rootProject.file(storeFileName)
-      storePassword = localProps.getProperty("RELEASE_STORE_PASSWORD")
-        ?: System.getenv("STORE_PASSWORD")
-        ?: "dpadhero123"
-      keyAlias = localProps.getProperty("RELEASE_KEY_ALIAS")
-        ?: System.getenv("KEY_ALIAS")
-        ?: "dpad_hero_alias"
-      keyPassword = localProps.getProperty("RELEASE_KEY_PASSWORD")
-        ?: System.getenv("KEY_PASSWORD")
-        ?: "dpadhero123"
+      storeFile = rootProject.file(releaseStoreFile)
+      storePassword = localProps.getProperty("RELEASE_STORE_PASSWORD")?.takeIf { it.isNotBlank() }
+        ?: System.getenv("STORE_PASSWORD")?.takeIf { it.isNotBlank() }
+      keyAlias = localProps.getProperty("RELEASE_KEY_ALIAS")?.takeIf { it.isNotBlank() }
+        ?: System.getenv("KEY_ALIAS")?.takeIf { it.isNotBlank() }
+      keyPassword = localProps.getProperty("RELEASE_KEY_PASSWORD")?.takeIf { it.isNotBlank() }
+        ?: System.getenv("KEY_PASSWORD")?.takeIf { it.isNotBlank() }
     }
     create("debugConfig") {
       storeFile = file("${rootDir}/debug.keystore")

@@ -62,7 +62,7 @@ object WeeklyGoalsEngine {
         cal.firstDayOfWeek = Calendar.MONDAY
         cal.minimalDaysInFirstWeek = 4
         cal.timeInMillis = epochMs
-        val year = cal.get(Calendar.YEAR)
+        val year = if (cal.isWeekDateSupported) cal.weekYear else cal.get(Calendar.YEAR)
         val week = cal.get(Calendar.WEEK_OF_YEAR)
         return "$year-W${week.toString().padStart(2, '0')}"
     }

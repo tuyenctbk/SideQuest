@@ -357,7 +357,14 @@ class LiveNavigationTracker(
         if (accel != null && magnet != null) {
             val r1 = manager.registerListener(this, accel, SensorManager.SENSOR_DELAY_UI)
             val r2 = manager.registerListener(this, magnet, SensorManager.SENSOR_DELAY_UI)
-            isSensorsRegistered = r1 && r2
+            if (r1 && r2) {
+                isSensorsRegistered = true
+            } else {
+                if (r1 || r2) {
+                    manager.unregisterListener(this)
+                }
+                isSensorsRegistered = false
+            }
             _state.value = _state.value.copy(isCompassAvailable = isSensorsRegistered)
         } else {
             _state.value = _state.value.copy(isCompassAvailable = false)

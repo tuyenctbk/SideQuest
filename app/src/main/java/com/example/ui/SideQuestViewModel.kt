@@ -672,6 +672,15 @@ class SideQuestViewModel(
         )
         _dailyBountiesState.value = updatedDaily
         dailyBountiesStore.save(updatedDaily)
+        viewModelScope.launch {
+            try {
+                persistAwardProgress(xpDelta = 50L, landmarksDelta = 0L, questsCompletedDelta = 0L)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.w(TAG, "Failed awarding party ping XP", e)
+            }
+        }
         _rewardBanner.value = getStr(
             R.string.radar_ping_broadcast_banner,
             "Co-Op Party Waypoint Ping Broadcasted! +50 Shared XP"
@@ -2058,7 +2067,10 @@ class SideQuestViewModel(
         fuseInventoryRelics(pair.first.id, pair.second.id)
     }
 
+    private var isForgingRelic = false
+
     fun fuseInventoryRelics(firstItemId: String, secondItemId: String) {
+        if (isForgingRelic) return
         val currentItems = inventoryState.value
         val first = currentItems.firstOrNull { it.id == firstItemId }
         val second = currentItems.firstOrNull { it.id == secondItemId && it.id != firstItemId }
@@ -2071,6 +2083,7 @@ class SideQuestViewModel(
         val preview = HeroStatsAndForgeEngine.previewFusion(first, second, style)
         val loreDesc = "Forged in the Relic Upgrade Bench by fusing '${first.name}' (${first.rarity}) and '${second.name}' (${second.rarity}) into a ${preview.resultRarity} heirloom."
 
+        isForgingRelic = true
         viewModelScope.launch {
             try {
                 // Unequip any existing item in the target slot if not one of the consumed items
@@ -2132,6 +2145,8 @@ class SideQuestViewModel(
             } catch (e: Exception) {
                 Log.e(TAG, "Failed forging upgraded relic", e)
                 _aiErrorBanner.value = e.localizedMessage ?: getStr(R.string.vm_forge_failed, "Failed to forge relic.")
+            } finally {
+                isForgingRelic = false
             }
         }
     }

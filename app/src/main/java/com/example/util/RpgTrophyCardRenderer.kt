@@ -1,5 +1,7 @@
 package com.example.util
 
+import android.app.Activity
+import android.content.ClipData
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
@@ -811,6 +813,10 @@ object RpgTrophyCardRenderer {
             FileOutputStream(outFile).use { fos ->
                 bitmap.compress(Bitmap.CompressFormat.PNG, 95, fos)
             }
+            dir.listFiles()
+                ?.sortedByDescending { it.lastModified() }
+                ?.drop(10)
+                ?.forEach { it.delete() }
             val uri = FileProvider.getUriForFile(
                 context,
                 "${context.packageName}.fileprovider",
@@ -820,9 +826,15 @@ object RpgTrophyCardRenderer {
                 type = "image/png"
                 putExtra(Intent.EXTRA_STREAM, uri)
                 putExtra(Intent.EXTRA_TEXT, shareCaption)
+                clipData = ClipData.newRawUri("", uri)
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }
-            context.startActivity(Intent.createChooser(intent, chooserTitle))
+            val chooser = Intent.createChooser(intent, chooserTitle).apply {
+                if (context !is Activity) {
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                }
+            }
+            context.startActivity(chooser)
             true
         } catch (e: Exception) {
             Log.w(TAG, "Image share failed, falling back to text share", e)
@@ -831,7 +843,12 @@ object RpgTrophyCardRenderer {
                     type = "text/plain"
                     putExtra(Intent.EXTRA_TEXT, shareCaption)
                 }
-                context.startActivity(Intent.createChooser(fallback, chooserTitle))
+                val fallbackChooser = Intent.createChooser(fallback, chooserTitle).apply {
+                    if (context !is Activity) {
+                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    }
+                }
+                context.startActivity(fallbackChooser)
             } catch (_: Exception) {
             }
             false

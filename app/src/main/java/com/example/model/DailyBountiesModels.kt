@@ -4,7 +4,6 @@ import android.content.Context
 import android.content.SharedPreferences
 import java.util.Calendar
 import java.util.Locale
-import kotlin.math.abs
 
 enum class DailyBountyKind(val id: String) {
     WALK_DISTANCE("WALK_DISTANCE"),
@@ -96,7 +95,7 @@ object DailyBountiesEngine {
     }
 
     fun generateDailyChallenges(dayKey: String): List<DailyBountyChallenge> {
-        val seed = abs(dayKey.hashCode())
+        val seed = dayKey.hashCode() and 0x7fffffff
 
         val distanceTargets = listOf(800, 1200, 1500)
         val distanceTarget = distanceTargets[seed % distanceTargets.size]

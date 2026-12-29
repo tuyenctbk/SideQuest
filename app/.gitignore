@@ -1,5 +1,7 @@
 # Module build directory
 /build/
+/release/
+/debug/
 
 # Native intermediate build directories (CMake / NDK)
 /.cxx/
@@ -9,6 +11,12 @@
 *.apk
 *.ap_
 *.aab
+*.apks
+*.idsig
 *.dex
 *.dm
 *.flat
+
+# Local signing keystores
+*.jks
+*.keystore
