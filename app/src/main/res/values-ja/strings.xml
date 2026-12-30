@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">SideQuest</string>
-    <string name="app_tagline">現実世界を冒険する音声RPG＆散策ガイド</string>
     <string name="sign_in_with_google">Googleでログイン</string>
     <string name="sign_in_as_guest">ゲスト探索者として続ける</string>
     <string name="auth_subtitle">日常の散歩が、実在する公園や歴史的記念碑、名所と連動したAI音声RPGに変わります。</string>
@@ -13,7 +12,6 @@
     <string name="auth_feature_2_desc">歴史の伝承を臨場感ある音声で語り、あなたの行動にリアルタイムに応答します。</string>
     <string name="auth_feature_3_title">Cloud Firestore記録＆インベントリ</string>
     <string name="auth_feature_3_desc">RPGレリックを収集し、バッジを解除して、歩いた冒険の記録を残せます。</string>
-    <string name="sign_out">ログアウト</string>
     <string name="tab_map_quest">ワールドマップ</string>
     <string name="tab_dungeon_master">ダンジョンマスター</string>
     <string name="tab_codex_loot">ギルド宝典</string>
@@ -21,90 +19,17 @@
     <string name="tab_settings">設定</string>
     <string name="action_close">閉じる</string>
     <string name="action_dismiss">閉じる</string>
-    <string name="action_back">戻る</string>
     <string name="action_next">次へ</string>
     <string name="action_finish">完了して探索開始</string>
-    <string name="action_cancel">キャンセル</string>
-    <string name="action_confirm">確認</string>
-    <string name="action_save">保存</string>
-    <string name="action_delete">削除</string>
-    <string name="action_copy">コピー</string>
-    <string name="action_share">共有</string>
-    <string name="action_search">検索</string>
-    <string name="action_scan">スキャン</string>
-    <string name="action_clear">クリア</string>
-    <string name="action_filter">フィルター</string>
-    <string name="action_retry">再試行</string>
-    <string name="action_skip">スキップ</string>
-    <string name="scan_gps_button">現在地GPSをスキャン</string>
-    <string name="generate_ai_quest">新規AIクエスト</string>
-    <string name="open_google_maps">Googleマップでルートを歩く</string>
-    <string name="search_place_hint">都市やランドマークを検索（例：京都、上野恩賜公園）...</string>
-    <string name="select_preset_region">地域を選択</string>
-    <string name="pocket_walk_mode_on">ハンズフリー・ポケットDM有効</string>
-    <string name="pocket_walk_mode_off">ポケットDM一時停止中</string>
-    <string name="pocket_walk_start">ポケットDM開始</string>
-    <string name="pocket_walk_stop">ポケットDM停止</string>
-    <string name="daily_walk_goal">毎日のウォーキング歩調</string>
-    <string name="daily_step_boost">250m歩行を記録</string>
     <string name="style_cyberpunk_title">サイバーパックスカウト</string>
     <string name="style_victorian_title">ヴィクトリア朝の歴史家</string>
     <string name="style_arcane_title">秘術の地図職人</string>
     <string name="style_noir_title">ノワール探偵</string>
-    <string name="dm_chat_title">ダンジョンマスター音声通信</string>
-    <string name="dm_input_placeholder">周辺の記念碑について質問するか、行動を宣言してください...</string>
-    <string name="dm_voice_log_button">音声フィールドノート</string>
-    <string name="dm_send_message">行動を送信</string>
-    <string name="dm_riddle_duel">謎解きデュエル</string>
-    <string name="dm_fact_check">歴史ファクトチェック資料</string>
-    <string name="dm_listening">探索者の声を聴いています...</string>
     <string name="journal_title">クエスト記録</string>
     <string name="journal_subtitle">Cloud Firestoreウォーキング年代記</string>
-    <string name="journal_filter_completed">完了のみ</string>
-    <string name="journal_filter_all">すべてのクエスト</string>
-    <string name="journal_empty_title">記録されたクエストはまだありません</string>
-    <string name="journal_empty_desc">実在のスポットまで歩いてクエストを達成し、歴史の記録を残しましょう。</string>
     <string name="journal_completed_badge">達成完了</string>
-    <string name="journal_active_badge">進行中</string>
     <string name="journal_log_manual_btn">達成クエストを手動記録</string>
-    <string name="codex_title">ギルド宝典＆インベントリ</string>
-    <string name="codex_tab_all">すべての保管庫</string>
-    <string name="codex_tab_artifacts">発見した遺物</string>
-    <string name="codex_tab_badges">獲得バッジ</string>
-    <string name="codex_tab_inventory">装備品</string>
-    <string name="codex_empty_artifacts">遺物はまだありません。ウェイポイントを歩いて探検しましょう。</string>
-    <string name="codex_empty_badges">まだバッジを獲得していません。歩行目標を達成して紋章を集めましょう。</string>
-    <string name="codex_alchemy_forge">遺物錬金フォージ</string>
-    <string name="codex_relic_art_studio">AI遺物アート工房</string>
-    <string name="settings_title">設定と環境設定</string>
-    <string name="support_dev_title">開発を支援する</string>
-    <string name="support_dev_desc">広告なし・プライバシー優先・完全独立の開発を支援してください。</string>
-    <string name="support_paypal_btn">PayPalで支援</string>
-    <string name="support_kofi_btn">Ko-fiで支援</string>
-    <string name="support_qr_btn">QRコードを表示</string>
-    <string name="support_google_play_title">Google Playプレミアム</string>
-    <string name="support_google_play_upcoming">アプリ内課金は近日公開予定</string>
     <string name="supporter_active_badge">アクティブサポーター</string>
-    <string name="onboarding_step_1_title">現実世界の戦術レーダー</string>
-    <string name="onboarding_step_1_desc">近所の日常散歩が、実在のランドマークと連動したRPGアドベンチャーに。</string>
-    <string name="onboarding_step_2_title">語り手ペルソナを選択</string>
-    <string name="onboarding_step_2_desc">お好みの物語スタイルを選び、ナレーターの音声をプレビューできます。</string>
-    <string name="onboarding_step_3_title">マルチモーダルAI＆完全安全設計</string>
-    <string name="onboarding_step_3_desc">Gemini Visionで記念碑を撮影・検証できます。</string>
-    <string name="onboarding_step_4_title">Cloud Firestore年代記</string>
-    <string name="onboarding_step_4_desc">達成したクエストと収集した遺物を安全にクラウド同期します。</string>
-    <string name="prompt_rate_title">SideQuestをお楽しみいただけていますか？</string>
-    <string name="prompt_rate_desc">複数のランドマークを達成しました！Google Playでの評価は開発の大きな励みになります。</string>
-    <string name="prompt_rate_action">Google Playで評価 (+100 XP)</string>
-    <string name="prompt_rate_later">後で（21日後）</string>
-    <string name="prompt_share_title">仲間の探索者を募集する</string>
-    <string name="prompt_share_desc">散歩と冒険の楽しさを友人に共有して、ギルドボーナスXPを獲得しましょう。</string>
-    <string name="prompt_share_action">アプリを共有 (+75 XP)</string>
-    <string name="prompt_share_later">今はしない（14日後）</string>
-    <string name="prompt_update_title">アップデートが利用可能です</string>
-    <string name="prompt_update_desc">マップとオフライン性能が向上した新しいSideQuestが配信されています。</string>
-    <string name="prompt_update_action">今すぐ更新</string>
-    <string name="prompt_update_later">後で（7日後）</string>
     <string name="nav_map">マップ</string>
     <string name="nav_dungeon">ダンジョン</string>
     <string name="nav_dm">DM</string>
@@ -112,9 +37,6 @@
     <string name="nav_codex">図鑑</string>
     <string name="nav_settings">設定</string>
     <string name="choose_character_archetype">キャラクタータイプを選択</string>
-    <string name="pocket_dm_label">ポケットDM</string>
-    <string name="auto_voice_label">自動音声</string>
-    <string name="muted_label">消音</string>
     <string name="use_live_gps">現在地GPSを使用</string>
     <string name="cache_offline_pack">オフライン保存</string>
     <string name="offline_pack_ready">オフライン: 準備完了</string>
@@ -133,16 +55,13 @@
     <string name="partner_venue_label">店舗・カフェ名</string>
     <string name="partner_venue_placeholder">例：街角ロースター＆ブックス</string>
     <string name="partner_offer_label">探索者特典</string>
-    <string name="partner_offer_placeholder">例：スペシャルティコーヒー20%OFF</string>
+    <string name="partner_offer_placeholder" formatted="false">例：スペシャルティコーヒー20%OFF</string>
     <string name="pin_sponsored_stop_btn">スポンサー拠点をピン留め (+クーポン)</string>
     <string name="invite_explorer_title">仲間の探索者を招待 (+250 XP)</string>
     <string name="invite_explorer_desc">招待コードを共有して7日間のギルドパス体験を贈ろう。</string>
     <string name="invite_action_btn">招待</string>
     <string name="dm_fact_check_chip">史実チェック (+110 XP)</string>
     <string name="dm_riddle_duel_chip">謎解き決闘 (+175 XP)</string>
-    <string name="dm_voice_log_chip">音声ログ (+140 XP)</string>
-    <string name="dm_voice_field_placeholder">建築の細部や碑文、気づきを記録...</string>
-    <string name="catalog_note_placeholder">フィールド観察メモを入力...</string>
     <string name="splash_subtitle">SOLOPRONO • 現実世界オーディオRPG</string>
     <string name="splash_tap_to_enter">画面をタップしてすぐ開始</string>
     <string name="session_quota_format">📊 セッション上限: キャッシュ節約 %1$d回 • 無料Flash %2$d回 • 有料画像 %3$d回</string>
@@ -150,7 +69,6 @@
 • オフライン地域の物語と音声パックを事前保存
 • 毎日の連続歩行シールド＆遺物鍛造ブースト</string>
     <string name="live_audio_narration_format">ライブ音声ナレーション • %1$s</string>
-    <string name="anchored_at_format">現在地アンカー: %1$s</string>
     <string name="local_sector">ローカルエリア</string>
     <string name="live_voice_transcriber_title">ライブ音声フィールドログ文字起こし (GEMINI AI)</string>
     <string name="spoken_field_obs_label">音声入力された現地観察メモ</string>
@@ -183,7 +101,6 @@
     <string name="journal_local_sector">ローカル探索セクター</string>
     <string name="journal_date_completed_label">完了日</string>
     <string name="journal_started_on_label">開始日</string>
-    <string name="journal_distance_stops_format">%1$dm • %2$d/%3$d 地点</string>
     <string name="journal_waypoints_format">経由地: %1$s</string>
     <string name="journal_narrate_btn">読み上げ</string>
     <string name="journal_mark_complete_btn">完了にする</string>
@@ -191,21 +108,15 @@
     <string name="step_boost_btn">+250m ブースト (+50 XP)</string>
     <string name="world_atmosphere_format">世界の天候: %1$s</string>
     <string name="shift_weather_btn">天候変更 ↻</string>
-    <string name="stops_progress_format">%1$d / %2$d 地点</string>
-    <string name="walk_stats_format">🚶 %1$dm • 約%2$d分 • 🔥 %3$d kcal</string>
-    <string name="guild_pass_badge">1.5倍パス</string>
     <string name="pinpointing_landmarks_desc">公園・史跡・カフェを特定しGemini DMに相談中...</string>
     <string name="official_trails_header">公式観光＆文化遺産トレイル (1.5X XP)</string>
     <string name="daily_bounties_header">デイリーギルド賞金首＆地域特典</string>
     <string name="tavern_vouchers_header">酒場休憩クーポン (地域カフェ・博物館特典)</string>
     <string name="trail_duration_format">%1$d分</string>
     <string name="launch_trail_btn">開始 →</string>
-    <string name="tap_waypoint_hint">マップ上のピンをタップしてください</string>
-    <string name="audio_lore_btn_format">%1$s 音声ロア</string>
     <string name="real_landmark_intel">実在ランドマーク情報</string>
     <string name="gemini_vision_scanner">GEMINI VISION 遺物スキャナー</string>
     <string name="vision_reward_badge">+175 XP &amp; エピック遺物</string>
-    <string name="vision_scanner_desc">%1$sの銘板や外観にカメラを向けると、%2$sがGemini Visionで鑑定します。</string>
     <string name="vision_analyzing_desc">GeminiマルチモーダルVisionが碑文を解析し遺物を生成中...</string>
     <string name="vision_camera_btn">カメラ</string>
     <string name="vision_photo_btn">写真</string>
@@ -213,7 +124,6 @@
     <string name="vision_verified_format">VISION認証完了 • +%1$d XP</string>
     <string name="dismiss_btn">閉じる</string>
     <string name="minted_relic_format">エピック遺物生成: %1$s</string>
-    <string name="choose_landmark_action_format">この場所でのアクションを選択 (+%1$d XP &amp; \'%2$s\')</string>
     <string name="google_maps_btn">Googleマップ</string>
     <string name="ask_dm_lore_btn">DMに聞く</string>
     <string name="onboarding_step_of_4">ステップ %1$d / 4</string>
@@ -254,10 +164,6 @@
     <string name="lifecycle_share_btn">共有</string>
     <string name="lifecycle_update_btn">更新</string>
     <string name="lifecycle_tracked_events_format">記録イベント (%1$d)</string>
-    <string name="codex_tab_artifacts_badges_format">遺物＆バッジ (%1$d)</string>
-    <string name="codex_tab_satchel_forge_format">バッグ＆鍛冶 (%1$d)</string>
-    <string name="codex_tab_quests_studio_format">クエスト＆工房 (%1$d)</string>
-    <string name="codex_tab_party_rank">パーティ＆順位</string>
     <string name="codex_open_full_journal_btn">完全なクエスト日誌を開く</string>
     <string name="codex_creator_studio_eyebrow">クリエイター・クエスト作成工房</string>
     <string name="codex_creator_studio_title">地域の散歩トレイルを作成・公開 (+200 XP)</string>
@@ -275,15 +181,12 @@
     <string name="codex_select_party_role">パーティ役割を選択</string>
     <string name="codex_role_perk_format">役割特典: %1$s</string>
     <string name="codex_clue_specialty_format">得意な手がかり: %1$s</string>
-    <string name="codex_member_distance_ready_format">あと%1$dm • 準備完了</string>
     <string name="codex_leaderboard_eyebrow">地域ランキング</string>
     <string name="codex_leaderboard_title_format">%1$s の週間トップ探検者</string>
     <string name="codex_leaderboard_stats_format">%1$s • %2$d 名所</string>
     <string name="codex_xp_score_format">%1$d XP</string>
-    <string name="codex_resonance_bonus_format">+%1$d 共鳴</string>
     <string name="codex_landmark_prefix_format">名所: %1$s</string>
     <string name="codex_quest_status_stops_format">%1$s • %2$d/%3$d 地点</string>
-    <string name="codex_quest_xp_dist_format">+%1$d XP • %2$dm</string>
     <string name="vault_filter_all_format">すべて (%1$d)</string>
     <string name="vault_filter_artifacts_format">発見遺物 (%1$d)</string>
     <string name="vault_filter_badges_format">バッジ (%1$d)</string>
@@ -336,7 +239,7 @@
     <string name="support_us_eyebrow">支援する</string>
     <string name="support_indie_title">個人開発を支援</string>
     <string name="support_static_badge">静的表示 • ポップアップなし</string>
-    <string name="support_adfree_desc">SideQuestは100%広告なし・プライバシー重視です。PayPalまたはKo-fiで開発を支援できます。</string>
+    <string name="support_adfree_desc" formatted="false">SideQuestは100%広告なし・プライバシー重視です。PayPalまたはKo-fiで開発を支援できます。</string>
     <string name="support_custom_amount_label">カスタム金額 (USD) — 任意 (選択中: $%1$s USD)</string>
     <string name="support_copy_btn">コピー</string>
     <string name="support_scan_qr_format">PayPalまたは銀行アプリでスキャン ($%1$s USD)</string>
@@ -360,22 +263,9 @@
     <string name="sign_out_adventurer_btn">冒険者アカウントからログアウト</string>
     <string name="support_banner_desc">設定 → 開発を支援 からPayPal / Ko-fiをご利用いただけます。</string>
     <string name="open_btn">開く</string>
-
-    <!-- Free-Tier Handling, Fallback Architecture & Quota Recovery Strings -->
     <string name="quota_soft_nudge_format">本日の標準AI利用枠の%1$d%%を使用しました（残り%2$d回 • %3$s後にリセット）</string>
-    <string name="quota_switch_to_eco_lite">Eco Liteモードに切り替え</string>
     <string name="quota_eco_lite_active_pill">⚡ Eco Liteモード有効（利用枠3倍〜5倍節約）</string>
-    <string name="quota_recovery_title">スマート利用枠リカバリー</string>
-    <string name="quota_recovery_subtitle">セルフサービスのリカバリーオプションで探索を続けましょう</string>
-    <string name="quota_suggestion_grace_title">1日1回の猶予クレジットを受け取る（+3無料クレジット）</string>
     <string name="quota_suggestion_grace_desc">探索の途中ですか？1日1回、+3無料猶予クレジットを受け取って今の作業を完了できます。</string>
-    <string name="quota_suggestion_grace_btn">+3無料猶予クレジットを受け取る</string>
-    <string name="quota_suggestion_eco_title">Eco Lite AIで再試行（高速＆利用枠節約）</string>
-    <string name="quota_suggestion_eco_desc">Eco Lite AIでこのリクエストを実行します。より軽量で高速なモデル階層により無料枠が長持ちします。</string>
-    <string name="quota_suggestion_eco_btn">Eco Lite AIを有効化</string>
-    <string name="quota_suggestion_local_title">消費ゼロのローカル代替手段を使う</string>
-    <string name="quota_suggestion_local_desc">進行状況を失いません！端末内の決定論的生成、オナープレッジ歩行認証、ローカルCanvasエンブレムをクラウド消費0で利用できます。</string>
-    <string name="quota_suggestion_local_btn">消費ゼロの代替手段を使う</string>
     <string name="quota_suggestion_wait_format">無料利用枠は%1$s後（午前0時）に自動リセットされます。</string>
     <string name="quota_value_receipt_eyebrow">本日のAIバリューレポート</string>
     <string name="quota_value_receipt_title">探索者バリューサマリー</string>
@@ -386,22 +276,16 @@
     <string name="quota_pro_desc">1日あたりの上限10倍、優先スタンダードモデル、無制限のクラウド日誌履歴。</string>
     <string name="quota_byok_title">カスタムGemini APIキー（BYOK）</string>
     <string name="quota_byok_desc">開発者やパワーユーザー向け：AI Studio Secretsに独自のキーを設定して直接利用できます。</string>
-
-    <!-- Authentication & Account -->
     <string name="auth_error_missing_config">Googleサインイン設定が見つかりません。</string>
     <string name="auth_error_client_id_unconfigured">GoogleサインインのクライアントIDがまだ設定されていません。</string>
     <string name="auth_error_unexpected_credential">予期しない認証情報タイプを受信しました。</string>
     <string name="auth_error_signin_failed">Googleサインインに失敗しました。</string>
     <string name="auth_hero_banner_cd">SideQuest RPGマップ ヒーローバナー</string>
     <string name="guest_explorer_name">ゲスト探索者</string>
-
-    <!-- Splash Screen -->
     <string name="splash_stage_1">GPSコンパスと現実世界のレイラインを同調中...</string>
     <string name="splash_stage_2">OpenStreetMapの公園・銘板・カフェを同期中...</string>
     <string name="splash_stage_3">Geminiオーディオ・ダンジョンマスターを起動中...</string>
     <string name="splash_compass_cd">SideQuestコンパスエンブレム</string>
-
-    <!-- Main Chrome & Navigation -->
     <string name="header_level_rank_xp_format">LVL %1$d %2$s • %3$d XP</string>
     <string name="header_level_xp_format">LVL %1$d • %2$d XP</string>
     <string name="narrator_tagline_format">%1$s: %2$s</string>
@@ -416,8 +300,6 @@
     <string name="invite_share_body">SideQuestに参加しよう — 毎日の散歩がリアルタイムAIオーディオRPGに！ギルドコード: SIDEQUEST-VIP</string>
     <string name="invite_share_chooser">探索者を招待</string>
     <string name="cd_share_invite">招待を共有</string>
-
-    <!-- Quota Recovery & Value Receipt -->
     <string name="quota_left_format">残り%1$d</string>
     <string name="quota_eco_nudge_subtitle">Eco Liteモードをオンにすると、残りの利用枠を3倍〜5倍長持ちさせられます。</string>
     <string name="quota_eco_lite_short">Eco Lite</string>
@@ -453,7 +335,6 @@
     <string name="quota_stat_relics_label">作成したレリック＆絵葉書</string>
     <string name="quota_stat_relics_val">%1$d点</string>
     <string name="quota_stat_walk_label">アクティブ探索歩行</string>
-    <string name="quota_stat_walk_val">%1$dm（%2$dクエスト）</string>
     <string name="quota_upgrade_paths_header">柔軟なアップグレード方法（プレイスタイルに合わせて）：</string>
     <string name="quota_sync_title">Googleアカウント同期＆バックアップ</string>
     <string name="quota_sync_desc">Googleで無料サインインすると、端末間のクラウド同期、永続的な日誌バックアップ、標準の毎日スターター枠が解放されます。</string>
@@ -462,8 +343,6 @@
     <string name="quota_badge_best_value">一番人気</string>
     <string name="quota_badge_byok">直接パススルー</string>
     <string name="quota_close_receipt_btn">レポートを閉じる</string>
-
-    <!-- Dungeon Master Chat -->
     <string name="dm_speech_prompt_field">Gemini文字起こし用にフィールド観察を話してください...</string>
     <string name="dm_speech_prompt_chat_format">%1$sに話しかける...</string>
     <string name="dm_this_landmark">このランドマーク</string>
@@ -481,7 +360,6 @@
     <string name="dm_quota_checks_format">%1$d/%2$d回 • %3$s後リセット</string>
     <string name="dm_verifying">検証中...</string>
     <string name="dm_crafting">作成中...</string>
-    <string name="dm_cd_close_voice_log">音声ログを閉じる</string>
     <string name="dm_polishing">清書中...</string>
     <string name="dm_mint_chronicle_btn">クロニクルを刻む（+140 XP）</string>
     <string name="dm_cd_speak">ダンジョンマスターに話す</string>
@@ -493,27 +371,17 @@
     <string name="dm_grounding_vision_format">マルチモーダル Gemini Vision • %1$s</string>
     <string name="dm_grounding_at_format">%1$s でグラウンディング済み</string>
     <string name="riddle_correct_prefix">正解</string>
-
-    <!-- Donation & Settings Support -->
     <string name="tier_1_label">ティア1</string>
     <string name="tier_1_title">トレイルブレイザー・エスプレッソ</string>
-    <string name="tier_1_perks">サポーターバッジ + ボーナス200 XP</string>
     <string name="tier_2_label">ティア2</string>
     <string name="tier_2_title">酒場のエリクサー配給</string>
-    <string name="tier_2_perks">サポーターバッジ + ソブリン紋章 + ボーナス500 XP</string>
     <string name="tier_3_label">ティア3</string>
     <string name="tier_3_title">地図職人のランタン</string>
-    <string name="tier_3_perks">サポーターバッジ + ギルドパスブースト + ボーナス1,000 XP</string>
     <string name="tier_4_label">ティア4</string>
     <string name="tier_4_title">グランド・ギルドパトロン</string>
-    <string name="tier_4_perks">サポーターバッジ + 創設パトロンレリック + ボーナス2,500 XP</string>
-    <string name="donation_preset_1_label">$3 USD</string>
     <string name="donation_preset_1_subtitle">朝のエスプレッソ</string>
-    <string name="donation_preset_2_label">$5 USD</string>
     <string name="donation_preset_2_subtitle">旅の携帯食</string>
-    <string name="donation_preset_3_label">$10 USD</string>
     <string name="donation_preset_3_subtitle">ランタンの油</string>
-    <string name="donation_preset_4_label">$25 USD</string>
     <string name="donation_preset_4_subtitle">ギルドパトロン</string>
     <string name="cd_back_to_settings">設定に戻る</string>
     <string name="support_paypal_usd_format">PayPal（$%1$s USD）</string>
@@ -548,8 +416,6 @@
     <string name="support_card_eyebrow">開発を支援する</string>
     <string name="support_opening_link_format">%1$s（%2$s）を開いています — リンクもクリップボードにコピーしました！</string>
     <string name="support_copied_link_format">%1$sのリンクをコピーしました: %2$s</string>
-
-    <!-- Onboarding & Lifecycle Prompts -->
     <string name="onboarding_prev_step_cd">前のステップ</string>
     <string name="onboarding_radar_image_cd">SideQuest リアルワールドレーダー</string>
     <string name="onboarding_step1_b1_title">リアルタイムOpenStreetMap＆GPS探索</string>
@@ -578,8 +444,6 @@
     <string name="lifecycle_view_log">イベントログを見る</string>
     <string name="share_app_invite_text_format">🧭 SideQuest（%1$s）で一緒に歩こう！現実世界がオーディオRPGに！地域の公園や銘板、カフェを巡って%2$d個の歩行クエストをクリアしました。%3$s</string>
     <string name="share_app_chooser">SideQuestを共有</string>
-
-    <!-- Quest Journal -->
     <string name="journal_chronicle_narration_format">%1$sで完了。%2$s</string>
     <string name="journal_default_location">サンフランシスコ — エンバカデロ</string>
     <string name="journal_default_quest_name">フェリーアーチの影</string>
@@ -587,7 +451,6 @@
     <string name="journal_cd_back">クエスト日誌</string>
     <string name="journal_cd_search">クエスト日誌を検索</string>
     <string name="journal_cd_clear_search">検索をクリア</string>
-    <string name="journal_share_body_format">📜 SideQuest日誌 — クリア済みクエスト\n⚔️ クエスト: %1$s\n📍 場所: %2$s\n🗓️ 完了日: %3$s\n✨ 報酬: +%4$d XP • 歩行%5$dm（%6$d/%7$d地点）\n🧭 ウェイポイント: %8$s\n📜 %9$s</string>
     <string name="journal_share_chooser">クエスト日誌エントリーを共有</string>
     <string name="journal_in_progress_format">進行中（%1$d/%2$d）</string>
     <string name="journal_xp_badge_format">+%1$d XP</string>
@@ -599,37 +462,23 @@
     <string name="journal_cd_delete">クエスト日誌エントリーを削除</string>
     <string name="journal_synced_just_now">同期済み • たった今</string>
     <string name="journal_completed_recently">最近完了</string>
-
-    <!-- Quest Map -->
-    <string name="map_pocket_distance_format">%1$s: %2$dm</string>
     <string name="map_cd_pocket_dm">ハンズフリー・ポケットDMを切り替え</string>
     <string name="map_cd_auto_narration">自動ナレーションを切り替え</string>
-    <string name="map_walk_progress_format">%1$dm / %2$dm</string>
     <string name="map_cadence_reached">歩行目標達成！（+100 XP）</string>
-    <string name="map_cadence_remaining_format">本日残り %1$dm</string>
-    <string name="map_atmosphere_bonus_format">%1$s（%2$s）</string>
     <string name="map_cd_search_location">場所を検索</string>
-    <string name="map_cd_generate_quest">クエストを生成</string>
     <string name="map_cd_scan_gps">リアルタイムGPSをスキャン</string>
     <string name="map_cd_offline_pack">オフライン遠征パック</string>
     <string name="map_share_walk_format">🗺️ SideQuest 歩行RPG: %1$s\n🎭 アーキタイプ: %2$s（%3$s）\n📍 現在のランドマーク: %4$s（%5$s）\n🏆 進捗: %8$sで現実地点 %6$d/%7$d クリア！</string>
     <string name="map_share_walk_chooser">SideQuestの散歩を共有</string>
     <string name="map_voucher_code_label">SideQuest バウチャーコード</string>
     <string name="map_cd_copy_code">コードをコピー</string>
-    <string name="map_copied_badge">コピー済み</string>
     <string name="map_perk_claimed_format">特典受取済み（%1$s）</string>
     <string name="map_claim_perk_btn">パートナー特典を受け取る（+100 XP）</string>
     <string name="map_bounty_claimed">懸賞金受取済み</string>
-    <string name="map_hud_gps_walk_format">GPS %1$.4f, %2$.4f • 歩行%3$dm</string>
     <string name="map_cd_cycle_zoom">マップズームを切り替え</string>
-    <string name="map_zoom_format">%1$.1fx</string>
-    <string name="map_waypoint_cleared_format">ウェイポイント %1$d/%2$d クリア</string>
-    <string name="map_waypoint_stop_format">地点 %1$d/%2$d • %3$s</string>
     <string name="map_cd_share_passport">クエストパスポートを共有</string>
     <string name="map_cd_stop_voice">音声ナレーションを停止</string>
     <string name="map_cd_play_voice">音声ナレーションを再生</string>
-
-    <!-- Codex & Inventory -->
     <string name="codex_rank_title_format">%1$s • %2$s</string>
     <string name="codex_adventurer_fallback">冒険者</string>
     <string name="codex_level_format">LVL %1$d</string>
@@ -645,10 +494,6 @@
     <string name="codex_activate_short">有効化</string>
     <string name="codex_satchel_empty_title">サッチェルは空です</string>
     <string name="codex_satchel_empty_desc">ワールドマップで実在の公園、歴史銘板、カフェを訪れてアクションを実行し、RPGレリックを手に入れましょう！</string>
-    <string name="codex_quests_empty_title">記録されたクエストはまだありません</string>
-    <string name="codex_quests_empty_desc">ワールドマップで歩行クエストを始めるか上でトレイルを公開して、現実世界の冒険をCloud Firestoreに記録しましょう。</string>
-    <string name="codex_share_chronicle_format">📜 SideQuest日誌: %1$s\n📍 %2$s\n🗓️ 完了日: %3$s\n✨ %4$d/%5$d地点（%6$dm） • +%7$d XP</string>
-    <string name="codex_share_chronicle_chooser">クエスト記録を共有</string>
     <string name="codex_creator_default_title">旧市街のランタン</string>
     <string name="codex_creator_default_landmark">1898年鋳造所アーチ銘板</string>
     <string name="codex_creator_default_riddle">歩道に埋め込まれた鉄製の羅針図を見つけ、そこに刻まれたモットーを声に出して読もう。</string>
@@ -661,8 +506,6 @@
     <string name="codex_item_equipped">装備中</string>
     <string name="codex_item_equip_relic">レリックを装備</string>
     <string name="codex_member_role_format">%1$s • %2$s</string>
-
-    <!-- Artifact & Badge Vault & Art Studio -->
     <string name="vault_rarity_all">すべてのレア度</string>
     <string name="vault_rarity_legendary">レジェンダリー</string>
     <string name="vault_rarity_epic">エピック</string>
@@ -672,8 +515,6 @@
     <string name="vault_empty_artifacts_desc">ワールドマップで現実地点をクリアするか、Gemini Visionで銘板をスキャンするか、上の「現地発見を記録」をタップしてFirestoreに保存しましょう。</string>
     <string name="vault_empty_badges_title">一致するギルドバッジがありません</string>
     <string name="vault_empty_badges_desc">歩行クエストの完了、Gemini Visionでのランドマークスキャン、協力パーティ謎解きのクリアでギルドバッジを獲得できます。</string>
-    <string name="vault_share_artifact_format">🧭 SIDEQUEST アーティファクト記録\n✨ %1$s [%2$s]\n📍 出所: %3$s（%4$s）\n🌐 座標: %5$s\n⚡ 共鳴: +%6$d • 手法: %7$s\n📜 碑文: \"%8$s\"\n🖋️ 探索者メモ: %9$s</string>
-    <string name="vault_share_artifact_chooser">イラスト付き紀行カードを共有</string>
     <string name="vault_share_badge_format">🏅 SideQuest ギルド紋章解放: %1$s [%2$s]\n📍 獲得地: %3$s\n📜 表彰文: %4$s</string>
     <string name="vault_share_badge_chooser">ギルドバッジを共有</string>
     <string name="vault_stat_artifacts">アーティファクト</string>
@@ -703,8 +544,6 @@
     <string name="studio_remix_btn">画像をリミックス（+125 XP）</string>
     <string name="studio_locked_remix_btn">ロック中（$0 Ecoモード）</string>
     <string name="studio_cd_generated_art">生成されたAIレリックアートワーク</string>
-
-    <!-- ViewModel Banners, Statuses & Error Messages -->
     <string name="vm_err_load_profile">冒険者プロフィールの読み込みに失敗しました</string>
     <string name="vm_err_load_quest_log">クエストログの読み込みに失敗しました</string>
     <string name="vm_err_load_journal">クエスト日誌の読み込みに失敗しました</string>
@@ -742,7 +581,6 @@
     <string name="vm_vision_err_generic">ビジョンスキャナーでエラーが発生しました。</string>
     <string name="vm_voucher_activated_format">バウチャー有効化！%2$sでコード %1$s を提示してください（+100 XP）</string>
     <string name="vm_forge_need_2">レリック錬成炉を使うには、ウェイポイントやスキャンでレリックを2個以上集めてください！</string>
-    <string name="vm_forge_success_format">レジェンダリー「%1$s」を錬成！（共鳴 +%2$d ＆ +225 XP）</string>
     <string name="vm_forge_failed">レリックの錬成に失敗しました。</string>
     <string name="vm_artifact_removed">保管庫からアーティファクトを削除しました。</string>
     <string name="vm_artifact_catalog_failed">アーティファクトの記録に失敗しました。</string>
@@ -813,63 +651,54 @@
     <string name="vm_you_explorer">あなた（探索者）</string>
     <string name="vm_you_suffix_format">%1$s（あなた）</string>
     <string name="vm_guild_pass_sovereign">ギルドパス・ソブリン</string>
-    <string name="vm_active_explorer">アクティブ探索者</string>
     <string name="vm_sender_you_format">あなた（%1$s）</string>
-
-    <!-- Model Enum Display Labels -->
     <string name="style_cyberpunk_tagline">暗号化された記念碑やシンセカフェを巡るネオン彩る偵察行</string>
     <string name="style_victorian_tagline">忘れられた銘板や植物の驚異を紐解くガス灯の好古家</string>
     <string name="style_arcane_tagline">聖なる木立、ルーン、錬金術の酒場を地図に記す秘術のレイライン探索者</string>
     <string name="style_noir_tagline">ブラックコーヒーを片手に街の秘密を繋ぎ合わせる雨に濡れた探偵</string>
-
     <string name="rank_initiate_title">ギルド見習い</string>
     <string name="rank_initiate_badge">ティア I</string>
     <string name="rank_initiate_perk">基本1.0倍XP • 標準オーディオ伝承</string>
     <string name="rank_pathfinder_title">都市のパスファインダー</string>
     <string name="rank_pathfinder_badge">ティア II</string>
-    <string name="rank_pathfinder_perk">+10% ボーナスXP • 詳細な歴史脚注</string>
+    <string name="rank_pathfinder_perk" formatted="false">+10% ボーナスXP • 詳細な歴史脚注</string>
     <string name="rank_lorekeeper_title">マスター・ロアキーパー</string>
     <string name="rank_lorekeeper_badge">ティア III</string>
-    <string name="rank_lorekeeper_perk">+20% ボーナスXP • レアレリック出現率アップ</string>
+    <string name="rank_lorekeeper_perk" formatted="false">+20% ボーナスXP • レアレリック出現率アップ</string>
     <string name="rank_cartographer_title">グランド・カルトグラファー</string>
     <string name="rank_cartographer_badge">ティア IV</string>
-    <string name="rank_cartographer_perk">+35% ボーナスXP • 地元カフェ特典優先権</string>
+    <string name="rank_cartographer_perk" formatted="false">+35% ボーナスXP • 地元カフェ特典優先権</string>
     <string name="rank_vanguard_title">ミシック・バンガード</string>
     <string name="rank_vanguard_badge">ティア V</string>
-    <string name="rank_vanguard_perk">+50% ボーナスXP • レジェンダリーギルドのオーラ</string>
-
+    <string name="rank_vanguard_perk" formatted="false">+50% ボーナスXP • レジェンダリーギルドのオーラ</string>
     <string name="cat_plaque_rubbing">銘板の拓本</string>
     <string name="cat_relic_shard">レリックの欠片</string>
     <string name="cat_botanical_specimen">植物標本</string>
     <string name="cat_brew_seal">焙煎所の封蝋</string>
     <string name="cat_vision_scan">光学ビジョン珍品</string>
     <string name="cat_creator_token">トレイルブレイザー紋章</string>
-
     <string name="atmos_golden_hour_title">ゴールデンアワー・レイサージ</string>
-    <string name="atmos_golden_hour_bonus">記念碑でXP＆共鳴 +25% ボーナス</string>
+    <string name="atmos_golden_hour_bonus" formatted="false">記念碑でXP＆共鳴 +25% ボーナス</string>
     <string name="atmos_noir_rain_title">夜想の霧と雨</string>
-    <string name="atmos_noir_rain_bonus">銘板でXP＆共鳴 +25% ボーナス</string>
+    <string name="atmos_noir_rain_bonus" formatted="false">銘板でXP＆共鳴 +25% ボーナス</string>
     <string name="atmos_solar_canopy_title">陽光の木漏れ日ブルーム</string>
-    <string name="atmos_solar_canopy_bonus">公園でXP＆共鳴 +25% ボーナス</string>
+    <string name="atmos_solar_canopy_bonus" formatted="false">公園でXP＆共鳴 +25% ボーナス</string>
     <string name="atmos_roaster_hour_title">朝の焙煎錬金術</string>
-    <string name="atmos_roaster_hour_bonus">コーヒーハウスでXP＆共鳴 +25% ボーナス</string>
-
+    <string name="atmos_roaster_hour_bonus" formatted="false">コーヒーハウスでXP＆共鳴 +25% ボーナス</string>
     <string name="role_scout_title">偵察スカウト</string>
-    <string name="role_scout_perk">レーダー範囲＆近接アラート +20%</string>
+    <string name="role_scout_perk" formatted="false">レーダー範囲＆近接アラート +20%</string>
     <string name="role_scout_clue">建築シンボルや方位角の読み取りが得意</string>
     <string name="role_lorekeeper_title">マスター・ロアキーパー</string>
-    <string name="role_lorekeeper_perk">銘板＆記念碑でボーナスXP +25%</string>
+    <string name="role_lorekeeper_perk" formatted="false">銘板＆記念碑でボーナスXP +25%</string>
     <string name="role_lorekeeper_clue">歴史的年代や真鍮製碑文の解読が得意</string>
     <string name="role_quartermaster_title">錬金補給官</string>
     <string name="role_quartermaster_perk">酒場バウチャー特典2倍 ＆ レリック共鳴</string>
     <string name="role_quartermaster_clue">地元の焙煎所、エリクサー、隠された補給品を発見</string>
-
     <string name="landmark_cat_park">聖域の公園</string>
     <string name="landmark_cat_plaque">歴史銘板</string>
     <string name="landmark_cat_coffee">エリクサー / コーヒーハウス</string>
     <string name="landmark_cat_monument">ランドマーク記念碑</string>
     <string name="landmark_cat_museum">伝承アーカイブ</string>
-
     <string name="event_app_launch">アプリセッション開始</string>
     <string name="event_onboarding_completed">導入ツアー完了</string>
     <string name="event_quest_generated">AI歩行クエスト生成</string>
@@ -882,15 +711,12 @@
     <string name="event_prompt_shown">スマート提案を表示</string>
     <string name="event_prompt_accepted">スマート提案を承諾</string>
     <string name="event_prompt_dismissed">スマート提案を却下（クールダウン適用）</string>
-
-    <!-- Map-First HUD, Live GPS & Compass, Expedition Hub & Branching Story -->
     <string name="hud_gps_live_active">ライブGPS距離とコンパス方位が有効です。</string>
     <string name="hud_indoor_fallback_active">屋内フォールバック有効 —「一歩近づく」をタップして目的地へ進めます。</string>
     <string name="hud_signal_live_gps">ライブGPS</string>
     <string name="hud_signal_indoor">屋内</string>
     <string name="hud_signal_remote">遠隔</string>
     <string name="hud_arrived_badge">到着</string>
-    <string name="hud_distance_bearing_format">%1$dm • %2$s</string>
     <string name="hud_step_closer_btn">一歩近づく</string>
     <string name="hud_expedition_hub_btn">ハブ</string>
     <string name="hud_cd_expedition_hub">遠征ハブを開く</string>
@@ -920,8 +746,6 @@
     <string name="story_arc_decisions_header">遠征での選択履歴</string>
     <string name="story_branching_choices_title">分岐ストーリー選択</string>
     <string name="story_branching_choices_subtitle">すべての選択があなたのルートを形作り、以降のスポットに継続ボーナスをもたらします。</string>
-
-    <!-- Voice Companion, Gear Loadout & Journal Analytics -->
     <string name="dm_speak_btn">話す</string>
     <string name="dm_tools_btn">ツール</string>
     <string name="dm_tool_drawer_title">ダンジョンマスターツール</string>
@@ -950,8 +774,6 @@
     <string name="journal_story_paths_header">分岐ストーリーの結末</string>
     <string name="journal_recent_walks_chart_label">最近の歩行距離</string>
     <string name="journal_analytics_empty_hint">最初の遠征を完了すると歩行距離と結末グラフが表示されます。</string>
-
-    <!-- Photo Proof, Walking Streak & RPG Trophy Cards -->
     <string name="photo_proof_sheet_title">名所の写真認証</string>
     <string name="photo_proof_sheet_subtitle">実写を撮影または選択してボーナスXPと写真入りトロフィーカードを獲得しましょう。</string>
     <string name="photo_proof_camera_title">カメラで撮影する</string>
@@ -1034,7 +856,6 @@
     <string name="pocket_walk_status_speaking">スポットを読み上げ中…</string>
     <string name="pocket_walk_status_ready">音声ガイド有効</string>
     <string name="pocket_walk_cd_exit">ポケットモード終了</string>
-    <string name="pocket_walk_stop_progress_format">スポット %1$d / %2$d</string>
     <string name="pocket_walk_listen_btn">案内を聴く</string>
     <string name="pocket_walk_stop_audio">音声を停止</string>
     <string name="pocket_walk_step_closer">近づく</string>
@@ -1058,8 +879,6 @@
     <string name="weekly_goal_claimed">受取済</string>
     <string name="weekly_goal_claim_format">+%1$d XPを受取る</string>
     <string name="weekly_goal_claimed_banner_format">週間ゴール達成！+%1$d XP</string>
-
-    <!-- Cycle 7: Settings Accordion, Vault Progress & Distance Unit Parity -->
     <string name="settings_section_walking_title">ウォーキングと音声</string>
     <string name="settings_section_walking_subtitle">%1$s • 音声 %2$s</string>
     <string name="settings_section_ai_title">AIとデータ</string>
@@ -1074,8 +893,6 @@
     <string name="quota_stat_walk_text_val">%1$s（%2$d件）</string>
     <string name="map_cadence_remaining_text_format">本日残り %1$s</string>
     <string name="journal_share_body_text_format">📜 SideQuest日誌 — クリア済みクエスト\n⚔️ クエスト: %1$s\n📍 場所: %2$s\n🗓️ 完了日: %3$s\n✨ 報酬: +%4$d XP • 歩行%5$s（%6$d/%7$d地点）\n🧭 ウェイポイント: %8$s\n📜 %9$s</string>
-
-    <!-- Cycle 8: Co-Op Party Live Radar, Shared Waypoints & Audio Cues -->
     <string name="radar_hud_party_title">パーティレーダー • %1$d人オンライン • %2$d件のピン</string>
     <string name="radar_ping_btn">ピン送信</string>
     <string name="radar_cd_toggle_panel">パーティレーダーを開閉</string>
@@ -1084,8 +901,6 @@
     <string name="radar_ping_broadcast_banner">協力パーティへピンを送信しました！+50 共有XP</string>
     <string name="map_arrival_chime_title">ウェイポイント到達</string>
     <string name="map_arrival_chime_announcement">%1$s に到着しました。チャレンジの準備ができています。</string>
-
-    <!-- Cycle 9: Interactive DM Skill Checks & Collapsible Clean Map HUD -->
     <string name="skill_check_quick_chip">技能判定</string>
     <string name="skill_check_dm_intro_format">%1$s で新たな試練が発生。装備とペルソナの補正を加えてd20を振りましょう。</string>
     <string name="skill_check_dc_format">目標値 %1$d</string>
@@ -1110,7 +925,6 @@
     <string name="map_hud_hide_cd">マップHUDを非表示</string>
     <string name="map_hud_show_btn">HUD表示</string>
     <string name="map_hud_show_cd">マップHUDを表示</string>
-    <!-- Cycle 10: Journal Tabs, Monthly Recap Trophy Card, Saved Walks & DM Attribute Picker -->
     <string name="trophy_share_monthly_caption_format">%1$sのSideQuest月間まとめ：%3$d件のクエストで%2$s踏破（+%4$d XP）！ #SideQuestRPG</string>
     <string name="journal_tab_chronicles">記録</string>
     <string name="journal_tab_goals_stats">目標・統計</string>
@@ -1131,7 +945,6 @@
     <string name="dm_skill_picker_toggle_cd">スキル判定の能力値を選択</string>
     <string name="dm_skill_picker_prompt">判定する能力値を選択（装備・ペルソナ補正込み）：</string>
     <string name="dm_skill_picker_auto">自動</string>
-    <!-- Cycle 11: Hero RPG Stats Radar, Relic Upgrade Forge, Map Stat Pill & Explorer Rank-Up Banner -->
     <string name="hero_stats_kicker">ヒーローRPGステータス</string>
     <string name="hero_stats_power_format">戦力 %1$d</string>
     <string name="hero_stats_xp_bonus_format">+%1$d%% XP</string>
@@ -1154,7 +967,7 @@
     <string name="daily_bounties_progress_format">本日 %1$d / %2$d 件のミニクエスト達成</string>
     <string name="daily_bounties_resets_format">残り %1$d時間 %2$d分</string>
     <string name="daily_bounties_streak_bonus_format">連続ボーナス +%1$d%% 適用中 (%2$d日)</string>
-    <string name="daily_bounties_streak_tip">2日以上連続で歩くとXPボーナス最大+50%</string>
+    <string name="daily_bounties_streak_tip" formatted="false">2日以上連続で歩くとXPボーナス最大+50%</string>
     <string name="daily_bounties_all_clear_title">デイリー完全達成宝箱</string>
     <string name="daily_bounties_all_clear_desc_format">3件すべて達成で +%1$d XP</string>
     <string name="daily_bounty_walk_title_format">今日 %1$s 歩く</string>
@@ -1245,4 +1058,45 @@
     <string name="badge_cat_supporter">サポーター</string>
     <string name="badge_cat_forge">鍛冶場</string>
     <string name="journal_default_explorer">SideQuest 探索者</string>
+    <string name="codex_party_empty_hint">パーティメンバーはまだいません。コードを共有して参加しましょう。</string>
+    <string name="default_adventurer_name">冒険者</string>
+    <string name="guild_bounty_cafe_desc">カフェの地点を訪れてボーナスXPを獲得しましょう。</string>
+    <string name="guild_bounty_cafe_perk">+150 XP</string>
+    <string name="guild_bounty_cafe_tag">カフェ任務</string>
+    <string name="guild_bounty_cafe_title">街角焙煎の錬金術</string>
+    <string name="guild_bounty_park_desc">公園を探索して屋外の歩数を記録しましょう。</string>
+    <string name="guild_bounty_park_perk">+125 XP</string>
+    <string name="guild_bounty_park_tag">リフレッシュ散歩</string>
+    <string name="guild_bounty_park_title">木漏れ日の調査</string>
+    <string name="guild_bounty_plaque_desc">散策中に歴史的な銘板や記念碑を読み解きましょう。</string>
+    <string name="guild_bounty_plaque_perk">+175 XP</string>
+    <string name="guild_bounty_plaque_tag">遺産任務</string>
+    <string name="guild_bounty_plaque_title">真鍮と石の記憶</string>
+    <string name="radar_party_empty_hint">近くに仲間がいません。Pingをタップして共有しましょう。</string>
+    <string name="radar_ping_default_note">パーティレーダーからの共有ウェイポイント。</string>
+    <string name="tavern_vouchers_empty_hint">まだパートナー特典は解放されていません。</string>
+    <string name="trophy_card_expedition_badge">遠征</string>
+    <string name="trophy_card_explored_trail">探索ルート</string>
+    <string name="trophy_card_fallback_title">SideQuest 遠征</string>
+    <string name="trophy_card_footer">現実世界の音声RPG • 認証済みコレクティブル</string>
+    <string name="trophy_card_header">SIDEQUEST クロニクル</string>
+    <string name="trophy_card_highlights_header">遠征ハイライト</string>
+    <string name="trophy_card_monthly_badge">月間まとめ</string>
+    <string name="trophy_card_monthly_header">歩行クロニクルまとめ</string>
+    <string name="trophy_card_path_badge_format">%1$s の道</string>
+    <string name="trophy_card_stat_dist_walked">歩行距離</string>
+    <string name="trophy_card_stat_distance">距離</string>
+    <string name="trophy_card_stat_quests">完了クエスト</string>
+    <string name="trophy_card_stat_stops_regions">地点 • 地域</string>
+    <string name="trophy_card_stat_total_xp">獲得合計XP</string>
+    <string name="trophy_card_stat_waypoints">ウェイポイント</string>
+    <string name="trophy_card_stat_xp">獲得XP</string>
+    <string name="trophy_card_streak_badge_format">%1$d日連続</string>
+    <string name="trophy_card_top_sector_format">注目エリア: %1$s%2$s</string>
+    <string name="vm_partner_seal_format">%1$s パートナーの印</string>
+    <string name="vm_pocket_approach_speech_format">接近通知: %3$s まで %2$s 方向 %1$d メートル。</string>
+    <string name="vm_pocket_arrival_speech_format">%1$s に到着しました。%2$s 課題: %3$s</string>
+    <string name="vm_sponsored_fact_format">地域パートナー店舗。特典: %1$s。</string>
+    <string name="vm_sponsored_name_format">%1$s（パートナー）</string>
+    <string name="vm_voucher_terms_sponsored">アクティブレーダーに追加しました。</string>
 </resources>

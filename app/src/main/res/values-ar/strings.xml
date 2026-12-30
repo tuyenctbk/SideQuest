@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">SideQuest</string>
-    <string name="app_tagline">لعبة تقمص أدوار صوتية في العالم الحقيقي ودليل مشي تفاعلي</string>
     <string name="sign_in_with_google">تسجيل الدخول عبر Google</string>
     <string name="sign_in_as_guest">المتابعة كمستكشف ضيف</string>
     <string name="auth_subtitle">حوّل نزهاتك اليومية إلى مغامرة صوتية بالذكاء الاصطناعي مرتبطة بالمعالم والحدائق والمقاهي الحقيقية.</string>
@@ -13,7 +12,6 @@
     <string name="auth_feature_2_desc">يسرد الروايات صوتياً ويتفاعل مع اختياراتك في الوقت الفعلي.</string>
     <string name="auth_feature_3_title">مخزن وشارات على Cloud Firestore</string>
     <string name="auth_feature_3_desc">اجمع الآثار، وافتح الأوسمة، ودوّن سجلات مساراتك بدقة.</string>
-    <string name="sign_out">تسجيل الخروج</string>
     <string name="tab_map_quest">خريطة العالم</string>
     <string name="tab_dungeon_master">سيد الدهليز</string>
     <string name="tab_codex_loot">مخطوطة النقابة</string>
@@ -21,90 +19,17 @@
     <string name="tab_settings">الإعدادات</string>
     <string name="action_close">إغلاق</string>
     <string name="action_dismiss">تجاهل</string>
-    <string name="action_back">رجوع</string>
     <string name="action_next">الخطوة التالية</string>
     <string name="action_finish">إنهاء وبدء الاستكشاف</string>
-    <string name="action_cancel">إلغاء</string>
-    <string name="action_confirm">تأكيد</string>
-    <string name="action_save">حفظ</string>
-    <string name="action_delete">حذف</string>
-    <string name="action_copy">نسخ</string>
-    <string name="action_share">مشاركة</string>
-    <string name="action_search">بحث</string>
-    <string name="action_scan">مسح</string>
-    <string name="action_clear">مسح الكل</string>
-    <string name="action_filter">تصفية</string>
-    <string name="action_retry">إعادة المحاولة</string>
-    <string name="action_skip">تخطي الجولة</string>
-    <string name="scan_gps_button">مسح موقعي عبر GPS</string>
-    <string name="generate_ai_quest">مهمة ذكاء اصطناعي جديدة</string>
-    <string name="open_google_maps">بدء المسار في خرائط Google</string>
-    <string name="search_place_hint">ابحث عن مدينة أو معلم (مثل: القاهرة، كيوتو)...</string>
-    <string name="select_preset_region">اختر المنطقة</string>
-    <string name="pocket_walk_mode_on">وضع الجيب الصوتي نشط</string>
-    <string name="pocket_walk_mode_off">وضع الجيب متوقف مؤقتاً</string>
-    <string name="pocket_walk_start">تشغيل وضع الجيب</string>
-    <string name="pocket_walk_stop">إيقاف وضع الجيب</string>
-    <string name="daily_walk_goal">معدل المشي اليومي</string>
-    <string name="daily_step_boost">تسجيل +250 متراً من المشي</string>
     <string name="style_cyberpunk_title">كشاف السايبربانك</string>
     <string name="style_victorian_title">مؤرخ العصر الفيكتوري</string>
     <string name="style_arcane_title">رسام الخرائط الغامضة</string>
     <string name="style_noir_title">المحقق الكلاسيكي</string>
-    <string name="dm_chat_title">اتصال صوتي مع سيد الدهليز</string>
-    <string name="dm_input_placeholder">اسأل سيد اللعبة عن المعالم القريبة أو أعلن حركتك القادمة...</string>
-    <string name="dm_voice_log_button">مذكرة ميدانية صوتية</string>
-    <string name="dm_send_message">إرسال الحركة</string>
-    <string name="dm_riddle_duel">تحدي الألغاز</string>
-    <string name="dm_fact_check">ملف تدقيق الحقائق التاريخية</string>
-    <string name="dm_listening">يستمع إلى صوت المستكشف...</string>
     <string name="journal_title">سجل المهام</string>
     <string name="journal_subtitle">سجلات المشي عبر Cloud Firestore</string>
-    <string name="journal_filter_completed">المكتملة فقط</string>
-    <string name="journal_filter_all">جميع المهام</string>
-    <string name="journal_empty_title">لا توجد مهام مسجلة حتى الآن</string>
-    <string name="journal_empty_desc">امشِ نحو المعالم القريبة وأكمل المهام لتخليد رحلاتك.</string>
     <string name="journal_completed_badge">مكتملة</string>
-    <string name="journal_active_badge">قيد التنفيذ</string>
     <string name="journal_log_manual_btn">تسجيل مهمة مكتملة يدوياً</string>
-    <string name="codex_title">مخطوطة النقابة والمقتنيات</string>
-    <string name="codex_tab_all">جميع المقتنيات</string>
-    <string name="codex_tab_artifacts">الآثار المكتشفة</string>
-    <string name="codex_tab_badges">الأوسمة المكتسبة</string>
-    <string name="codex_tab_inventory">العتاد</string>
-    <string name="codex_empty_artifacts">لم تجمع أي تحف بعد. استكشف النقاط لاكتشاف الغنائم.</string>
-    <string name="codex_empty_badges">لم تكتسب أي أوسمة بعد. أكمل تحديات السير لكسب الشعارات.</string>
-    <string name="codex_alchemy_forge">مسبك خيمياء الآثار</string>
-    <string name="codex_relic_art_studio">استوديو فنون الآثار بالذكاء الاصطناعي</string>
-    <string name="settings_title">الإعدادات والتفضيلات</string>
-    <string name="support_dev_title">دعم تطوير التطبيق</string>
-    <string name="support_dev_desc">ادعم التطوير المستقل الخالي من الإعلانات والمحافظ على الخصوصية.</string>
-    <string name="support_paypal_btn">الدعم عبر PayPal</string>
-    <string name="support_kofi_btn">الدعم عبر Ko-fi</string>
-    <string name="support_qr_btn">عرض رمز الاستجابة السريعة QR</string>
-    <string name="support_google_play_title">Google Play المميز</string>
-    <string name="support_google_play_upcoming">الدفع داخل التطبيق قريباً</string>
     <string name="supporter_active_badge">داعم نشط</string>
-    <string name="onboarding_step_1_title">رادار تكتيكي في العالم الحقيقي</string>
-    <string name="onboarding_step_1_desc">حوّل جولات المشي في الهواء الطلق إلى مغامرة ممتعة.</string>
-    <string name="onboarding_step_2_title">اختر شخصية الراوي المفضلة</string>
-    <string name="onboarding_step_2_desc">حدد أسلوب السرد الذي تفضله واستمع إلى عينات صوتية توضيحية.</string>
-    <string name="onboarding_step_3_title">ذكاء اصطناعي متعدد الوسائط بدون تكلفة</string>
-    <string name="onboarding_step_3_desc">تحقق من النقوش واللوحات الأثرية عبر Gemini Vision بأمان تام.</string>
-    <string name="onboarding_step_4_title">سجل دائم على Cloud Firestore</string>
-    <string name="onboarding_step_4_desc">احتفظ بسجلات مهامك وغنائمك الثمينة متزامنة بين جميع أجهزتك.</string>
-    <string name="prompt_rate_title">هل تستمتع بتطبيق SideQuest؟</string>
-    <string name="prompt_rate_desc">لقد زرت معالم متعددة بنجاح! تقييمك في المتجر يساعد المستكشفين الآخرين في العثور علينا.</string>
-    <string name="prompt_rate_action">تقييم على Google Play (+100 XP)</string>
-    <string name="prompt_rate_later">لاحقاً (بعد 21 يوماً)</string>
-    <string name="prompt_share_title">ادعُ أصدقاءك للاستكشاف</string>
-    <string name="prompt_share_desc">شارك مسارات مشيك مع أصدقائك واكسب نقاط خبرة إضافية للنقابة.</string>
-    <string name="prompt_share_action">مشاركة التطبيق (+75 XP)</string>
-    <string name="prompt_share_later">ليس الآن (بعد 14 يوماً)</string>
-    <string name="prompt_update_title">يتوفر تحديث جديد</string>
-    <string name="prompt_update_desc">إصدار أحدث من SideQuest متوفر الآن مع خرائط محسنة ودعم بدون اتصال.</string>
-    <string name="prompt_update_action">تحديث الآن</string>
-    <string name="prompt_update_later">لاحقاً (بعد 7 أيام)</string>
     <string name="nav_map">الخريطة</string>
     <string name="nav_dungeon">الزنزانة</string>
     <string name="nav_dm">الراوي</string>
@@ -112,9 +37,6 @@
     <string name="nav_codex">الموسوعة</string>
     <string name="nav_settings">الإعدادات</string>
     <string name="choose_character_archetype">اختر نمط الشخصية</string>
-    <string name="pocket_dm_label">الراوي الصوتي</string>
-    <string name="auto_voice_label">صوت تلقائي</string>
-    <string name="muted_label">مكتوم</string>
     <string name="use_live_gps">استخدم GPS المباشر</string>
     <string name="cache_offline_pack">حفظ حزمة بدون إنترنت</string>
     <string name="offline_pack_ready">حزمة بدون إنترنت: جاهزة</string>
@@ -133,16 +55,13 @@
     <string name="partner_venue_label">اسم المكان / المقهى</string>
     <string name="partner_venue_placeholder">مثال: مقهى وكتب الحي</string>
     <string name="partner_offer_label">ميزة الزائر للمستكشف</string>
-    <string name="partner_offer_placeholder">مثال: خصم 20% على القهوة المختصة</string>
+    <string name="partner_offer_placeholder" formatted="false">مثال: خصم 20% على القهوة المختصة</string>
     <string name="pin_sponsored_stop_btn">تثبيت المحطة الممولة على الرادار (+قسيمة)</string>
     <string name="invite_explorer_title">ادعُ مستكشفًا زميلًا (+250 XP)</string>
     <string name="invite_explorer_desc">شارك رمز النقابة ليحصل أصدقاؤك على تجربة 7 أيام مجانًا.</string>
     <string name="invite_action_btn">دعوة</string>
     <string name="dm_fact_check_chip">تدقيق الحقائق (+110 XP)</string>
     <string name="dm_riddle_duel_chip">مبارزة الألغاز (+175 XP)</string>
-    <string name="dm_voice_log_chip">سجل صوتي (+140 XP)</string>
-    <string name="dm_voice_field_placeholder">صف تفصيلًا معماريًا أو لوحة أثرية أو ملاحظة...</string>
-    <string name="catalog_note_placeholder">أدخل ملاحظات المراقبة الميدانية...</string>
     <string name="splash_subtitle">SOLOPRONO • لعبة تقمص أدوار صوتية في العالم الحقيقي</string>
     <string name="splash_tap_to_enter">انقر في أي مكان للدخول فوراً</string>
     <string name="session_quota_format">📊 حصة الجلسة: %1$d محفوظة • %2$d Flash مجاني • %3$d صور مدفوعة</string>
@@ -150,7 +69,6 @@
 • تخزين مسبق لقصص وحزم صوتية دون إنترنت
 • درع السلسلة اليومية وتعزيز صهر الآثار</string>
     <string name="live_audio_narration_format">سرد صوتي مباشر • %1$s</string>
-    <string name="anchored_at_format">مثبت عند: %1$s</string>
     <string name="local_sector">القطاع المحلي</string>
     <string name="live_voice_transcriber_title">ناسخ الملاحظات الصوتية المباشر (GEMINI AI)</string>
     <string name="spoken_field_obs_label">ملاحظة ميدانية منطوقة</string>
@@ -183,7 +101,6 @@
     <string name="journal_local_sector">قطاع الاستكشاف المحلي</string>
     <string name="journal_date_completed_label">تاريخ الإكمال</string>
     <string name="journal_started_on_label">بدأت في</string>
-    <string name="journal_distance_stops_format">%1$dم • %2$d/%3$d محطات</string>
     <string name="journal_waypoints_format">المحطات: %1$s</string>
     <string name="journal_narrate_btn">سرد</string>
     <string name="journal_mark_complete_btn">إكمال</string>
@@ -191,21 +108,15 @@
     <string name="step_boost_btn">+250م دفعة (+50 XP)</string>
     <string name="world_atmosphere_format">أجواء العالم: %1$s</string>
     <string name="shift_weather_btn">تغيير الطقس ↻</string>
-    <string name="stops_progress_format">%1$d / %2$d محطات</string>
-    <string name="walk_stats_format">🚶 %1$dم • ~%2$d د • 🔥 %3$d سعرة</string>
-    <string name="guild_pass_badge">تذكرة النقابة 1.5x</string>
     <string name="pinpointing_landmarks_desc">تحديد الحدائق واللوحات التاريخية والمقاهي + استشارة Gemini...</string>
     <string name="official_trails_header">مسارات السياحة والتراث الرسمية (1.5X XP)</string>
     <string name="daily_bounties_header">مكافآت النقابة اليومية ومزايا الشركاء</string>
     <string name="tavern_vouchers_header">قسائم استراحة الحانة (مقاهي ومتاحف محلية)</string>
     <string name="trail_duration_format">%1$d د</string>
     <string name="launch_trail_btn">انطلاق →</string>
-    <string name="tap_waypoint_hint">انقر على أي نقطة على الخريطة</string>
-    <string name="audio_lore_btn_format">سرد %1$s الصوتي</string>
     <string name="real_landmark_intel">معلومات المعلم الحقيقي</string>
     <string name="gemini_vision_scanner">ماسح الآثار GEMINI VISION</string>
     <string name="vision_reward_badge">+175 XP وأثر ملحمي</string>
-    <string name="vision_scanner_desc">وجه الكاميرا نحو لوحة أو واجهة %1$s ليحللها %2$s عبر Gemini Vision.</string>
     <string name="vision_analyzing_desc">يحلل Gemini Vision النقش ويصنع أثراً...</string>
     <string name="vision_camera_btn">كاميرا</string>
     <string name="vision_photo_btn">صورة</string>
@@ -213,7 +124,6 @@
     <string name="vision_verified_format">تم التحقق • +%1$d XP</string>
     <string name="dismiss_btn">إغلاق</string>
     <string name="minted_relic_format">تم صك أثر ملحمي: %1$s</string>
-    <string name="choose_landmark_action_format">اختر إجراءك هنا (+%1$d XP و\'%2$s\')</string>
     <string name="google_maps_btn">خرائط Google</string>
     <string name="ask_dm_lore_btn">اسأل الراوي</string>
     <string name="onboarding_step_of_4">الخطوة %1$d من 4</string>
@@ -254,10 +164,6 @@
     <string name="lifecycle_share_btn">مشاركة</string>
     <string name="lifecycle_update_btn">تحديث</string>
     <string name="lifecycle_tracked_events_format">الأحداث المسجلة (%1$d)</string>
-    <string name="codex_tab_artifacts_badges_format">الآثار والشارات (%1$d)</string>
-    <string name="codex_tab_satchel_forge_format">الحقيبة والمصهر (%1$d)</string>
-    <string name="codex_tab_quests_studio_format">المهام والاستوديو (%1$d)</string>
-    <string name="codex_tab_party_rank">الفريق والترتيب</string>
     <string name="codex_open_full_journal_btn">فتح سجل المهام الكامل</string>
     <string name="codex_creator_studio_eyebrow">استوديو بناء مهام المبدعين</string>
     <string name="codex_creator_studio_title">أنشئ وانشر مسارات مشي محلية (+200 XP)</string>
@@ -275,15 +181,12 @@
     <string name="codex_select_party_role">اختر دورك في الفريق</string>
     <string name="codex_role_perk_format">ميزة الدور: %1$s</string>
     <string name="codex_clue_specialty_format">تخصص الأدلة: %1$s</string>
-    <string name="codex_member_distance_ready_format">على بعد %1$dم • جاهز</string>
     <string name="codex_leaderboard_eyebrow">لوحة صدارة الحي</string>
     <string name="codex_leaderboard_title_format">أفضل المستكشفين الأسبوعيين في %1$s</string>
     <string name="codex_leaderboard_stats_format">%1$s • %2$d معالم</string>
     <string name="codex_xp_score_format">%1$d XP</string>
-    <string name="codex_resonance_bonus_format">+%1$d رنين</string>
     <string name="codex_landmark_prefix_format">المعلم: %1$s</string>
     <string name="codex_quest_status_stops_format">%1$s • %2$d/%3$d محطات</string>
-    <string name="codex_quest_xp_dist_format">+%1$d XP • %2$dم</string>
     <string name="vault_filter_all_format">الكل (%1$d)</string>
     <string name="vault_filter_artifacts_format">الآثار (%1$d)</string>
     <string name="vault_filter_badges_format">الشارات (%1$d)</string>
@@ -336,7 +239,7 @@
     <string name="support_us_eyebrow">ادعمنا</string>
     <string name="support_indie_title">ادعم التطوير المستقل</string>
     <string name="support_static_badge">ثابت • بدون نوافذ منبثقة</string>
-    <string name="support_adfree_desc">SideQuest خالٍ 100% من الإعلانات ويحترم الخصوصية. يمكنك الدعم عبر PayPal أو Ko-fi.</string>
+    <string name="support_adfree_desc" formatted="false">SideQuest خالٍ 100% من الإعلانات ويحترم الخصوصية. يمكنك الدعم عبر PayPal أو Ko-fi.</string>
     <string name="support_custom_amount_label">مبلغ مخصص (USD) — اختياري (النشط: $%1$s USD)</string>
     <string name="support_copy_btn">نسخ</string>
     <string name="support_scan_qr_format">امسح عبر PayPal أو التطبيق البنكي ($%1$s USD)</string>
@@ -360,22 +263,9 @@
     <string name="sign_out_adventurer_btn">تسجيل الخروج من حساب المغامر</string>
     <string name="support_banner_desc">انتقل إلى الإعدادات ← دعم التطوير (PayPal / Ko-fi وGoogle Play Premium).</string>
     <string name="open_btn">فتح</string>
-
-    <!-- Free-Tier Handling, Fallback Architecture & Quota Recovery Strings -->
     <string name="quota_soft_nudge_format">استهلكت %1$d%% من حصة الذكاء الاصطناعي القياسية اليوم (%2$d فحصًا متبقيًا • يُعاد الضبط خلال %3$s)</string>
-    <string name="quota_switch_to_eco_lite">التبديل إلى وضع Eco Lite</string>
     <string name="quota_eco_lite_active_pill">⚡ وضع Eco Lite نشط (تمديد الحصة 3x-5x)</string>
-    <string name="quota_recovery_title">استرداد الحصة الذكي</string>
-    <string name="quota_recovery_subtitle">واصل استكشافك عبر خيارات الاسترداد الذاتية</string>
-    <string name="quota_suggestion_grace_title">اطلب رصيد السماح لمرة واحدة (+3 رصيد مجاني)</string>
     <string name="quota_suggestion_grace_desc">في منتصف مهمة؟ احصل على +3 أرصدة سماح مجانية (مرة يوميًا) لإتمام ما تعمل عليه الآن.</string>
-    <string name="quota_suggestion_grace_btn">احصل على +3 رصيد مجاني</string>
-    <string name="quota_suggestion_eco_title">أعد المحاولة عبر Eco Lite AI (سريع وموفر للحصة)</string>
-    <string name="quota_suggestion_eco_desc">نفّذ هذا الطلب باستخدام Eco Lite AI — يستخدم فئة نماذج أخف وأسرع بتوافر مجاني أعلى.</string>
-    <string name="quota_suggestion_eco_btn">تفعيل Eco Lite AI</string>
-    <string name="quota_suggestion_local_title">استخدم البديل المحلي بدون حصة</string>
-    <string name="quota_suggestion_local_desc">لا تفقد تقدمك أبدًا! استخدم التوليد المحلي على الجهاز أو تعهد المشي أو شعارات Canvas المحلية بـ 0 رصيد سحابي.</string>
-    <string name="quota_suggestion_local_btn">استخدام البديل بدون حصة</string>
     <string name="quota_suggestion_wait_format">تتجدد حصتك المجانية تلقائيًا خلال %1$s (عند منتصف الليل).</string>
     <string name="quota_value_receipt_eyebrow">إيصال قيمة الذكاء الاصطناعي لليوم</string>
     <string name="quota_value_receipt_title">ملخص قيمة المستكشف الخاص بك</string>
@@ -386,22 +276,16 @@
     <string name="quota_pro_desc">حدود يومية أعلى بـ 10 أضعاف، نماذج أساسية ذات أولوية، وسجل يوميات سحابي غير محدود.</string>
     <string name="quota_byok_title">مفتاح Gemini API مخصص (BYOK)</string>
     <string name="quota_byok_desc">مطور أو مستخدم متقدم؟ اضبط مفتاحك الخاص في AI Studio Secrets للتمرير المباشر.</string>
-
-    <!-- Authentication & Account -->
     <string name="auth_error_missing_config">إعدادات تسجيل الدخول بحساب Google مفقودة.</string>
     <string name="auth_error_client_id_unconfigured">لم يتم ضبط معرّف عميل تسجيل الدخول بحساب Google بعد.</string>
     <string name="auth_error_unexpected_credential">تم استلام نوع بيانات اعتماد غير متوقع.</string>
     <string name="auth_error_signin_failed">فشل تسجيل الدخول بحساب Google.</string>
     <string name="auth_hero_banner_cd">لافتة خريطة SideQuest RPG الرئيسية</string>
     <string name="guest_explorer_name">مستكشف ضيف</string>
-
-    <!-- Splash Screen -->
     <string name="splash_stage_1">معايرة بوصلة GPS وخطوط الطاقة الواقعية...</string>
     <string name="splash_stage_2">مزامنة حدائق ولوحات ومقاهي OpenStreetMap...</string>
     <string name="splash_stage_3">إيقاظ سيد الزنزانة الصوتي Gemini...</string>
     <string name="splash_compass_cd">شعار بوصلة SideQuest</string>
-
-    <!-- Main Chrome & Navigation -->
     <string name="header_level_rank_xp_format">المستوى %1$d %2$s • %3$d XP</string>
     <string name="header_level_xp_format">المستوى %1$d • %2$d XP</string>
     <string name="narrator_tagline_format">%1$s: %2$s</string>
@@ -416,8 +300,6 @@
     <string name="invite_share_body">انضم إليّ في SideQuest — حوّل مشيك اليومي إلى لعبة RPG صوتية حية! رمز النقابة: SIDEQUEST-VIP</string>
     <string name="invite_share_chooser">دعوة مستكشف</string>
     <string name="cd_share_invite">مشاركة الدعوة</string>
-
-    <!-- Quota Recovery & Value Receipt -->
     <string name="quota_left_format">متبقي %1$d</string>
     <string name="quota_eco_nudge_subtitle">فعّل وضع Eco Lite لتمديد الحصة المتبقية بمقدار 3 إلى 5 أضعاف.</string>
     <string name="quota_eco_lite_short">Eco Lite</string>
@@ -453,7 +335,6 @@
     <string name="quota_stat_relics_label">الآثار والبطاقات المصنوعة</string>
     <string name="quota_stat_relics_val">%1$d تحفة</string>
     <string name="quota_stat_walk_label">مشي الاستكشاف النشط</string>
-    <string name="quota_stat_walk_val">%1$dم (%2$d مهام)</string>
     <string name="quota_upgrade_paths_header">مسارات ترقية مرنة (لأنماط المشي المختلفة):</string>
     <string name="quota_sync_title">مزامنة ونسخ احتياطي لحساب Google</string>
     <string name="quota_sync_desc">سجّل الدخول بحساب Google مجانًا لفتح المزامنة السحابية بين الأجهزة والنسخ الاحتياطي لليوميات وحصة Starter القياسية.</string>
@@ -462,8 +343,6 @@
     <string name="quota_badge_best_value">أفضل قيمة</string>
     <string name="quota_badge_byok">تمرير مباشر</string>
     <string name="quota_close_receipt_btn">إغلاق الإيصال</string>
-
-    <!-- Dungeon Master Chat -->
     <string name="dm_speech_prompt_field">تحدث بملاحظتك الميدانية لتفريغها عبر Gemini...</string>
     <string name="dm_speech_prompt_chat_format">تحدث إلى %1$s...</string>
     <string name="dm_this_landmark">هذا المعلم</string>
@@ -481,7 +360,6 @@
     <string name="dm_quota_checks_format">%1$d/%2$d فحص • يُعاد الضبط %3$s</string>
     <string name="dm_verifying">جارٍ التحقق...</string>
     <string name="dm_crafting">جارٍ الصنع...</string>
-    <string name="dm_cd_close_voice_log">إغلاق السجل الصوتي</string>
     <string name="dm_polishing">جارٍ التنقيح...</string>
     <string name="dm_mint_chronicle_btn">توثيق السجل (+140 XP)</string>
     <string name="dm_cd_speak">التحدث إلى سيد الزنزانة</string>
@@ -493,27 +371,17 @@
     <string name="dm_grounding_vision_format">Gemini Vision متعدد الوسائط • %1$s</string>
     <string name="dm_grounding_at_format">مرتبط بموقع %1$s</string>
     <string name="riddle_correct_prefix">صحيح</string>
-
-    <!-- Donation & Settings Support -->
     <string name="tier_1_label">المستوى 1</string>
     <string name="tier_1_title">إسبريسو الرائد</string>
-    <string name="tier_1_perks">شارة الداعم + 200 XP إضافية</string>
     <string name="tier_2_label">المستوى 2</string>
     <string name="tier_2_title">حصة إكسير الحانة</string>
-    <string name="tier_2_perks">شارة الداعم + شعار السيادة + 500 XP إضافية</string>
     <string name="tier_3_label">المستوى 3</string>
     <string name="tier_3_title">فانوس رسام الخرائط</string>
-    <string name="tier_3_perks">شارة الداعم + تعزيز تذكرة النقابة + 1,000 XP إضافية</string>
     <string name="tier_4_label">المستوى 4</string>
     <string name="tier_4_title">راعي النقابة الأعظم</string>
-    <string name="tier_4_perks">شارة الداعم + أثر الراعي المؤسس + 2,500 XP إضافية</string>
-    <string name="donation_preset_1_label">$3 USD</string>
     <string name="donation_preset_1_subtitle">إسبريسو الصباح</string>
-    <string name="donation_preset_2_label">$5 USD</string>
     <string name="donation_preset_2_subtitle">زاد المسار</string>
-    <string name="donation_preset_3_label">$10 USD</string>
     <string name="donation_preset_3_subtitle">زيت الفانوس</string>
-    <string name="donation_preset_4_label">$25 USD</string>
     <string name="donation_preset_4_subtitle">راعي النقابة</string>
     <string name="cd_back_to_settings">العودة إلى الإعدادات</string>
     <string name="support_paypal_usd_format">PayPal ($%1$s USD)</string>
@@ -548,8 +416,6 @@
     <string name="support_card_eyebrow">دعم التطوير</string>
     <string name="support_opening_link_format">جارٍ فتح %1$s (%2$s) — تم نسخ الرابط إلى الحافظة أيضًا!</string>
     <string name="support_copied_link_format">تم نسخ رابط %1$s إلى الحافظة: %2$s</string>
-
-    <!-- Onboarding & Lifecycle Prompts -->
     <string name="onboarding_prev_step_cd">الخطوة السابقة</string>
     <string name="onboarding_radar_image_cd">رادار SideQuest للعالم الحقيقي</string>
     <string name="onboarding_step1_b1_title">استكشاف مباشر عبر OpenStreetMap و GPS</string>
@@ -578,8 +444,6 @@
     <string name="lifecycle_view_log">عرض سجل الأحداث</string>
     <string name="share_app_invite_text_format">🧭 انضم إليّ (%1$s) في SideQuest — لعبة RPG الصوتية في العالم الحقيقي! لقد أكملت %2$d مهمة مشي عبر الحدائق واللوحات والمقاهي. %3$s</string>
     <string name="share_app_chooser">مشاركة SideQuest</string>
-
-    <!-- Quest Journal -->
     <string name="journal_chronicle_narration_format">اكتملت في %1$s. %2$s</string>
     <string name="journal_default_location">سان فرانسيسكو — إمباركاديرو</string>
     <string name="journal_default_quest_name">ظلال قوس العبّارة</string>
@@ -587,7 +451,6 @@
     <string name="journal_cd_back">يوميات المهام</string>
     <string name="journal_cd_search">البحث في يوميات المهام</string>
     <string name="journal_cd_clear_search">مسح البحث</string>
-    <string name="journal_share_body_format">📜 يوميات SideQuest — مهمة مكتملة\n⚔️ المهمة: %1$s\n📍 الموقع: %2$s\n🗓️ تاريخ الإتمام: %3$s\n✨ المكافآت: +%4$d XP • %5$dم مشيًا (%6$d/%7$d محطة)\n🧭 نقاط المسار: %8$s\n📜 %9$s</string>
     <string name="journal_share_chooser">مشاركة إدخال يوميات المهام</string>
     <string name="journal_in_progress_format">قيد التنفيذ (%1$d/%2$d)</string>
     <string name="journal_xp_badge_format">+%1$d XP</string>
@@ -599,37 +462,23 @@
     <string name="journal_cd_delete">حذف إدخال يوميات المهام</string>
     <string name="journal_synced_just_now">تمت المزامنة • للتو</string>
     <string name="journal_completed_recently">اكتملت مؤخرًا</string>
-
-    <!-- Quest Map -->
-    <string name="map_pocket_distance_format">%1$s: %2$dم</string>
     <string name="map_cd_pocket_dm">تبديل سيد الزنزانة الجيبي بدون يدين</string>
     <string name="map_cd_auto_narration">تبديل السرد التلقائي</string>
-    <string name="map_walk_progress_format">%1$dم / %2$dم</string>
     <string name="map_cadence_reached">تم بلوغ هدف وتيرة المشي! (+100 XP)</string>
-    <string name="map_cadence_remaining_format">متبقي %1$dم اليوم</string>
-    <string name="map_atmosphere_bonus_format">%1$s (%2$s)</string>
     <string name="map_cd_search_location">بحث عن موقع</string>
-    <string name="map_cd_generate_quest">توليد مهمة</string>
     <string name="map_cd_scan_gps">مسح GPS المباشر</string>
     <string name="map_cd_offline_pack">حزمة الاستكشاف دون اتصال</string>
     <string name="map_share_walk_format">🗺️ SideQuest Walking RPG: %1$s\n🎭 النمط: %2$s (%3$s)\n📍 المعلم الحالي: %4$s (%5$s)\n🏆 التقدم: تم اجتياز %6$d/%7$d محطة واقعية في %8$s!</string>
     <string name="map_share_walk_chooser">مشاركة مشي SideQuest</string>
     <string name="map_voucher_code_label">رمز قسيمة SideQuest</string>
     <string name="map_cd_copy_code">نسخ الرمز</string>
-    <string name="map_copied_badge">تم النسخ</string>
     <string name="map_perk_claimed_format">تم استلام الميزة (%1$s)</string>
     <string name="map_claim_perk_btn">استلام ميزة الشريك (+100 XP)</string>
     <string name="map_bounty_claimed">تم استلام المكافأة</string>
-    <string name="map_hud_gps_walk_format">GPS %1$.4f, %2$.4f • %3$dم مشي</string>
     <string name="map_cd_cycle_zoom">تغيير تكبير الخريطة</string>
-    <string name="map_zoom_format">%1$.1fx</string>
-    <string name="map_waypoint_cleared_format">تم اجتياز المحطة %1$d/%2$d</string>
-    <string name="map_waypoint_stop_format">محطة %1$d/%2$d • %3$s</string>
     <string name="map_cd_share_passport">مشاركة جواز المهمة</string>
     <string name="map_cd_stop_voice">إيقاف السرد الصوتي</string>
     <string name="map_cd_play_voice">تشغيل السرد الصوتي</string>
-
-    <!-- Codex & Inventory -->
     <string name="codex_rank_title_format">%1$s • %2$s</string>
     <string name="codex_adventurer_fallback">مغامر</string>
     <string name="codex_level_format">مستوى %1$d</string>
@@ -645,10 +494,6 @@
     <string name="codex_activate_short">تفعيل</string>
     <string name="codex_satchel_empty_title">حقيبتك فارغة</string>
     <string name="codex_satchel_empty_desc">زُر حديقة حقيقية أو لوحة تاريخية أو مقهى على خريطة العالم ونفّذ إجراءً للحصول على آثار RPG!</string>
-    <string name="codex_quests_empty_title">لا توجد مهام مسجلة بعد</string>
-    <string name="codex_quests_empty_desc">ابدأ مهمة مشي على خريطة العالم أو انشر مسارًا أعلاه لتوثيق مغامراتك الواقعية في Cloud Firestore.</string>
-    <string name="codex_share_chronicle_format">📜 يوميات SideQuest: %1$s\n📍 %2$s\n🗓️ اكتملت: %3$s\n✨ %4$d/%5$d محطة (%6$dم) • +%7$d XP</string>
-    <string name="codex_share_chronicle_chooser">مشاركة سجل المهمة</string>
     <string name="codex_creator_default_title">فوانيس الحي القديم</string>
     <string name="codex_creator_default_landmark">لوحة قوس المسبك لعام 1898</string>
     <string name="codex_creator_default_riddle">ابحث عن وردة البوصلة الحديدية المدمجة في الممر واقرأ الشعار بصوت عالٍ.</string>
@@ -661,8 +506,6 @@
     <string name="codex_item_equipped">مجهّز</string>
     <string name="codex_item_equip_relic">تجهيز الأثر</string>
     <string name="codex_member_role_format">%1$s • %2$s</string>
-
-    <!-- Artifact & Badge Vault & Art Studio -->
     <string name="vault_rarity_all">كل الندرات</string>
     <string name="vault_rarity_legendary">أسطوري</string>
     <string name="vault_rarity_epic">ملحمي</string>
@@ -672,8 +515,6 @@
     <string name="vault_empty_artifacts_desc">اجتز المحطات على خريطة العالم أو امسح اللوحات عبر Gemini Vision أو اضغط على \"فهرسة اكتشاف ميداني\" أعلاه لحفظ التحف في Firestore.</string>
     <string name="vault_empty_badges_title">لا توجد شارات نقابة مطابقة</string>
     <string name="vault_empty_badges_desc">أكمل مهام المشي أو امسح المعالم عبر Gemini Vision أو حل ألغاز الفريق التعاونية لكسب شارات النقابة.</string>
-    <string name="vault_share_artifact_format">🧭 سجل الأثر في SIDEQUEST\n✨ %1$s [%2$s]\n📍 الأصل: %3$s (%4$s)\n🌐 الإحداثيات: %5$s\n⚡ الرنين: +%6$d • الطريقة: %7$s\n📜 النقش: \"%8$s\"\n🖋️ ملاحظات المستكشف: %9$s</string>
-    <string name="vault_share_artifact_chooser">مشاركة بطاقة الرحلة المصورة</string>
     <string name="vault_share_badge_format">🏅 تم فتح شعار نقابة SideQuest: %1$s [%2$s]\n📍 مُكتسب في: %3$s\n📜 السبب: %4$s</string>
     <string name="vault_share_badge_chooser">مشاركة شارة النقابة</string>
     <string name="vault_stat_artifacts">الآثار</string>
@@ -703,8 +544,6 @@
     <string name="studio_remix_btn">إعادة مزج الصورة (+125 XP)</string>
     <string name="studio_locked_remix_btn">مقفل (وضع Eco $0)</string>
     <string name="studio_cd_generated_art">فن الأثر المولّد بالذكاء الاصطناعي</string>
-
-    <!-- ViewModel Banners, Statuses & Error Messages -->
     <string name="vm_err_load_profile">تعذر تحميل ملف المغامر</string>
     <string name="vm_err_load_quest_log">تعذر تحميل سجل المهام</string>
     <string name="vm_err_load_journal">تعذر تحميل يوميات المهام</string>
@@ -742,7 +581,6 @@
     <string name="vm_vision_err_generic">واجه ماسح Vision خطأً.</string>
     <string name="vm_voucher_activated_format">تم تفعيل القسيمة! أظهر الرمز %1$s لدى %2$s (+100 XP)</string>
     <string name="vm_forge_need_2">اجمع أثرين على الأقل من المحطات أو عمليات المسح لاستخدام مصنع خيمياء الآثار!</string>
-    <string name="vm_forge_success_format">تم صياغة الأسطوري \'%1$s\' (+%2$d رنين و +225 XP)!</string>
     <string name="vm_forge_failed">فشل صياغة الأثر.</string>
     <string name="vm_artifact_removed">تمت إزالة الأثر من الخزنة.</string>
     <string name="vm_artifact_catalog_failed">فشلت فهرسة الأثر.</string>
@@ -813,63 +651,54 @@
     <string name="vm_you_explorer">أنت (مستكشف)</string>
     <string name="vm_you_suffix_format">%1$s (أنت)</string>
     <string name="vm_guild_pass_sovereign">سيّد تذكرة النقابة</string>
-    <string name="vm_active_explorer">مستكشف نشط</string>
     <string name="vm_sender_you_format">أنت (%1$s)</string>
-
-    <!-- Model Enum Display Labels -->
     <string name="style_cyberpunk_tagline">استطلاع نيون عبر النصب المشفرة ومقاهي السينث</string>
     <string name="style_victorian_tagline">باحث آثار في عصر مصابيح الغاز يكشف اللوحات المنسية والعجائب النباتية</string>
     <string name="style_arcane_tagline">باحث عن خطوط الطاقة الأسطورية يرسم البساتين المقدسة والرموز وحانات الخيمياء</string>
     <string name="style_noir_tagline">محقق تحت المطر يجمع أسرار المدينة على فنجان قهوة سوداء</string>
-
     <string name="rank_initiate_title">مبتدئ النقابة</string>
     <string name="rank_initiate_badge">المستوى I</string>
     <string name="rank_initiate_perk">XP أساسي 1.0x • قصص صوتية قياسية</string>
     <string name="rank_pathfinder_title">مستطلع المدن</string>
     <string name="rank_pathfinder_badge">المستوى II</string>
-    <string name="rank_pathfinder_perk">+10% XP إضافية • هوامش تاريخية عميقة</string>
+    <string name="rank_pathfinder_perk" formatted="false">+10% XP إضافية • هوامش تاريخية عميقة</string>
     <string name="rank_lorekeeper_title">سيد المعرفة</string>
     <string name="rank_lorekeeper_badge">المستوى III</string>
-    <string name="rank_lorekeeper_perk">+20% XP إضافية • تعزيز سقوط الآثار النادرة</string>
+    <string name="rank_lorekeeper_perk" formatted="false">+20% XP إضافية • تعزيز سقوط الآثار النادرة</string>
     <string name="rank_cartographer_title">رسام الخرائط الأعظم</string>
     <string name="rank_cartographer_badge">المستوى IV</string>
-    <string name="rank_cartographer_perk">+35% XP إضافية • أولوية مزايا المقاهي المحلية</string>
+    <string name="rank_cartographer_perk" formatted="false">+35% XP إضافية • أولوية مزايا المقاهي المحلية</string>
     <string name="rank_vanguard_title">الطليعة الأسطورية</string>
     <string name="rank_vanguard_badge">المستوى V</string>
-    <string name="rank_vanguard_perk">+50% XP إضافية • هالة النقابة الأسطورية</string>
-
+    <string name="rank_vanguard_perk" formatted="false">+50% XP إضافية • هالة النقابة الأسطورية</string>
     <string name="cat_plaque_rubbing">طبعة لوحة</string>
     <string name="cat_relic_shard">شظية أثر</string>
     <string name="cat_botanical_specimen">عينة نباتية</string>
     <string name="cat_brew_seal">ختم محمصة القهوة</string>
     <string name="cat_vision_scan">تحفة Vision البصرية</string>
     <string name="cat_creator_token">شعار الرائد</string>
-
     <string name="atmos_golden_hour_title">توهج خطوط الساعة الذهبية</string>
-    <string name="atmos_golden_hour_bonus">+25% XP إضافية ورنين عند النصب التذكارية</string>
+    <string name="atmos_golden_hour_bonus" formatted="false">+25% XP إضافية ورنين عند النصب التذكارية</string>
     <string name="atmos_noir_rain_title">ضباب الليل والمطر</string>
-    <string name="atmos_noir_rain_bonus">+25% XP إضافية ورنين عند اللوحات</string>
+    <string name="atmos_noir_rain_bonus" formatted="false">+25% XP إضافية ورنين عند اللوحات</string>
     <string name="atmos_solar_canopy_title">إزهار المظلة المشمسة</string>
-    <string name="atmos_solar_canopy_bonus">+25% XP إضافية ورنين في الحدائق</string>
+    <string name="atmos_solar_canopy_bonus" formatted="false">+25% XP إضافية ورنين في الحدائق</string>
     <string name="atmos_roaster_hour_title">خيمياء التحميص الصباحي</string>
-    <string name="atmos_roaster_hour_bonus">+25% XP إضافية ورنين في المقاهي</string>
-
+    <string name="atmos_roaster_hour_bonus" formatted="false">+25% XP إضافية ورنين في المقاهي</string>
     <string name="role_scout_title">كشاف الاستطلاع</string>
-    <string name="role_scout_perk">+20% مدى الرادار وتنبيهات القرب</string>
+    <string name="role_scout_perk" formatted="false">+20% مدى الرادار وتنبيهات القرب</string>
     <string name="role_scout_clue">يكتشف الرموز المعمارية واتجاهات البوصلة</string>
     <string name="role_lorekeeper_title">سيد المعرفة</string>
-    <string name="role_lorekeeper_perk">+25% XP إضافية على اللوحات والنصب</string>
+    <string name="role_lorekeeper_perk" formatted="false">+25% XP إضافية على اللوحات والنصب</string>
     <string name="role_lorekeeper_clue">يفك شفرة التواريخ والكتابات النحاسية</string>
     <string name="role_quartermaster_title">وكيل الخيمياء</string>
     <string name="role_quartermaster_perk">مضاعفة قسائم الحانات ورنين الآثار 2x</string>
     <string name="role_quartermaster_clue">يحدد المحامص المحلية والإكسير ومخابئ الإمداد</string>
-
     <string name="landmark_cat_park">حديقة الملاذ</string>
     <string name="landmark_cat_plaque">لوحة تاريخية</string>
     <string name="landmark_cat_coffee">بيت الإكسير / المقهى</string>
     <string name="landmark_cat_monument">نصب تذكاري</string>
     <string name="landmark_cat_museum">أرشيف المعرفة</string>
-
     <string name="event_app_launch">بدأت جلسة التطبيق</string>
     <string name="event_onboarding_completed">اكتملت الجولة التعريفية</string>
     <string name="event_quest_generated">تم توليد مهمة مشي بالذكاء الاصطناعي</string>
@@ -882,15 +711,12 @@
     <string name="event_prompt_shown">تم عرض الاقتراح الذكي</string>
     <string name="event_prompt_accepted">تم قبول الاقتراح الذكي</string>
     <string name="event_prompt_dismissed">تم رفض الاقتراح الذكي (تم تطبيق التهدئة)</string>
-
-    <!-- Map-First HUD, Live GPS & Compass, Expedition Hub & Branching Story -->
     <string name="hud_gps_live_active">تتبع القرب عبر GPS والبوصلة نشط.</string>
     <string name="hud_indoor_fallback_active">الوضع الداخلي نشط — اضغط على اقتراب خطوة للتقدم نحو المعلم.</string>
     <string name="hud_signal_live_gps">GPS مباشر</string>
     <string name="hud_signal_indoor">داخلي</string>
     <string name="hud_signal_remote">عن بُعد</string>
     <string name="hud_arrived_badge">تم الوصول</string>
-    <string name="hud_distance_bearing_format">%1$d م • %2$s</string>
     <string name="hud_step_closer_btn">اقترب خطوة</string>
     <string name="hud_expedition_hub_btn">المركز</string>
     <string name="hud_cd_expedition_hub">فتح مركز الرحلة</string>
@@ -920,8 +746,6 @@
     <string name="story_arc_decisions_header">قرارات الرحلة</string>
     <string name="story_branching_choices_title">خيارات القصة المتفرعة</string>
     <string name="story_branching_choices_subtitle">كل قرار يشكل مسارك ويمنحك مكافآت دائمة للمحطات اللاحقة.</string>
-
-    <!-- Voice Companion, Gear Loadout & Journal Analytics -->
     <string name="dm_speak_btn">تحدّث</string>
     <string name="dm_tools_btn">الأدوات</string>
     <string name="dm_tool_drawer_title">أدوات سيد الزنزانة</string>
@@ -950,8 +774,6 @@
     <string name="journal_story_paths_header">نهايات مسارات القصة المتشعبة</string>
     <string name="journal_recent_walks_chart_label">مسافات المشي الأخيرة</string>
     <string name="journal_analytics_empty_hint">أكمل رحلتك الأولى لعرض مخطط مسافات المشي ونهايات القصة.</string>
-
-    <!-- Photo Proof, Walking Streak & RPG Trophy Cards -->
     <string name="photo_proof_sheet_title">توثيق المعلم بالصورة</string>
     <string name="photo_proof_sheet_subtitle">التقط صورة حقيقية أو اختر من المعرض لربح خبرة إضافية وبطاقة تذكارية بصورتك.</string>
     <string name="photo_proof_camera_title">التقاط صورة بالكاميرا</string>
@@ -1034,7 +856,6 @@
     <string name="pocket_walk_status_speaking">جارٍ سرد المحطة…</string>
     <string name="pocket_walk_status_ready">الإرشاد الصوتي نشط</string>
     <string name="pocket_walk_cd_exit">إنهاء وضع الجيب</string>
-    <string name="pocket_walk_stop_progress_format">محطة %1$d من %2$d</string>
     <string name="pocket_walk_listen_btn">استمع للمحطة</string>
     <string name="pocket_walk_stop_audio">إيقاف الصوت</string>
     <string name="pocket_walk_step_closer">اقترب</string>
@@ -1058,8 +879,6 @@
     <string name="weekly_goal_claimed">تم الاستلام</string>
     <string name="weekly_goal_claim_format">استلم +%1$d XP</string>
     <string name="weekly_goal_claimed_banner_format">تم استلام الهدف الأسبوعي! +%1$d XP</string>
-
-    <!-- Cycle 7: Settings Accordion, Vault Progress & Distance Unit Parity -->
     <string name="settings_section_walking_title">المشي والصوت</string>
     <string name="settings_section_walking_subtitle">%1$s • سرعة الصوت %2$s</string>
     <string name="settings_section_ai_title">الذكاء الاصطناعي والبيانات</string>
@@ -1074,8 +893,6 @@
     <string name="quota_stat_walk_text_val">%1$s (%2$d مهام)</string>
     <string name="map_cadence_remaining_text_format">المتبقي اليوم %1$s</string>
     <string name="journal_share_body_text_format">📜 يوميات SideQuest — مهمة مكتملة\n⚔️ المهمة: %1$s\n📍 الموقع: %2$s\n🗓️ تاريخ الإتمام: %3$s\n✨ المكافآت: +%4$d XP • %5$sم مشيًا (%6$d/%7$d محطة)\n🧭 نقاط المسار: %8$s\n📜 %9$s</string>
-
-    <!-- Cycle 8: Co-Op Party Live Radar, Shared Waypoints & Audio Cues -->
     <string name="radar_hud_party_title">رادار الفريق • %1$d متصل • %2$d إشارات</string>
     <string name="radar_ping_btn">إشارة</string>
     <string name="radar_cd_toggle_panel">توسيع أو طي رادار الفريق</string>
@@ -1084,8 +901,6 @@
     <string name="radar_ping_broadcast_banner">تم بث إشارة نقطة الطريق للفريق التعاوني! +50 خبرة مشتركة</string>
     <string name="map_arrival_chime_title">تم الوصول لنقطة الطريق</string>
     <string name="map_arrival_chime_announcement">لقد وصلت إلى %1$s. التحدي الخاص بك جاهز.</string>
-
-    <!-- Cycle 9: Interactive DM Skill Checks & Collapsible Clean Map HUD -->
     <string name="skill_check_quick_chip">اختبار مهارة</string>
     <string name="skill_check_dm_intro_format">ظهر تحدٍ ميداني عند %1$s. ارمِ نرد d20 مع مكافآت عتادك وشخصيتك النشطة.</string>
     <string name="skill_check_dc_format">الصعوبة %1$d</string>
@@ -1110,7 +925,6 @@
     <string name="map_hud_hide_cd">إخفاء طبقات واجهة الخريطة</string>
     <string name="map_hud_show_btn">إظهار الواجهة</string>
     <string name="map_hud_show_cd">إظهار طبقات واجهة الخريطة</string>
-    <!-- Cycle 10: Journal Tabs, Monthly Recap Trophy Card, Saved Walks & DM Attribute Picker -->
     <string name="trophy_share_monthly_caption_format">ملخصي الشهري في SideQuest لشهر %1$s: مشيت %2$s عبر %3$d مهمات (+%4$d XP)! #SideQuestRPG</string>
     <string name="journal_tab_chronicles">السجلات</string>
     <string name="journal_tab_goals_stats">الأهداف والإحصاءات</string>
@@ -1131,7 +945,6 @@
     <string name="dm_skill_picker_toggle_cd">اختيار سمة اختبار المهارة</string>
     <string name="dm_skill_picker_prompt">اختر سمة للاختبار (تشمل مكافآت العتاد والشخصية):</string>
     <string name="dm_skill_picker_auto">تلقائي</string>
-    <!-- Cycle 11: Hero RPG Stats Radar, Relic Upgrade Forge, Map Stat Pill & Explorer Rank-Up Banner -->
     <string name="hero_stats_kicker">بطاقة إحصاءات البطل</string>
     <string name="hero_stats_power_format">قوة %1$d</string>
     <string name="hero_stats_xp_bonus_format">+%1$d%% XP</string>
@@ -1154,7 +967,7 @@
     <string name="daily_bounties_progress_format">تم إنجاز %1$d / %2$d مهمة مصغرة اليوم</string>
     <string name="daily_bounties_resets_format">متبقي %1$dس %2$dد</string>
     <string name="daily_bounties_streak_bonus_format">مكافأة السلسلة +%1$d%% نشطة (%2$d أيام)</string>
-    <string name="daily_bounties_streak_tip">امشِ يومين متتاليين أو أكثر لزيادة خبرة المكافآت حتى +50%</string>
+    <string name="daily_bounties_streak_tip" formatted="false">امشِ يومين متتاليين أو أكثر لزيادة خبرة المكافآت حتى +50%</string>
     <string name="daily_bounties_all_clear_title">صندوق الإنجاز اليومي</string>
     <string name="daily_bounties_all_clear_desc_format">أنهِ جميع المهام اليومية الـ3 مقابل +%1$d خبرة</string>
     <string name="daily_bounty_walk_title_format">امشِ %1$s اليوم</string>
@@ -1245,4 +1058,45 @@
     <string name="badge_cat_supporter">داعم</string>
     <string name="badge_cat_forge">المصهر</string>
     <string name="journal_default_explorer">مستكشف SideQuest</string>
+    <string name="codex_party_empty_hint">لا يوجد أعضاء فرقة بعد. شارك رمز الفرقة للتعاون.</string>
+    <string name="default_adventurer_name">مغامر</string>
+    <string name="guild_bounty_cafe_desc">زر أي مقهى كنقطة طريق لكسب خبرة إضافية.</string>
+    <string name="guild_bounty_cafe_perk">+150 XP</string>
+    <string name="guild_bounty_cafe_tag">مكافأة المقهى</string>
+    <string name="guild_bounty_cafe_title">خيمياء المحمصة المحلية</string>
+    <string name="guild_bounty_park_desc">استكشف حديقة لتسجيل خطواتك في الهواء الطلق.</string>
+    <string name="guild_bounty_park_perk">+125 XP</string>
+    <string name="guild_bounty_park_tag">مشي العافية</string>
+    <string name="guild_bounty_park_title">مسح مظلة الأشجار</string>
+    <string name="guild_bounty_plaque_desc">فك رموز لوحة تاريخية أو نصب تذكاري خلال مشيك.</string>
+    <string name="guild_bounty_plaque_perk">+175 XP</string>
+    <string name="guild_bounty_plaque_tag">مكافأة التراث</string>
+    <string name="guild_bounty_plaque_title">أصداء النحاس والحجر</string>
+    <string name="radar_party_empty_hint">لا يوجد رفاق بالقرب. اضغط إشارة لتحديد هذه النقطة.</string>
+    <string name="radar_ping_default_note">إشارة نقطة طريق من رادار الفرقة.</string>
+    <string name="tavern_vouchers_empty_hint">لا توجد امتيازات شركاء بعد. ثبّت مكاناً محلياً أو أنجز المهام.</string>
+    <string name="trophy_card_expedition_badge">رحلة</string>
+    <string name="trophy_card_explored_trail">المسار المستكشف</string>
+    <string name="trophy_card_fallback_title">رحلة SideQuest</string>
+    <string name="trophy_card_footer">RPG صوتية واقعية • مقتنى موثق</string>
+    <string name="trophy_card_header">سجل SIDEQUEST</string>
+    <string name="trophy_card_highlights_header">أبرز لحظات الرحلة</string>
+    <string name="trophy_card_monthly_badge">ملخص شهري</string>
+    <string name="trophy_card_monthly_header">ملخص سجل المشي</string>
+    <string name="trophy_card_path_badge_format">مسار %1$s</string>
+    <string name="trophy_card_stat_dist_walked">المسافة المقطوعة</string>
+    <string name="trophy_card_stat_distance">المسافة</string>
+    <string name="trophy_card_stat_quests">المهام المكتملة</string>
+    <string name="trophy_card_stat_stops_regions">المحطات • المناطق</string>
+    <string name="trophy_card_stat_total_xp">إجمالي الخبرة</string>
+    <string name="trophy_card_stat_waypoints">النقاط</string>
+    <string name="trophy_card_stat_xp">خبرة مكتسبة</string>
+    <string name="trophy_card_streak_badge_format">سلسلة %1$d يوم</string>
+    <string name="trophy_card_top_sector_format">أفضل قطاع: %1$s%2$s</string>
+    <string name="vm_partner_seal_format">ختم شريك %1$s</string>
+    <string name="vm_pocket_approach_speech_format">تنبيه اقتراب: %1$d متر %2$s إلى %3$s.</string>
+    <string name="vm_pocket_arrival_speech_format">وصلت إلى %1$s. %2$s التحدي: %3$s</string>
+    <string name="vm_sponsored_fact_format">مكان شريك محلي. الميزة: %1$s.</string>
+    <string name="vm_sponsored_name_format">%1$s (محطة شريك)</string>
+    <string name="vm_voucher_terms_sponsored">أُضيف إلى رادارك النشط.</string>
 </resources>

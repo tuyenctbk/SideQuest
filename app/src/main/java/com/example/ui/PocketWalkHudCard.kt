@@ -26,7 +26,7 @@ import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Coffee
-import androidx.compose.material.icons.filled.DirectionsWalk
+import androidx.compose.material.icons.automirrored.filled.DirectionsWalk
 import androidx.compose.material.icons.filled.Headphones
 import androidx.compose.material.icons.filled.Park
 import androidx.compose.material.icons.filled.PlayArrow
@@ -329,7 +329,7 @@ fun PocketWalkHudCard(
                     modifier = Modifier.weight(1f)
                 )
                 PocketWalkMetricPill(
-                    icon = Icons.Default.DirectionsWalk,
+                    icon = Icons.AutoMirrored.Filled.DirectionsWalk,
                     label = stringResource(id = R.string.pocket_walk_metric_session_label),
                     value = "${guideMetrics.activeWalkMinutes}m • ${distanceUnit.formatShort(guideMetrics.distanceWalkedMeters)}",
                     accent = ArcaneEmerald,
@@ -586,7 +586,7 @@ fun PocketWalkHudCard(
                         border = BorderStroke(1.dp, CyberCyan.copy(alpha = 0.65f))
                     ) {
                         Icon(
-                            imageVector = Icons.Default.DirectionsWalk,
+                            imageVector = Icons.AutoMirrored.Filled.DirectionsWalk,
                             contentDescription = null,
                             tint = CyberCyan,
                             modifier = Modifier.size(18.dp)

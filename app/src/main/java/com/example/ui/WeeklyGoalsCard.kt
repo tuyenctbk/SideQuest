@@ -16,7 +16,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.DirectionsWalk
+import androidx.compose.material.icons.automirrored.filled.DirectionsWalk
 import androidx.compose.material.icons.filled.Flag
 import androidx.compose.material.icons.filled.Place
 import androidx.compose.material.icons.filled.Route
@@ -121,7 +121,7 @@ fun WeeklyGoalsCard(
 
                 val (icon, tint, titleRes) = when (goal) {
                     WeeklyGoalType.DISTANCE -> Triple(
-                        Icons.Default.DirectionsWalk,
+                        Icons.AutoMirrored.Filled.DirectionsWalk,
                         CyberCyan,
                         R.string.weekly_goal_distance_title
                     )

@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">SideQuest</string>
-    <string name="app_tagline">RPG audio dunia nyata &amp; panduan jalan santai interaktif</string>
     <string name="sign_in_with_google">Masuk dengan Google</string>
     <string name="sign_in_as_guest">Lanjutkan sebagai Penjelajah Tamu</string>
     <string name="auth_subtitle">Ubah jalan kaki harian menjadi RPG audio berbalut AI yang terhubung dengan taman, prasasti, dan kedai kopi asli.</string>
@@ -13,7 +12,6 @@
     <string name="auth_feature_2_desc">Menceritakan kisah lewat audio dan merespons pilihan Anda secara real-time.</string>
     <string name="auth_feature_3_title">Inventaris dan lencana di Cloud Firestore</string>
     <string name="auth_feature_3_desc">Kumpulkan relik RPG, buka lencana kehormatan, dan rekam rute jalan Anda.</string>
-    <string name="sign_out">Keluar</string>
     <string name="tab_map_quest">Peta Dunia</string>
     <string name="tab_dungeon_master">Dungeon Master</string>
     <string name="tab_codex_loot">Kodeks Guild</string>
@@ -21,90 +19,17 @@
     <string name="tab_settings">Pengaturan</string>
     <string name="action_close">Tutup</string>
     <string name="action_dismiss">Abaikan</string>
-    <string name="action_back">Kembali</string>
     <string name="action_next">Langkah Berikutnya</string>
     <string name="action_finish">Selesai &amp; Jelajahi</string>
-    <string name="action_cancel">Batal</string>
-    <string name="action_confirm">Konfirmasi</string>
-    <string name="action_save">Simpan</string>
-    <string name="action_delete">Hapus</string>
-    <string name="action_copy">Salin</string>
-    <string name="action_share">Bagikan</string>
-    <string name="action_search">Cari</string>
-    <string name="action_scan">Pindai</string>
-    <string name="action_clear">Bersihkan</string>
-    <string name="action_filter">Filter</string>
-    <string name="action_retry">Coba Lagi</string>
-    <string name="action_skip">Lewati Tur</string>
-    <string name="scan_gps_button">Pindai GPS Saya</string>
-    <string name="generate_ai_quest">Misi AI Baru</string>
-    <string name="open_google_maps">Buka Rute di Google Maps</string>
-    <string name="search_place_hint">Cari kota atau tengara (misal: Kyoto, Monas)...</string>
-    <string name="select_preset_region">Pilih Wilayah</string>
-    <string name="pocket_walk_mode_on">DM Saku Bebas Genggam Aktif</string>
-    <string name="pocket_walk_mode_off">DM Saku Dijeda</string>
-    <string name="pocket_walk_start">Mulai DM Saku</string>
-    <string name="pocket_walk_stop">Hentikan DM Saku</string>
-    <string name="daily_walk_goal">Target Irama Jalan Harian</string>
-    <string name="daily_step_boost">Catat +250m Irama Jalan</string>
     <string name="style_cyberpunk_title">Pramuka Cyberpunk</string>
     <string name="style_victorian_title">Sejarawan Victoria</string>
     <string name="style_arcane_title">Kartografer Arkana</string>
     <string name="style_noir_title">Detektif Noir</string>
-    <string name="dm_chat_title">Komunikasi Audio Dungeon Master</string>
-    <string name="dm_input_placeholder">Tanyakan DM tentang tengara terdekat atau tentukan tindakan Anda...</string>
-    <string name="dm_voice_log_button">Catatan Lapangan Suara</string>
-    <string name="dm_send_message">Kirim Tindakan</string>
-    <string name="dm_riddle_duel">Tantangan Teka-Teki</string>
-    <string name="dm_fact_check">Berkas Uji Fakta Sejarah</string>
-    <string name="dm_listening">Mendengarkan penjelajah...</string>
     <string name="journal_title">Jurnal Misi</string>
     <string name="journal_subtitle">Kronik Jalan Kaki Cloud Firestore</string>
-    <string name="journal_filter_completed">Hanya yang Selesai</string>
-    <string name="journal_filter_all">Semua Misi</string>
-    <string name="journal_empty_title">Belum ada misi yang tercatat</string>
-    <string name="journal_empty_desc">Berjalanlah ke tempat bersejarah terdekat untuk mengabadikan perjalanan Anda.</string>
     <string name="journal_completed_badge">SELESAI</string>
-    <string name="journal_active_badge">SEDANG BERJALAN</string>
     <string name="journal_log_manual_btn">Catat Misi Selesai Secara Manual</string>
-    <string name="codex_title">Kodeks Guild &amp; Inventaris</string>
-    <string name="codex_tab_all">Semua Koleksi</string>
-    <string name="codex_tab_artifacts">Artefak Ditemukan</string>
-    <string name="codex_tab_badges">Lencana Diraih</string>
-    <string name="codex_tab_inventory">Perlengkapan</string>
-    <string name="codex_empty_artifacts">Belum ada artefak terkumpul. Jelajahi titik tengara untuk mencari peninggalan.</string>
-    <string name="codex_empty_badges">Belum ada lambang kehormatan. Selesaikan tantangan berjalan untuk membukanya.</string>
-    <string name="codex_alchemy_forge">Tempa Alkimia Relik</string>
-    <string name="codex_relic_art_studio">Studio Seni Relik AI</string>
-    <string name="settings_title">Pengaturan &amp; Preferensi</string>
-    <string name="support_dev_title">Dukung Pengembangan</string>
-    <string name="support_dev_desc">Dukung aplikasi independen, bebas iklan, dan ramah privasi.</string>
-    <string name="support_paypal_btn">Dukung lewat PayPal</string>
-    <string name="support_kofi_btn">Dukung lewat Ko-fi</string>
-    <string name="support_qr_btn">Tampilkan Kode QR Langsung</string>
-    <string name="support_google_play_title">Google Play Premium</string>
-    <string name="support_google_play_upcoming">Pembelian dalam aplikasi segera hadir</string>
     <string name="supporter_active_badge">PENDUKUNG AKTIF</string>
-    <string name="onboarding_step_1_title">Radar Taktis Dunia Nyata</string>
-    <string name="onboarding_step_1_desc">Jadikan jalan santai luar ruangan sebagai petualangan interaktif.</string>
-    <string name="onboarding_step_2_title">Pilih Persona Narator Anda</string>
-    <string name="onboarding_step_2_desc">Pilih gaya bercerita favorit Anda dan dengarkan contoh suaranya.</string>
-    <string name="onboarding_step_3_title">AI Multimodal &amp; Jaminan Biaya Nol</string>
-    <string name="onboarding_step_3_desc">Pindai prasasti dengan Gemini Vision tanpa khawatir tagihan tersembunyi.</string>
-    <string name="onboarding_step_4_title">Kronik di Cloud Firestore</string>
-    <string name="onboarding_step_4_desc">Simpan misi yang selesai dan peninggalan berharga Anda secara permanen.</string>
-    <string name="prompt_rate_title">Menikmati SideQuest?</string>
-    <string name="prompt_rate_desc">Anda telah menjelajahi beberapa tempat bersejarah! Ulasan bintang sangat membantu pengguna lain menemukan kami.</string>
-    <string name="prompt_rate_action">Beri Nilai di Google Play (+100 XP)</string>
-    <string name="prompt_rate_later">Nanti Saja (21 hari)</string>
-    <string name="prompt_share_title">Ajak Rekan Penjelajah</string>
-    <string name="prompt_share_desc">Bagikan rute jalan kaki Anda dengan teman dan dapatkan bonus Guild XP.</string>
-    <string name="prompt_share_action">Bagikan Aplikasi (+75 XP)</string>
-    <string name="prompt_share_later">Lain Kali (14 hari)</string>
-    <string name="prompt_update_title">Pembaruan Tersedia</string>
-    <string name="prompt_update_desc">Versi SideQuest terbaru sudah siap dengan peta offline yang lebih lancar.</string>
-    <string name="prompt_update_action">Perbarui Sekarang</string>
-    <string name="prompt_update_later">Nanti (7 hari)</string>
     <string name="nav_map">Peta</string>
     <string name="nav_dungeon">Dungeon</string>
     <string name="nav_dm">DM</string>
@@ -112,9 +37,6 @@
     <string name="nav_codex">Kodeks</string>
     <string name="nav_settings">Setelan</string>
     <string name="choose_character_archetype">PILIH ARKETIPE KARAKTER</string>
-    <string name="pocket_dm_label">DM Saku</string>
-    <string name="auto_voice_label">Suara Otomatis</string>
-    <string name="muted_label">Bisu</string>
     <string name="use_live_gps">Gunakan GPS Langsung</string>
     <string name="cache_offline_pack">Simpan Paket Offline</string>
     <string name="offline_pack_ready">Paket Offline: Siap</string>
@@ -133,16 +55,13 @@
     <string name="partner_venue_label">Nama Tempat / Kafe</string>
     <string name="partner_venue_placeholder">mis. Kedai Kopi &amp; Buku Lokal</string>
     <string name="partner_offer_label">Promo Penjelajah</string>
-    <string name="partner_offer_placeholder">mis. Diskon 20% Kopi Spesial</string>
+    <string name="partner_offer_placeholder" formatted="false">mis. Diskon 20% Kopi Spesial</string>
     <string name="pin_sponsored_stop_btn">Sematkan Titik Sponsor (+Voucher)</string>
     <string name="invite_explorer_title">UNDANG PENJELAJAH (+250 XP)</string>
     <string name="invite_explorer_desc">Bagikan undangan untuk uji coba Pas Serikat 7 hari.</string>
     <string name="invite_action_btn">Undang</string>
     <string name="dm_fact_check_chip">Cek Fakta (+110 XP)</string>
     <string name="dm_riddle_duel_chip">Duel Teka-Teki (+175 XP)</string>
-    <string name="dm_voice_log_chip">Catatan Suara (+140 XP)</string>
-    <string name="dm_voice_field_placeholder">Jelaskan detail arsitektur, prasasti, atau temuan...</string>
-    <string name="catalog_note_placeholder">Masukkan catatan observasi...</string>
     <string name="splash_subtitle">SOLOPRONO • RPG AUDIO DUNIA NYATA</string>
     <string name="splash_tap_to_enter">Ketuk di mana saja untuk masuk</string>
     <string name="session_quota_format">📊 Kuota Sesi: %1$d Cache • %2$d Flash Gratis • %3$d Gambar Berbayar</string>
@@ -150,7 +69,6 @@
 • Pra-muat Cerita Kota &amp; Paket Audio Offline
 • Perisai Rekor Harian &amp; Boost Tempa Relik</string>
     <string name="live_audio_narration_format">NARASI AUDIO LANGSUNG • %1$s</string>
-    <string name="anchored_at_format">Tertambat di: %1$s</string>
     <string name="local_sector">Sektor Lokal</string>
     <string name="live_voice_transcriber_title">TRANSKRIPTOR SUARA LANGSUNG (GEMINI AI)</string>
     <string name="spoken_field_obs_label">Observasi Lapangan Lisan</string>
@@ -183,7 +101,6 @@
     <string name="journal_local_sector">Sektor Eksplorasi Lokal</string>
     <string name="journal_date_completed_label">Selesai Pada</string>
     <string name="journal_started_on_label">Dimulai Pada</string>
-    <string name="journal_distance_stops_format">%1$dm • %2$d/%3$d titik</string>
     <string name="journal_waypoints_format">Titik: %1$s</string>
     <string name="journal_narrate_btn">Narasikan</string>
     <string name="journal_mark_complete_btn">Tandai Selesai</string>
@@ -191,21 +108,15 @@
     <string name="step_boost_btn">+250m Langkah (+50 XP)</string>
     <string name="world_atmosphere_format">ATMOSFER DUNIA: %1$s</string>
     <string name="shift_weather_btn">Ubah Cuaca ↻</string>
-    <string name="stops_progress_format">%1$d / %2$d Titik</string>
-    <string name="walk_stats_format">🚶 %1$dm • ~%2$d mnt • 🔥 %3$d kkal</string>
-    <string name="guild_pass_badge">PASS 1,5x</string>
     <string name="pinpointing_landmarks_desc">Mencari taman, plakat sejarah &amp; kafe + berkonsultasi dengan DM Gemini...</string>
     <string name="official_trails_header">JALUR WISATA &amp; WARISAN BUDAYA RESMI (1.5X XP)</string>
     <string name="daily_bounties_header">HADIAH GUILD HARIAN &amp; KEUNTUNGAN MITRA</string>
     <string name="tavern_vouchers_header">VOUCHER KEDAI (PROMO KAFE &amp; MUSEUM LOKAL)</string>
     <string name="trail_duration_format">%1$d mnt</string>
     <string name="launch_trail_btn">Mulai →</string>
-    <string name="tap_waypoint_hint">Ketuk pin mana saja di peta</string>
-    <string name="audio_lore_btn_format">Audio Cerita %1$s</string>
     <string name="real_landmark_intel">INFO LOKASI NYATA</string>
     <string name="gemini_vision_scanner">PEMINDAI RELIK GEMINI VISION</string>
     <string name="vision_reward_badge">+175 XP &amp; Relik Epik</string>
-    <string name="vision_scanner_desc">Arahkan kamera ke plakat atau fasad %1$s agar %2$s memeriksanya dengan Gemini Vision.</string>
     <string name="vision_analyzing_desc">Gemini Multimodal Vision menganalisis prasasti &amp; menempa relik...</string>
     <string name="vision_camera_btn">Kamera</string>
     <string name="vision_photo_btn">Foto</string>
@@ -213,7 +124,6 @@
     <string name="vision_verified_format">VISION TERVERIFIKASI • +%1$d XP</string>
     <string name="dismiss_btn">Tutup</string>
     <string name="minted_relic_format">Relik Epik Ditempa: %1$s</string>
-    <string name="choose_landmark_action_format">PILIH AKSI DI LOKASI INI (+%1$d XP &amp; \'%2$s\')</string>
     <string name="google_maps_btn">Google Maps</string>
     <string name="ask_dm_lore_btn">Tanya DM</string>
     <string name="onboarding_step_of_4">Langkah %1$d dari 4</string>
@@ -254,10 +164,6 @@
     <string name="lifecycle_share_btn">Bagikan</string>
     <string name="lifecycle_update_btn">Perbarui</string>
     <string name="lifecycle_tracked_events_format">Acara Terlacak (%1$d)</string>
-    <string name="codex_tab_artifacts_badges_format">Artefak &amp; Lencana (%1$d)</string>
-    <string name="codex_tab_satchel_forge_format">Tas &amp; Tempa (%1$d)</string>
-    <string name="codex_tab_quests_studio_format">Misi &amp; Studio (%1$d)</string>
-    <string name="codex_tab_party_rank">Party &amp; Peringkat</string>
     <string name="codex_open_full_journal_btn">Buka Jurnal Misi Lengkap</string>
     <string name="codex_creator_studio_eyebrow">STUDIO PEMBUAT MISI KREATOR</string>
     <string name="codex_creator_studio_title">Buat &amp; Terbitkan Jalur Lokal (+200 XP)</string>
@@ -275,15 +181,12 @@
     <string name="codex_select_party_role">PILIH PERAN PARTY</string>
     <string name="codex_role_perk_format">Keunggulan Peran: %1$s</string>
     <string name="codex_clue_specialty_format">Spesialisasi Petunjuk: %1$s</string>
-    <string name="codex_member_distance_ready_format">%1$dm jauhnya • Siap</string>
     <string name="codex_leaderboard_eyebrow">PAPAN PERINGKAT KAWASAN</string>
     <string name="codex_leaderboard_title_format">Penjelajah Terbaik Mingguan di %1$s</string>
     <string name="codex_leaderboard_stats_format">%1$s • %2$d Landmark</string>
     <string name="codex_xp_score_format">%1$d XP</string>
-    <string name="codex_resonance_bonus_format">+%1$d Resonansi</string>
     <string name="codex_landmark_prefix_format">Landmark: %1$s</string>
     <string name="codex_quest_status_stops_format">%1$s • %2$d/%3$d TITIK</string>
-    <string name="codex_quest_xp_dist_format">+%1$d XP • %2$dm</string>
     <string name="vault_filter_all_format">Semua (%1$d)</string>
     <string name="vault_filter_artifacts_format">Artefak (%1$d)</string>
     <string name="vault_filter_badges_format">Lencana (%1$d)</string>
@@ -336,7 +239,7 @@
     <string name="support_us_eyebrow">DUKUNG KAMI</string>
     <string name="support_indie_title">Dukung Pengembang Independen</string>
     <string name="support_static_badge">Statis • Tanpa Pop-Up</string>
-    <string name="support_adfree_desc">SideQuest 100% bebas iklan dan menjaga privasi. Pilih nominal dukungan via PayPal atau Ko-fi.</string>
+    <string name="support_adfree_desc" formatted="false">SideQuest 100% bebas iklan dan menjaga privasi. Pilih nominal dukungan via PayPal atau Ko-fi.</string>
     <string name="support_custom_amount_label">Jumlah Kustom (USD) — Opsional (Aktif: $%1$s USD)</string>
     <string name="support_copy_btn">Salin</string>
     <string name="support_scan_qr_format">Pindai dengan PayPal atau Aplikasi Bank ($%1$s USD)</string>
@@ -360,22 +263,9 @@
     <string name="sign_out_adventurer_btn">Keluar dari Akun Petualang</string>
     <string name="support_banner_desc">Buka Pengaturan → Dukung Pengembangan (PayPal / Ko-fi &amp; Google Play Premium).</string>
     <string name="open_btn">Buka</string>
-
-    <!-- Free-Tier Handling, Fallback Architecture & Quota Recovery Strings -->
     <string name="quota_soft_nudge_format">Anda telah menggunakan %1$d%% kuota AI standar hari ini (%2$d pemeriksaan tersisa • Reset dalam %3$s)</string>
-    <string name="quota_switch_to_eco_lite">Beralih ke Mode Eco Lite</string>
     <string name="quota_eco_lite_active_pill">⚡ Mode Eco Lite Aktif (Hemat Kuota 3x-5x)</string>
-    <string name="quota_recovery_title">Pemulihan Kuota Cerdas</string>
-    <string name="quota_recovery_subtitle">Lanjutkan eksplorasi dengan opsi pemulihan mandiri</string>
-    <string name="quota_suggestion_grace_title">Klaim Kredit Tenggang Sekali (+3 Kredit Gratis)</string>
     <string name="quota_suggestion_grace_desc">Sedang di tengah misi? Klaim +3 Kredit Tenggang Gratis (sekali sehari) untuk menyelesaikan tugas saat ini.</string>
-    <string name="quota_suggestion_grace_btn">Klaim +3 Kredit Gratis</string>
-    <string name="quota_suggestion_eco_title">Coba Lagi dengan Eco Lite AI (Cepat &amp; Hemat Kuota)</string>
-    <string name="quota_suggestion_eco_desc">Jalankan permintaan ini memakai Eco Lite AI — menggunakan tingkat model yang lebih ringan dan cepat dengan ketersediaan gratis lebih tinggi.</string>
-    <string name="quota_suggestion_eco_btn">Aktifkan Eco Lite AI</string>
-    <string name="quota_suggestion_local_title">Gunakan Alternatif Lokal Tanpa Kuota</string>
-    <string name="quota_suggestion_local_desc">Jangan pernah kehilangan progres! Gunakan sintesis di perangkat, validasi jalan kaki janji kehormatan, atau emblem Canvas lokal dengan 0 kredit cloud.</string>
-    <string name="quota_suggestion_local_btn">Gunakan Alternatif Tanpa Kuota</string>
     <string name="quota_suggestion_wait_format">Kuota gratis Anda otomatis direset dalam %1$s (saat tengah malam).</string>
     <string name="quota_value_receipt_eyebrow">STRUK NILAI AI HARI INI</string>
     <string name="quota_value_receipt_title">Ringkasan Nilai Penjelajah Anda</string>
@@ -386,22 +276,16 @@
     <string name="quota_pro_desc">Batas harian 10x lebih tinggi, model utama prioritas, dan riwayat jurnal cloud tanpa batas.</string>
     <string name="quota_byok_title">Kunci API Gemini Kustom (BYOK)</string>
     <string name="quota_byok_desc">Pengembang atau pengguna ahli? Atur kunci Anda sendiri di AI Studio Secrets untuk akses langsung.</string>
-
-    <!-- Authentication & Account -->
     <string name="auth_error_missing_config">Konfigurasi Login Google tidak ditemukan.</string>
     <string name="auth_error_client_id_unconfigured">ID klien Login Google belum dikonfigurasi.</string>
     <string name="auth_error_unexpected_credential">Tipe kredensial yang diterima tidak terduga.</string>
     <string name="auth_error_signin_failed">Login Google gagal.</string>
     <string name="auth_hero_banner_cd">Spanduk Utama Peta RPG SideQuest</string>
     <string name="guest_explorer_name">Penjelajah Tamu</string>
-
-    <!-- Splash Screen -->
     <string name="splash_stage_1">Menyelaraskan Kompas GPS &amp; Garis Energi Dunia Nyata...</string>
     <string name="splash_stage_2">Menyinkronkan Taman, Plakat &amp; Kafe OpenStreetMap...</string>
     <string name="splash_stage_3">Membangunkan Dungeon Master Audio Gemini...</string>
     <string name="splash_compass_cd">Emblem Kompas SideQuest</string>
-
-    <!-- Main Chrome & Navigation -->
     <string name="header_level_rank_xp_format">LVL %1$d %2$s • %3$d XP</string>
     <string name="header_level_xp_format">LVL %1$d • %2$d XP</string>
     <string name="narrator_tagline_format">%1$s: %2$s</string>
@@ -416,8 +300,6 @@
     <string name="invite_share_body">Gabung denganku di SideQuest — ubah jalan kaki harianmu jadi RPG Audio langsung! Kode Guild: SIDEQUEST-VIP</string>
     <string name="invite_share_chooser">Undang Penjelajah</string>
     <string name="cd_share_invite">Bagikan Undangan</string>
-
-    <!-- Quota Recovery & Value Receipt -->
     <string name="quota_left_format">%1$d tersisa</string>
     <string name="quota_eco_nudge_subtitle">Aktifkan Mode Eco Lite untuk memperpanjang sisa kuota 3x-5x lebih lama.</string>
     <string name="quota_eco_lite_short">Eco Lite</string>
@@ -453,7 +335,6 @@
     <string name="quota_stat_relics_label">Relik &amp; Kartu Pos Dibuat</string>
     <string name="quota_stat_relics_val">%1$d benda unik</string>
     <string name="quota_stat_walk_label">Eksplorasi Jalan Kaki Aktif</string>
-    <string name="quota_stat_walk_val">%1$dm (%2$d misi)</string>
     <string name="quota_upgrade_paths_header">Jalur Upgrade Fleksibel (Untuk Berbagai Gaya Jalan):</string>
     <string name="quota_sync_title">Sinkronisasi &amp; Cadangan Akun Google</string>
     <string name="quota_sync_desc">Masuk gratis dengan Google untuk membuka sinkronisasi cloud lintas perangkat, cadangan jurnal, dan kuota Starter standar.</string>
@@ -462,8 +343,6 @@
     <string name="quota_badge_best_value">NILAI TERBAIK</string>
     <string name="quota_badge_byok">AKSES LANGSUNG</string>
     <string name="quota_close_receipt_btn">Tutup Struk</string>
-
-    <!-- Dungeon Master Chat -->
     <string name="dm_speech_prompt_field">Ucapkan pengamatan lapangan Anda untuk transkripsi Gemini...</string>
     <string name="dm_speech_prompt_chat_format">Bicara ke %1$s...</string>
     <string name="dm_this_landmark">lokasi bersejarah ini</string>
@@ -481,7 +360,6 @@
     <string name="dm_quota_checks_format">%1$d/%2$d pemeriksaan • Reset %3$s</string>
     <string name="dm_verifying">Memverifikasi...</string>
     <string name="dm_crafting">Membuat...</string>
-    <string name="dm_cd_close_voice_log">Tutup Log Suara</string>
     <string name="dm_polishing">Memoles...</string>
     <string name="dm_mint_chronicle_btn">Cetak Kronik (+140 XP)</string>
     <string name="dm_cd_speak">Bicara ke Dungeon Master</string>
@@ -493,27 +371,17 @@
     <string name="dm_grounding_vision_format">Gemini Vision Multimodal • %1$s</string>
     <string name="dm_grounding_at_format">Berbasis di %1$s</string>
     <string name="riddle_correct_prefix">BENAR</string>
-
-    <!-- Donation & Settings Support -->
     <string name="tier_1_label">Tingkat 1</string>
     <string name="tier_1_title">Espresso Perintis</string>
-    <string name="tier_1_perks">Lencana Pendukung + 200 Bonus XP</string>
     <string name="tier_2_label">Tingkat 2</string>
     <string name="tier_2_title">Ransum Ramuan Kedai</string>
-    <string name="tier_2_perks">Lencana Pendukung + Lambang Penguasa + 500 Bonus XP</string>
     <string name="tier_3_label">Tingkat 3</string>
     <string name="tier_3_title">Lentera Kartografer</string>
-    <string name="tier_3_perks">Lencana Pendukung + Boost Kartu Guild + 1.000 Bonus XP</string>
     <string name="tier_4_label">Tingkat 4</string>
     <string name="tier_4_title">Pelindung Agung Guild</string>
-    <string name="tier_4_perks">Lencana Pendukung + Relik Pendiri + 2.500 Bonus XP</string>
-    <string name="donation_preset_1_label">$3 USD</string>
     <string name="donation_preset_1_subtitle">Espresso Pagi</string>
-    <string name="donation_preset_2_label">$5 USD</string>
     <string name="donation_preset_2_subtitle">Bekal Jalur</string>
-    <string name="donation_preset_3_label">$10 USD</string>
     <string name="donation_preset_3_subtitle">Minyak Lentera</string>
-    <string name="donation_preset_4_label">$25 USD</string>
     <string name="donation_preset_4_subtitle">Pelindung Guild</string>
     <string name="cd_back_to_settings">Kembali ke Pengaturan</string>
     <string name="support_paypal_usd_format">PayPal ($%1$s USD)</string>
@@ -548,8 +416,6 @@
     <string name="support_card_eyebrow">DUKUNG PENGEMBANGAN</string>
     <string name="support_opening_link_format">Membuka %1$s (%2$s) — tautan juga disalin ke papan klip!</string>
     <string name="support_copied_link_format">Tautan %1$s disalin ke papan klip: %2$s</string>
-
-    <!-- Onboarding & Lifecycle Prompts -->
     <string name="onboarding_prev_step_cd">Langkah sebelumnya</string>
     <string name="onboarding_radar_image_cd">Radar Dunia Nyata SideQuest</string>
     <string name="onboarding_step1_b1_title">Penemuan Langsung OpenStreetMap &amp; GPS</string>
@@ -578,8 +444,6 @@
     <string name="lifecycle_view_log">Lihat Log Acara</string>
     <string name="share_app_invite_text_format">🧭 Gabung denganku (%1$s) di SideQuest — RPG Audio dunia nyata! Aku sudah menyelesaikan %2$d misi jalan kaki di taman, plakat, dan kafe lokal. %3$s</string>
     <string name="share_app_chooser">Bagikan SideQuest</string>
-
-    <!-- Quest Journal -->
     <string name="journal_chronicle_narration_format">Selesai di %1$s. %2$s</string>
     <string name="journal_default_location">San Francisco — Embarcadero</string>
     <string name="journal_default_quest_name">Bayangan Lengkungan Feri</string>
@@ -587,7 +451,6 @@
     <string name="journal_cd_back">Jurnal Misi</string>
     <string name="journal_cd_search">Cari Jurnal Misi</string>
     <string name="journal_cd_clear_search">Hapus pencarian</string>
-    <string name="journal_share_body_format">📜 Jurnal SideQuest — Misi Selesai\n⚔️ Misi: %1$s\n📍 Lokasi: %2$s\n🗓️ Selesai: %3$s\n✨ Hadiah: +%4$d XP • %5$dm ditempuh (%6$d/%7$d titik)\n🧭 Titik Rute: %8$s\n📜 %9$s</string>
     <string name="journal_share_chooser">Bagikan Entri Jurnal Misi</string>
     <string name="journal_in_progress_format">SEDANG BERLANGSUNG (%1$d/%2$d)</string>
     <string name="journal_xp_badge_format">+%1$d XP</string>
@@ -599,37 +462,23 @@
     <string name="journal_cd_delete">Hapus Entri Jurnal Misi</string>
     <string name="journal_synced_just_now">Tersinkron • Baru saja</string>
     <string name="journal_completed_recently">Baru saja selesai</string>
-
-    <!-- Quest Map -->
-    <string name="map_pocket_distance_format">%1$s: %2$dm</string>
     <string name="map_cd_pocket_dm">Aktifkan/Nonaktifkan Pocket Dungeon Master Bebas Genggam</string>
     <string name="map_cd_auto_narration">Aktifkan/Nonaktifkan Narasi Otomatis</string>
-    <string name="map_walk_progress_format">%1$dm / %2$dm</string>
     <string name="map_cadence_reached">Target Ritme Tercapai! (+100 XP)</string>
-    <string name="map_cadence_remaining_format">Tersisa %1$dm hari ini</string>
-    <string name="map_atmosphere_bonus_format">%1$s (%2$s)</string>
     <string name="map_cd_search_location">Cari Lokasi</string>
-    <string name="map_cd_generate_quest">Buat Misi</string>
     <string name="map_cd_scan_gps">Pindai GPS Langsung</string>
     <string name="map_cd_offline_pack">Paket Ekspedisi Offline</string>
     <string name="map_share_walk_format">🗺️ SideQuest Walking RPG: %1$s\n🎭 Arketipe: %2$s (%3$s)\n📍 Lokasi Saat Ini: %4$s (%5$s)\n🏆 Progres: %6$d/%7$d perhentian nyata diselesaikan di %8$s!</string>
     <string name="map_share_walk_chooser">Bagikan Perjalanan SideQuest</string>
     <string name="map_voucher_code_label">Kode Voucher SideQuest</string>
     <string name="map_cd_copy_code">Salin Kode</string>
-    <string name="map_copied_badge">DISALIN</string>
     <string name="map_perk_claimed_format">Bonus Diklaim (%1$s)</string>
     <string name="map_claim_perk_btn">Klaim Bonus Mitra (+100 XP)</string>
     <string name="map_bounty_claimed">HADIAH DIKLAIM</string>
-    <string name="map_hud_gps_walk_format">GPS %1$.4f, %2$.4f • %3$dm jalan</string>
     <string name="map_cd_cycle_zoom">Ubah Pembesaran Peta</string>
-    <string name="map_zoom_format">%1$.1fx</string>
-    <string name="map_waypoint_cleared_format">TITIK %1$d/%2$d SELESAI</string>
-    <string name="map_waypoint_stop_format">PERHENTIAN %1$d/%2$d • %3$s</string>
     <string name="map_cd_share_passport">Bagikan Paspor Misi</string>
     <string name="map_cd_stop_voice">Hentikan Narasi Suara</string>
     <string name="map_cd_play_voice">Putar Narasi Suara</string>
-
-    <!-- Codex & Inventory -->
     <string name="codex_rank_title_format">%1$s • %2$s</string>
     <string name="codex_adventurer_fallback">Petualang</string>
     <string name="codex_level_format">LVL %1$d</string>
@@ -645,10 +494,6 @@
     <string name="codex_activate_short">Aktifkan</string>
     <string name="codex_satchel_empty_title">Tas Anda Kosong</string>
     <string name="codex_satchel_empty_desc">Kunjungi taman, plakat bersejarah, atau kafe nyata di Peta Dunia dan lakukan aksi untuk mengklaim relik RPG!</string>
-    <string name="codex_quests_empty_title">Belum Ada Misi Tercatat</string>
-    <string name="codex_quests_empty_desc">Mulai misi jalan kaki di Peta Dunia atau terbitkan jalur di atas untuk mencatat petualangan nyata Anda di Cloud Firestore.</string>
-    <string name="codex_share_chronicle_format">📜 Jurnal SideQuest: %1$s\n📍 %2$s\n🗓️ Selesai: %3$s\n✨ %4$d/%5$d perhentian (%6$dm) • +%7$d XP</string>
-    <string name="codex_share_chronicle_chooser">Bagikan Kronik Misi</string>
     <string name="codex_creator_default_title">Lentera Kawasan Lama</string>
     <string name="codex_creator_default_landmark">Plakat Gerbang Pengecoran 1898</string>
     <string name="codex_creator_default_riddle">Temukan mawar kompas besi yang tertanam di trotoar dan baca semboyannya dengan keras.</string>
@@ -661,8 +506,6 @@
     <string name="codex_item_equipped">Dipakai</string>
     <string name="codex_item_equip_relic">Pasang Relik</string>
     <string name="codex_member_role_format">%1$s • %2$s</string>
-
-    <!-- Artifact & Badge Vault & Art Studio -->
     <string name="vault_rarity_all">Semua Kelangkaan</string>
     <string name="vault_rarity_legendary">Legendaris</string>
     <string name="vault_rarity_epic">Epik</string>
@@ -672,8 +515,6 @@
     <string name="vault_empty_artifacts_desc">Selesaikan titik di Peta Dunia, pindai plakat dengan Gemini Vision, atau ketuk \'Katalogkan Temuan Lapangan\' di atas untuk menyimpan koleksi di Firestore.</string>
     <string name="vault_empty_badges_title">Tidak Ada Lencana Guild yang Cocok</string>
     <string name="vault_empty_badges_desc">Selesaikan misi jalan kaki, pindai tengara dengan Gemini Vision, atau pecahkan Teka-Teki Co-Op Regu untuk meraih Lencana Guild.</string>
-    <string name="vault_share_artifact_format">🧭 KRONIK ARTEFAK SIDEQUEST\n✨ %1$s [%2$s]\n📍 Asal: %3$s (%4$s)\n🌐 Koordinat: %5$s\n⚡ Resonansi: +%6$d • Metode: %7$s\n📜 Ukiran: \"%8$s\"\n🖋️ Catatan Penjelajah: %9$s</string>
-    <string name="vault_share_artifact_chooser">Bagikan Kartu Perjalanan Bergambar</string>
     <string name="vault_share_badge_format">🏅 Lambang Guild SideQuest Terbuka: %1$s [%2$s]\n📍 Diraih di: %3$s\n📜 Keterangan: %4$s</string>
     <string name="vault_share_badge_chooser">Bagikan Lencana Guild</string>
     <string name="vault_stat_artifacts">Artefak</string>
@@ -703,8 +544,6 @@
     <string name="studio_remix_btn">Remix Gambar (+125 XP)</string>
     <string name="studio_locked_remix_btn">Terkunci (Mode Eco $0)</string>
     <string name="studio_cd_generated_art">Karya Seni Relik AI</string>
-
-    <!-- ViewModel Banners, Statuses & Error Messages -->
     <string name="vm_err_load_profile">Gagal memuat profil petualang</string>
     <string name="vm_err_load_quest_log">Gagal memuat log misi</string>
     <string name="vm_err_load_journal">Gagal memuat jurnal misi</string>
@@ -742,7 +581,6 @@
     <string name="vm_vision_err_generic">Pemindai Vision mengalami kesalahan.</string>
     <string name="vm_voucher_activated_format">Voucher Aktif! Tunjukkan kode %1$s di %2$s (+100 XP)</string>
     <string name="vm_forge_need_2">Kumpulkan minimal 2 Relik dari titik atau pemindaian untuk memakai Tempa Alkimia Relik!</string>
-    <string name="vm_forge_success_format">Menempa Legendaris \'%1$s\' (+%2$d Resonansi &amp; +225 XP)!</string>
     <string name="vm_forge_failed">Gagal menempa relik.</string>
     <string name="vm_artifact_removed">Artefak dihapus dari Brankas.</string>
     <string name="vm_artifact_catalog_failed">Gagal mengatalogkan artefak.</string>
@@ -813,63 +651,54 @@
     <string name="vm_you_explorer">Anda (Penjelajah)</string>
     <string name="vm_you_suffix_format">%1$s (Anda)</string>
     <string name="vm_guild_pass_sovereign">Penguasa Kartu Guild</string>
-    <string name="vm_active_explorer">Penjelajah Aktif</string>
     <string name="vm_sender_you_format">Anda (%1$s)</string>
-
-    <!-- Model Enum Display Labels -->
     <string name="style_cyberpunk_tagline">Pengintaian bermandikan neon melintasi monumen terenkripsi &amp; kafe synth</string>
     <string name="style_victorian_tagline">Antikuaris era lampu gas yang mengungkap plakat terlupakan &amp; keajaiban botani</string>
     <string name="style_arcane_tagline">Pencari garis energi mitos yang memetakan hutan suci, rune &amp; kedai alkimia</string>
     <string name="style_noir_tagline">Detektif basah hujan yang merangkai rahasia kota sambil menyeruput kopi hitam</string>
-
     <string name="rank_initiate_title">Pemula Guild</string>
     <string name="rank_initiate_badge">Tingkat I</string>
     <string name="rank_initiate_perk">XP Dasar 1.0x • Cerita Audio Standar</string>
     <string name="rank_pathfinder_title">Perintis Kota</string>
     <string name="rank_pathfinder_badge">Tingkat II</string>
-    <string name="rank_pathfinder_perk">+10% Bonus XP • Catatan Kaki Sejarah Mendalam</string>
+    <string name="rank_pathfinder_perk" formatted="false">+10% Bonus XP • Catatan Kaki Sejarah Mendalam</string>
     <string name="rank_lorekeeper_title">Ahli Penjaga Cerita</string>
     <string name="rank_lorekeeper_badge">Tingkat III</string>
-    <string name="rank_lorekeeper_perk">+20% Bonus XP • Peningkatan Peluang Relik Langka</string>
+    <string name="rank_lorekeeper_perk" formatted="false">+20% Bonus XP • Peningkatan Peluang Relik Langka</string>
     <string name="rank_cartographer_title">Kartografer Agung</string>
     <string name="rank_cartographer_badge">Tingkat IV</string>
-    <string name="rank_cartographer_perk">+35% Bonus XP • Prioritas Bonus Kafe Lokal</string>
+    <string name="rank_cartographer_perk" formatted="false">+35% Bonus XP • Prioritas Bonus Kafe Lokal</string>
     <string name="rank_vanguard_title">Pelopor Mitos</string>
     <string name="rank_vanguard_badge">Tingkat V</string>
-    <string name="rank_vanguard_perk">+50% Bonus XP • Aura Guild Legendaris</string>
-
+    <string name="rank_vanguard_perk" formatted="false">+50% Bonus XP • Aura Guild Legendaris</string>
     <string name="cat_plaque_rubbing">Cetakan Plakat</string>
     <string name="cat_relic_shard">Pecahan Relik</string>
     <string name="cat_botanical_specimen">Spesimen Botani</string>
     <string name="cat_brew_seal">Segel Sangrai Kopi</string>
     <string name="cat_vision_scan">Koleksi Optik Vision</string>
     <string name="cat_creator_token">Lambang Perintis</string>
-
     <string name="atmos_golden_hour_title">Lonjakan Energi Jam Emas</string>
-    <string name="atmos_golden_hour_bonus">+25% Bonus XP &amp; Resonansi di Monumen</string>
+    <string name="atmos_golden_hour_bonus" formatted="false">+25% Bonus XP &amp; Resonansi di Monumen</string>
     <string name="atmos_noir_rain_title">Kabut &amp; Hujan Nokturnal</string>
-    <string name="atmos_noir_rain_bonus">+25% Bonus XP &amp; Resonansi di Plakat</string>
+    <string name="atmos_noir_rain_bonus" formatted="false">+25% Bonus XP &amp; Resonansi di Plakat</string>
     <string name="atmos_solar_canopy_title">Mekar Kanopi Bermandi Surya</string>
-    <string name="atmos_solar_canopy_bonus">+25% Bonus XP &amp; Resonansi di Taman</string>
+    <string name="atmos_solar_canopy_bonus" formatted="false">+25% Bonus XP &amp; Resonansi di Taman</string>
     <string name="atmos_roaster_hour_title">Alkimia Sangrai Pagi</string>
-    <string name="atmos_roaster_hour_bonus">+25% Bonus XP &amp; Resonansi di Kedai Kopi</string>
-
+    <string name="atmos_roaster_hour_bonus" formatted="false">+25% Bonus XP &amp; Resonansi di Kedai Kopi</string>
     <string name="role_scout_title">Pramuka Pengintai</string>
-    <string name="role_scout_perk">+20% Jangkauan Radar &amp; Peringatan Jarak</string>
+    <string name="role_scout_perk" formatted="false">+20% Jangkauan Radar &amp; Peringatan Jarak</string>
     <string name="role_scout_clue">Mendeteksi simbol arsitektur &amp; arah kompas</string>
     <string name="role_lorekeeper_title">Ahli Penjaga Cerita</string>
-    <string name="role_lorekeeper_perk">+25% Bonus XP di Plakat &amp; Monumen</string>
+    <string name="role_lorekeeper_perk" formatted="false">+25% Bonus XP di Plakat &amp; Monumen</string>
     <string name="role_lorekeeper_clue">Memecahkan angka tahun bersejarah &amp; ukiran kuningan</string>
     <string name="role_quartermaster_title">Kepala Perbekalan Alkimia</string>
     <string name="role_quartermaster_perk">2x Bonus Voucher Kedai &amp; Resonansi Relik</string>
     <string name="role_quartermaster_clue">Mengidentifikasi sangrai lokal, ramuan &amp; simpanan tersembunyi</string>
-
     <string name="landmark_cat_park">Taman Suaka</string>
     <string name="landmark_cat_plaque">Plakat Bersejarah</string>
     <string name="landmark_cat_coffee">Rumah Ramuan / Kopi</string>
     <string name="landmark_cat_monument">Monumen Ikonik</string>
     <string name="landmark_cat_museum">Arsip Cerita</string>
-
     <string name="event_app_launch">Sesi Aplikasi Dimulai</string>
     <string name="event_onboarding_completed">Tur Pengenalan Selesai</string>
     <string name="event_quest_generated">Misi Jalan Kaki AI Dibuat</string>
@@ -882,15 +711,12 @@
     <string name="event_prompt_shown">Saran Cerdas Ditampilkan</string>
     <string name="event_prompt_accepted">Saran Cerdas Diterima</string>
     <string name="event_prompt_dismissed">Saran Cerdas Ditolak (Jeda Diterapkan)</string>
-
-    <!-- Map-First HUD, Live GPS & Compass, Expedition Hub & Branching Story -->
     <string name="hud_gps_live_active">Jarak GPS langsung &amp; arah kompas aktif.</string>
     <string name="hud_indoor_fallback_active">Mode dalam ruangan aktif — ketuk Maju Selangkah untuk mendekati lokasi.</string>
     <string name="hud_signal_live_gps">GPS LANGSUNG</string>
     <string name="hud_signal_indoor">INDOOR</string>
     <string name="hud_signal_remote">JARAK JAUH</string>
     <string name="hud_arrived_badge">TIBA</string>
-    <string name="hud_distance_bearing_format">%1$dm • %2$s</string>
     <string name="hud_step_closer_btn">Maju Selangkah</string>
     <string name="hud_expedition_hub_btn">Hub</string>
     <string name="hud_cd_expedition_hub">Buka Hub Ekspedisi</string>
@@ -920,8 +746,6 @@
     <string name="story_arc_decisions_header">Keputusan Ekspedisi</string>
     <string name="story_branching_choices_title">Pilihan Cerita Bercabang</string>
     <string name="story_branching_choices_subtitle">Setiap keputusan membentuk jalurmu dan memberi bonus permanen untuk pos berikutnya.</string>
-
-    <!-- Voice Companion, Gear Loadout & Journal Analytics -->
     <string name="dm_speak_btn">Bicara</string>
     <string name="dm_tools_btn">Alat</string>
     <string name="dm_tool_drawer_title">Alat Dungeon Master</string>
@@ -950,8 +774,6 @@
     <string name="journal_story_paths_header">AKHIR JALUR CERITA BERCABANG</string>
     <string name="journal_recent_walks_chart_label">JARAK JALAN TERBARU</string>
     <string name="journal_analytics_empty_hint">Selesaikan ekspedisi pertamamu untuk melihat grafik jarak jalan dan akhir cerita.</string>
-
-    <!-- Photo Proof, Walking Streak & RPG Trophy Cards -->
     <string name="photo_proof_sheet_title">Bukti Foto Lokasi</string>
     <string name="photo_proof_sheet_subtitle">Ambil foto langsung atau pilih dari galeri untuk bonus XP dan Kartu Trofi bergambar.</string>
     <string name="photo_proof_camera_title">Ambil Foto Kamera Langsung</string>
@@ -1034,7 +856,6 @@
     <string name="pocket_walk_status_speaking">Menceritakan titik…</string>
     <string name="pocket_walk_status_ready">Panduan audio aktif</string>
     <string name="pocket_walk_cd_exit">Keluar Mode Saku</string>
-    <string name="pocket_walk_stop_progress_format">TITIK %1$d DARI %2$d</string>
     <string name="pocket_walk_listen_btn">Dengarkan Titik</string>
     <string name="pocket_walk_stop_audio">Hentikan Audio</string>
     <string name="pocket_walk_step_closer">Lebih Dekat</string>
@@ -1058,8 +879,6 @@
     <string name="weekly_goal_claimed">Diklaim</string>
     <string name="weekly_goal_claim_format">Klaim +%1$d XP</string>
     <string name="weekly_goal_claimed_banner_format">Target mingguan diklaim! +%1$d XP</string>
-
-    <!-- Cycle 7: Settings Accordion, Vault Progress & Distance Unit Parity -->
     <string name="settings_section_walking_title">Jalan &amp; Audio</string>
     <string name="settings_section_walking_subtitle">%1$s • suara %2$s</string>
     <string name="settings_section_ai_title">AI &amp; Data</string>
@@ -1074,8 +893,6 @@
     <string name="quota_stat_walk_text_val">%1$s (%2$d misi)</string>
     <string name="map_cadence_remaining_text_format">Sisa %1$s hari ini</string>
     <string name="journal_share_body_text_format">📜 Jurnal SideQuest — Misi Selesai\n⚔️ Misi: %1$s\n📍 Lokasi: %2$s\n🗓️ Selesai: %3$s\n✨ Hadiah: +%4$d XP • %5$s ditempuh (%6$d/%7$d titik)\n🧭 Titik Rute: %8$s\n📜 %9$s</string>
-
-    <!-- Cycle 8: Co-Op Party Live Radar, Shared Waypoints & Audio Cues -->
     <string name="radar_hud_party_title">Radar Tim • %1$d online • %2$d ping</string>
     <string name="radar_ping_btn">Ping</string>
     <string name="radar_cd_toggle_panel">Buka atau tutup radar tim</string>
@@ -1084,8 +901,6 @@
     <string name="radar_ping_broadcast_banner">Ping Titik Ko-Op Tim Terkirim! +50 XP Bersama</string>
     <string name="map_arrival_chime_title">Titik Tercapai</string>
     <string name="map_arrival_chime_announcement">Anda telah tiba di %1$s. Tantangan Anda siap.</string>
-
-    <!-- Cycle 9: Interactive DM Skill Checks & Collapsible Clean Map HUD -->
     <string name="skill_check_quick_chip">Uji Kemampuan</string>
     <string name="skill_check_dm_intro_format">Tantangan lapangan muncul di %1$s. Lempar d20 dengan bonus perlengkapan dan persona aktif Anda.</string>
     <string name="skill_check_dc_format">DC %1$d</string>
@@ -1110,7 +925,6 @@
     <string name="map_hud_hide_cd">Sembunyikan HUD peta</string>
     <string name="map_hud_show_btn">Tampilkan HUD</string>
     <string name="map_hud_show_cd">Tampilkan HUD peta</string>
-    <!-- Cycle 10: Journal Tabs, Monthly Recap Trophy Card, Saved Walks & DM Attribute Picker -->
     <string name="trophy_share_monthly_caption_format">Rekap Bulanan SideQuest %1$s saya: berjalan %2$s di %3$d misi (+%4$d XP)! #SideQuestRPG</string>
     <string name="journal_tab_chronicles">Kronik</string>
     <string name="journal_tab_goals_stats">Target &amp; Stat</string>
@@ -1131,7 +945,6 @@
     <string name="dm_skill_picker_toggle_cd">Pilih atribut uji keahlian</string>
     <string name="dm_skill_picker_prompt">Pilih atribut untuk diuji (termasuk bonus perlengkapan &amp; persona):</string>
     <string name="dm_skill_picker_auto">Otomatis</string>
-    <!-- Cycle 11: Hero RPG Stats Radar, Relic Upgrade Forge, Map Stat Pill & Explorer Rank-Up Banner -->
     <string name="hero_stats_kicker">LEMBAR STAT RPG PAHLAWAN</string>
     <string name="hero_stats_power_format">DAYA %1$d</string>
     <string name="hero_stats_xp_bonus_format">+%1$d%% XP</string>
@@ -1154,7 +967,7 @@
     <string name="daily_bounties_progress_format">%1$d / %2$d misi mikro selesai hari ini</string>
     <string name="daily_bounties_resets_format">%1$dj %2$dm lagi</string>
     <string name="daily_bounties_streak_bonus_format">Bonus beruntun +%1$d%% aktif (%2$d hari)</string>
-    <string name="daily_bounties_streak_tip">Jalan 2+ hari berturut-turut untuk bonus XP hingga +50%</string>
+    <string name="daily_bounties_streak_tip" formatted="false">Jalan 2+ hari berturut-turut untuk bonus XP hingga +50%</string>
     <string name="daily_bounties_all_clear_title">Peti Sapu Bersih Harian</string>
     <string name="daily_bounties_all_clear_desc_format">Selesaikan 3 misi harian untuk +%1$d XP</string>
     <string name="daily_bounty_walk_title_format">Jalan %1$s hari ini</string>
@@ -1245,4 +1058,45 @@
     <string name="badge_cat_supporter">Pendukung</string>
     <string name="badge_cat_forge">Tempa</string>
     <string name="journal_default_explorer">Penjelajah SideQuest</string>
+    <string name="codex_party_empty_hint">Belum ada anggota tim. Bagikan kode tim untuk bergabung.</string>
+    <string name="default_adventurer_name">Petualang</string>
+    <string name="guild_bounty_cafe_desc">Kunjungi titik kedai kopi untuk bonus XP.</string>
+    <string name="guild_bounty_cafe_perk">+150 XP</string>
+    <string name="guild_bounty_cafe_tag">TANTANGAN KAFE</string>
+    <string name="guild_bounty_cafe_title">Alkimia Kopi Lokal</string>
+    <string name="guild_bounty_park_desc">Jelajahi taman untuk mencatat langkah luar ruangan.</string>
+    <string name="guild_bounty_park_perk">+125 XP</string>
+    <string name="guild_bounty_park_tag">JALAN SEHAT</string>
+    <string name="guild_bounty_park_title">Survei Kanopi Hijau</string>
+    <string name="guild_bounty_plaque_desc">Pecahkan plakat sejarah atau monumen di rutemu.</string>
+    <string name="guild_bounty_plaque_perk">+175 XP</string>
+    <string name="guild_bounty_plaque_tag">TANTANGAN WARISAN</string>
+    <string name="guild_bounty_plaque_title">Gema Kuningan &amp; Batu</string>
+    <string name="radar_party_empty_hint">Tidak ada tim di sekitar. Ketuk Ping untuk menandai.</string>
+    <string name="radar_ping_default_note">Ping titik arah dari radar tim.</string>
+    <string name="tavern_vouchers_empty_hint">Belum ada manfaat mitra yang terbuka.</string>
+    <string name="trophy_card_expedition_badge">EKSPEDISI</string>
+    <string name="trophy_card_explored_trail">JALUR DIJELAJAHI</string>
+    <string name="trophy_card_fallback_title">Ekspedisi SideQuest</string>
+    <string name="trophy_card_footer">RPG Audio Dunia Nyata • Koleksi Terverifikasi</string>
+    <string name="trophy_card_header">KRONIK SIDEQUEST</string>
+    <string name="trophy_card_highlights_header">SOROTAN EKSPEDISI</string>
+    <string name="trophy_card_monthly_badge">REKAP BULANAN</string>
+    <string name="trophy_card_monthly_header">REKAP KRONIK JALAN</string>
+    <string name="trophy_card_path_badge_format">JALUR %1$s</string>
+    <string name="trophy_card_stat_dist_walked">JARAK TEMPUH</string>
+    <string name="trophy_card_stat_distance">JARAK</string>
+    <string name="trophy_card_stat_quests">MISI SELESAI</string>
+    <string name="trophy_card_stat_stops_regions">TITIK • WILAYAH</string>
+    <string name="trophy_card_stat_total_xp">TOTAL XP</string>
+    <string name="trophy_card_stat_waypoints">TITIK ARAH</string>
+    <string name="trophy_card_stat_xp">XP DIRAIH</string>
+    <string name="trophy_card_streak_badge_format">STREAK %1$dH</string>
+    <string name="trophy_card_top_sector_format">SEKTOR TOP: %1$s%2$s</string>
+    <string name="vm_partner_seal_format">Segel Mitra %1$s</string>
+    <string name="vm_pocket_approach_speech_format">Peringatan jarak: %1$d meter %2$s ke %3$s.</string>
+    <string name="vm_pocket_arrival_speech_format">Tiba di %1$s. %2$s Tantangan: %3$s</string>
+    <string name="vm_sponsored_fact_format">Lokasi Mitra Lokal. Manfaat: %1$s.</string>
+    <string name="vm_sponsored_name_format">%1$s (Mitra)</string>
+    <string name="vm_voucher_terms_sponsored">Ditambahkan ke radar aktifmu.</string>
 </resources>

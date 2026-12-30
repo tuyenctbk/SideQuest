@@ -10,6 +10,8 @@ import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -704,13 +706,18 @@ fun QuestMapScreen(
                                     color = GuildGold
                                 )
                             }
+                            val radarChevronRotation by animateFloatAsState(
+                                targetValue = if (isPartyRadarExpanded) 180f else 0f,
+                                animationSpec = tween(durationMillis = 220),
+                                label = "radar_chevron_rotation"
+                            )
                             Icon(
                                 imageVector = Icons.Default.ExpandMore,
                                 contentDescription = stringResource(id = R.string.radar_cd_toggle_panel),
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier
                                     .size(20.dp)
-                                    .rotate(if (isPartyRadarExpanded) 180f else 0f)
+                                    .rotate(radarChevronRotation)
                             )
                         }
                     }
@@ -723,6 +730,20 @@ fun QuestMapScreen(
                             verticalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
                             HorizontalDivider(color = SlateCardSurface)
+                            if (partyMembers.isEmpty()) {
+                                Surface(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    color = ElevatedSanctum,
+                                    shape = RoundedCornerShape(10.dp)
+                                ) {
+                                    Text(
+                                        text = stringResource(id = R.string.radar_party_empty_hint),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 10.dp)
+                                    )
+                                }
+                            }
                             partyMembers.forEach { member ->
                                 Surface(
                                     modifier = Modifier.fillMaxWidth(),

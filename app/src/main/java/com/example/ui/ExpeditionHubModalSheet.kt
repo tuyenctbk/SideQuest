@@ -716,6 +716,23 @@ fun ExpeditionHubModalSheet(
                                 fontWeight = FontWeight.Bold
                             )
                         }
+                        if (tavernVouchers.isEmpty()) {
+                            item {
+                                Surface(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    shape = RoundedCornerShape(14.dp),
+                                    color = ElevatedSanctum,
+                                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
+                                ) {
+                                    Text(
+                                        text = stringResource(id = R.string.tavern_vouchers_empty_hint),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        modifier = Modifier.padding(12.dp)
+                                    )
+                                }
+                            }
+                        }
                         items(tavernVouchers, key = { it.id }) { voucher ->
                             var copied by remember(voucher.id) { mutableStateOf(false) }
                             Card(

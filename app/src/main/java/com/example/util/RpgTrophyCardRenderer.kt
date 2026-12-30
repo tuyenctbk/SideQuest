@@ -105,6 +105,28 @@ sealed class TrophyCardData {
     ) : TrophyCardData()
 }
 
+data class TrophyCardStrings(
+    val headerTitle: String = "SIDEQUEST CHRONICLE",
+    val footerSubtitle: String = "Real-World Audio RPG • Verified Collectible",
+    val defaultAdventurer: String = "SideQuest Explorer",
+    val expeditionBadge: String = "EXPEDITION",
+    val monthlyRecapBadge: String = "MONTHLY RECAP",
+    val pathBadgeFormat: String = "%1\$s PATH",
+    val distanceLabel: String = "DISTANCE",
+    val xpEarnedLabel: String = "XP EARNED",
+    val waypointsLabel: String = "WAYPOINTS",
+    val exploredTrailHeader: String = "EXPLORED TRAIL",
+    val monthlyRecapHeader: String = "WALKING CHRONICLE RECAP",
+    val topSectorFormat: String = "TOP SECTOR: %1\$s%2\$s",
+    val monthlyHighlightsHeader: String = "EXPEDITION HIGHLIGHTS",
+    val streakBadgeFormat: String = "%1\$dD STREAK",
+    val distanceWalkedLabel: String = "DISTANCE WALKED",
+    val totalXpEarnedLabel: String = "TOTAL XP EARNED",
+    val questsCompletedLabel: String = "QUESTS COMPLETED",
+    val stopsRegionsLabel: String = "STOPS • REGIONS",
+    val fallbackExpeditionTitle: String = "SideQuest Expedition"
+)
+
 object RpgTrophyCardRenderer {
     private const val TAG = "RpgTrophyCardRenderer"
     const val CARD_WIDTH = 1080
@@ -121,7 +143,8 @@ object RpgTrophyCardRenderer {
 
     fun renderCardBitmap(
         data: TrophyCardData,
-        theme: TrophyCardTheme = TrophyCardTheme.OBSIDIAN_GUILD
+        theme: TrophyCardTheme = TrophyCardTheme.OBSIDIAN_GUILD,
+        strings: TrophyCardStrings = TrophyCardStrings()
     ): Bitmap {
         val bitmap = Bitmap.createBitmap(CARD_WIDTH, CARD_HEIGHT, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
@@ -172,12 +195,12 @@ object RpgTrophyCardRenderer {
             typeface = Typeface.create(Typeface.SERIF, Typeface.BOLD)
             letterSpacing = 0.14f
         }
-        canvas.drawText("SIDEQUEST CHRONICLE", 84f, 118f, brandPaint)
+        canvas.drawText(strings.headerTitle, 84f, 118f, brandPaint)
 
         val badgeText = when (data) {
             is TrophyCardData.ArtifactCard -> data.rarity.uppercase(Locale.US)
-            is TrophyCardData.ExpeditionCard -> data.endingTrait?.let { "${it.id} PATH" } ?: "EXPEDITION"
-            is TrophyCardData.MonthlyRecapCard -> "MONTHLY RECAP"
+            is TrophyCardData.ExpeditionCard -> data.endingTrait?.let { String.format(Locale.US, strings.pathBadgeFormat, it.id) } ?: strings.expeditionBadge
+            is TrophyCardData.MonthlyRecapCard -> strings.monthlyRecapBadge
         }
         drawPill(
             canvas = canvas,
@@ -189,8 +212,8 @@ object RpgTrophyCardRenderer {
 
         when (data) {
             is TrophyCardData.ArtifactCard -> drawArtifactContent(canvas, data, theme, accentColor)
-            is TrophyCardData.ExpeditionCard -> drawExpeditionContent(canvas, data, theme, accentColor)
-            is TrophyCardData.MonthlyRecapCard -> drawMonthlyRecapContent(canvas, data, theme, accentColor)
+            is TrophyCardData.ExpeditionCard -> drawExpeditionContent(canvas, data, theme, accentColor, strings)
+            is TrophyCardData.MonthlyRecapCard -> drawMonthlyRecapContent(canvas, data, theme, accentColor, strings)
         }
 
         // 4. Footer Seal + Adventurer Name + Walking Streak Stamp
@@ -207,21 +230,21 @@ object RpgTrophyCardRenderer {
             textSize = 32f
             typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
         }
-        val safeAdventurer = data.adventurerName.ifBlank { "SideQuest Explorer" }.take(28)
+        val safeAdventurer = data.adventurerName.ifBlank { strings.defaultAdventurer }.take(28)
         canvas.drawText(safeAdventurer, 84f, footerTop + 56f, signerPaint)
 
         val subFooterPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = Color.parseColor("#94A3B8")
             textSize = 24f
         }
-        canvas.drawText("Real-World Walking RPG • Verified Collectible", 84f, footerTop + 94f, subFooterPaint)
+        canvas.drawText(strings.footerSubtitle, 84f, footerTop + 94f, subFooterPaint)
 
         if (data.streakDays > 0) {
             drawPill(
                 canvas = canvas,
                 rightX = CARD_WIDTH - 84f,
                 centerY = footerTop + 68f,
-                text = "${data.streakDays}D STREAK",
+                text = String.format(Locale.US, strings.streakBadgeFormat, data.streakDays),
                 accentColor = Color.parseColor("#34D399")
             )
         }
@@ -400,7 +423,8 @@ object RpgTrophyCardRenderer {
         canvas: Canvas,
         data: TrophyCardData.ExpeditionCard,
         theme: TrophyCardTheme,
-        accentColor: Int
+        accentColor: Int,
+        strings: TrophyCardStrings
     ) {
         val panelPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = theme.panelColor }
 
@@ -428,7 +452,7 @@ object RpgTrophyCardRenderer {
 
         val titleEnd = drawMultilineText(
             canvas = canvas,
-            text = data.title.ifBlank { "SideQuest Expedition" },
+            text = data.title.ifBlank { strings.fallbackExpeditionTitle },
             x = 120f,
             y = 252f,
             width = CARD_WIDTH - 240,
@@ -465,7 +489,7 @@ object RpgTrophyCardRenderer {
             theme.panelColor,
             theme.secondaryAccent,
             distText,
-            "DISTANCE"
+            strings.distanceLabel
         )
         drawStatBox(
             canvas,
@@ -473,7 +497,7 @@ object RpgTrophyCardRenderer {
             theme.panelColor,
             accentColor,
             "+${data.xpEarned}",
-            "XP EARNED"
+            strings.xpEarnedLabel
         )
         drawStatBox(
             canvas,
@@ -481,7 +505,7 @@ object RpgTrophyCardRenderer {
             theme.panelColor,
             Color.parseColor("#34D399"),
             "${data.stopsCount}",
-            "WAYPOINTS"
+            strings.waypointsLabel
         )
 
         // Waypoints Trail List
@@ -494,7 +518,7 @@ object RpgTrophyCardRenderer {
             typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
             letterSpacing = 0.08f
         }
-        canvas.drawText("EXPLORED TRAIL", 118f, trailTop + 48f, headerPaint)
+        canvas.drawText(strings.exploredTrailHeader, 118f, trailTop + 48f, headerPaint)
 
         val dotPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#34D399") }
         val stopPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -529,7 +553,8 @@ object RpgTrophyCardRenderer {
         canvas: Canvas,
         data: TrophyCardData.MonthlyRecapCard,
         theme: TrophyCardTheme,
-        accentColor: Int
+        accentColor: Int,
+        strings: TrophyCardStrings
     ) {
         val panelPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = theme.panelColor }
 
@@ -553,7 +578,7 @@ object RpgTrophyCardRenderer {
             typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
             letterSpacing = 0.1f
         }
-        canvas.drawText("WALKING CHRONICLE RECAP", 122f, 232f, eyebrowPaint)
+        canvas.drawText(strings.monthlyRecapHeader, 122f, 232f, eyebrowPaint)
 
         drawMultilineText(
             canvas = canvas,
@@ -572,8 +597,8 @@ object RpgTrophyCardRenderer {
             textSize = 28f
             typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
         }
-        val traitSuffix = data.dominantTrait?.let { "  •  ${it.id} PATH" }.orEmpty()
-        canvas.drawText("TOP SECTOR: ${data.topRegion.take(26)}$traitSuffix", 122f, 412f, regionPaint)
+        val traitSuffix = data.dominantTrait?.let { "  •  " + String.format(Locale.US, strings.pathBadgeFormat, it.id) }.orEmpty()
+        canvas.drawText(String.format(Locale.US, strings.topSectorFormat, data.topRegion.take(26), traitSuffix), 122f, 412f, regionPaint)
 
         // 2x2 Monthly Stat Grid
         val gap = 22f
@@ -588,7 +613,7 @@ object RpgTrophyCardRenderer {
             panelColor = theme.panelColor,
             accentColor = theme.secondaryAccent,
             value = data.distanceFormatted,
-            label = "DISTANCE WALKED"
+            label = strings.distanceWalkedLabel
         )
         drawStatBox(
             canvas = canvas,
@@ -596,7 +621,7 @@ object RpgTrophyCardRenderer {
             panelColor = theme.panelColor,
             accentColor = accentColor,
             value = "+${data.totalXpEarned}",
-            label = "TOTAL XP EARNED"
+            label = strings.totalXpEarnedLabel
         )
         drawStatBox(
             canvas = canvas,
@@ -604,7 +629,7 @@ object RpgTrophyCardRenderer {
             panelColor = theme.panelColor,
             accentColor = Color.parseColor("#34D399"),
             value = "${data.walksCompleted}",
-            label = "QUESTS COMPLETED"
+            label = strings.questsCompletedLabel
         )
         drawStatBox(
             canvas = canvas,
@@ -612,7 +637,7 @@ object RpgTrophyCardRenderer {
             panelColor = theme.panelColor,
             accentColor = Color.parseColor("#F59E0B"),
             value = "${data.stopsCleared} / ${data.uniqueRegions.coerceAtLeast(1)}R",
-            label = "STOPS • REGIONS"
+            label = strings.stopsRegionsLabel
         )
 
         // Monthly Highlights Panel
@@ -625,7 +650,7 @@ object RpgTrophyCardRenderer {
             typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
             letterSpacing = 0.08f
         }
-        canvas.drawText("MONTHLY EXPEDITION HIGHLIGHTS", 122f, highlightsTop + 54f, headerPaint)
+        canvas.drawText(strings.monthlyHighlightsHeader, 122f, highlightsTop + 54f, headerPaint)
 
         val dotPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = theme.secondaryAccent }
         val itemPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {

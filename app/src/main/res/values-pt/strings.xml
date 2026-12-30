@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">SideQuest</string>
-    <string name="app_tagline">RPG de áudio no mundo real e guia de caminhada interativo</string>
     <string name="sign_in_with_google">Fazer login com o Google</string>
     <string name="sign_in_as_guest">Continuar como Explorador Convidado</string>
     <string name="auth_subtitle">Transforme suas caminhadas em um RPG de áudio narrado por IA, conectado a parques, placas históricas e cafés reais.</string>
@@ -13,7 +12,6 @@
     <string name="auth_feature_2_desc">Narra lendas em áudio e reage às suas escolhas em tempo real.</string>
     <string name="auth_feature_3_title">Inventário e medalhas no Cloud Firestore</string>
     <string name="auth_feature_3_desc">Colete relíquias RPG, desbloqueie brasões e registre suas caminhadas.</string>
-    <string name="sign_out">Sair</string>
     <string name="tab_map_quest">Mapa do mundo</string>
     <string name="tab_dungeon_master">Mestre do Jogo</string>
     <string name="tab_codex_loot">Códice da guilda</string>
@@ -21,90 +19,17 @@
     <string name="tab_settings">Configurações</string>
     <string name="action_close">Fechar</string>
     <string name="action_dismiss">Dispensar</string>
-    <string name="action_back">Voltar</string>
     <string name="action_next">Próxima etapa</string>
     <string name="action_finish">Concluir e explorar</string>
-    <string name="action_cancel">Cancelar</string>
-    <string name="action_confirm">Confirmar</string>
-    <string name="action_save">Salvar</string>
-    <string name="action_delete">Excluir</string>
-    <string name="action_copy">Copiar</string>
-    <string name="action_share">Compartilhar</string>
-    <string name="action_search">Pesquisar</string>
-    <string name="action_scan">Escanear</string>
-    <string name="action_clear">Limpar</string>
-    <string name="action_filter">Filtrar</string>
-    <string name="action_retry">Repetir</string>
-    <string name="action_skip">Pular tour</string>
-    <string name="scan_gps_button">Escanear meu GPS</string>
-    <string name="generate_ai_quest">Nova missão IA</string>
-    <string name="open_google_maps">Abrir rota no Google Maps</string>
-    <string name="search_place_hint">Buscar cidade ou monumento (ex: Kyoto, Ibirapuera)...</string>
-    <string name="select_preset_region">Selecionar região</string>
-    <string name="pocket_walk_mode_on">Mestre de bolso com mãos livres ativo</string>
-    <string name="pocket_walk_mode_off">Mestre de bolso em pausa</string>
-    <string name="pocket_walk_start">Iniciar Mestre de bolso</string>
-    <string name="pocket_walk_stop">Parar Mestre de bolso</string>
-    <string name="daily_walk_goal">Meta diária de caminhada</string>
-    <string name="daily_step_boost">Registrar +250m de ritmo</string>
     <string name="style_cyberpunk_title">Batedor Cyberpunk</string>
     <string name="style_victorian_title">Historiador Vitoriano</string>
     <string name="style_arcane_title">Cartógrafo Arcano</string>
     <string name="style_noir_title">Detetive Noir</string>
-    <string name="dm_chat_title">Comunicações de áudio do Mestre</string>
-    <string name="dm_input_placeholder">Pergunte ao Mestre sobre os arredores ou declare uma ação...</string>
-    <string name="dm_voice_log_button">Nota de campo por voz</string>
-    <string name="dm_send_message">Enviar ação</string>
-    <string name="dm_riddle_duel">Duelo de enigmas</string>
-    <string name="dm_fact_check">Dossiê de verificação histórica</string>
-    <string name="dm_listening">Ouvindo o explorador...</string>
     <string name="journal_title">Diário de missões</string>
     <string name="journal_subtitle">Crônica de caminhada no Cloud Firestore</string>
-    <string name="journal_filter_completed">Apenas concluídas</string>
-    <string name="journal_filter_all">Todas as missões</string>
-    <string name="journal_empty_title">Nenhuma missão registrada ainda</string>
-    <string name="journal_empty_desc">Caminhe até marcos históricos para eternizar suas jornadas no diário.</string>
     <string name="journal_completed_badge">CONCLUÍDA</string>
-    <string name="journal_active_badge">EM ANDAMENTO</string>
     <string name="journal_log_manual_btn">Registrar missão concluída</string>
-    <string name="codex_title">Códice e inventário da guilda</string>
-    <string name="codex_tab_all">Todo o cofre</string>
-    <string name="codex_tab_artifacts">Artefatos encontrados</string>
-    <string name="codex_tab_badges">Medalhas ganhas</string>
-    <string name="codex_tab_inventory">Equipamento</string>
-    <string name="codex_empty_artifacts">Nenhum artefato coletado. Explore marcos para descobrir relíquias.</string>
-    <string name="codex_empty_badges">Nenhuma insígnia conquistada ainda.</string>
-    <string name="codex_alchemy_forge">Forja de alquimia de relíquias</string>
-    <string name="codex_relic_art_studio">Estúdio de arte de relíquias IA</string>
-    <string name="settings_title">Configurações e preferências</string>
-    <string name="support_dev_title">Apoiar o desenvolvimento</string>
-    <string name="support_dev_desc">Apoie o desenvolvimento independente, sem anúncios e com foco em privacidade.</string>
-    <string name="support_paypal_btn">Apoiar via PayPal</string>
-    <string name="support_kofi_btn">Apoiar via Ko-fi</string>
-    <string name="support_qr_btn">Exibir código QR ao vivo</string>
-    <string name="support_google_play_title">Google Play Premium</string>
-    <string name="support_google_play_upcoming">Faturamento no app em breve</string>
     <string name="supporter_active_badge">APOIADOR ATIVO</string>
-    <string name="onboarding_step_1_title">Radar tático do mundo real</string>
-    <string name="onboarding_step_1_desc">Transforme passeios ao ar livre em aventuras interativas.</string>
-    <string name="onboarding_step_2_title">Escolha a voz do seu narrador</string>
-    <string name="onboarding_step_2_desc">Selecione seu estilo narrativo predileto e ouça uma prévia em áudio.</string>
-    <string name="onboarding_step_3_title">IA multimodal e proteção de custo zero</string>
-    <string name="onboarding_step_3_desc">Verifique placas com Gemini Vision com segurança de gasto padrão zerado.</string>
-    <string name="onboarding_step_4_title">Crônica no Cloud Firestore</string>
-    <string name="onboarding_step_4_desc">Arquive suas missões concluídas e relíquias de forma permanente em todos os aparelhos.</string>
-    <string name="prompt_rate_title">Gostando do SideQuest?</string>
-    <string name="prompt_rate_desc">Você já explorou vários pontos turísticos! Uma avaliação rápida ajuda outros caminhantes.</string>
-    <string name="prompt_rate_action">Avaliar no Google Play (+100 XP)</string>
-    <string name="prompt_rate_later">Mais tarde (21 dias)</string>
-    <string name="prompt_share_title">Recrute novos exploradores</string>
-    <string name="prompt_share_desc">Compartilhe sua jornada de caminhadas com amigos e ganhe bônus de XP de guilda.</string>
-    <string name="prompt_share_action">Compartilhar app (+75 XP)</string>
-    <string name="prompt_share_later">Agora não (14 dias)</string>
-    <string name="prompt_update_title">Atualização disponível</string>
-    <string name="prompt_update_desc">Uma versão aprimorada do SideQuest está pronta com mapas e modos offline.</string>
-    <string name="prompt_update_action">Atualizar agora</string>
-    <string name="prompt_update_later">Mais tarde (7 dias)</string>
     <string name="nav_map">Mapa</string>
     <string name="nav_dungeon">Masmorra</string>
     <string name="nav_dm">Mestre</string>
@@ -112,9 +37,6 @@
     <string name="nav_codex">Códice</string>
     <string name="nav_settings">Ajustes</string>
     <string name="choose_character_archetype">ESCOLHA O ARQUÉTIPO</string>
-    <string name="pocket_dm_label">Mestre de Bolso</string>
-    <string name="auto_voice_label">Voz Auto</string>
-    <string name="muted_label">Mudo</string>
     <string name="use_live_gps">Usar GPS ao Vivo</string>
     <string name="cache_offline_pack">Salvar Pacote Offline</string>
     <string name="offline_pack_ready">Pacote Offline: Pronto</string>
@@ -133,16 +55,13 @@
     <string name="partner_venue_label">Nome do Local / Café</string>
     <string name="partner_venue_placeholder">ex. Cafeteria e Livros do Bairro</string>
     <string name="partner_offer_label">Vantagem para Exploradores</string>
-    <string name="partner_offer_placeholder">ex. 20% de desconto no café</string>
+    <string name="partner_offer_placeholder" formatted="false">ex. 20% de desconto no café</string>
     <string name="pin_sponsored_stop_btn">Fixar Parada Patrocinada (+Cupom)</string>
     <string name="invite_explorer_title">CONVIDE UM EXPLORADOR (+250 XP)</string>
     <string name="invite_explorer_desc">Compartilhe seu convite para 7 dias grátis do Passe.</string>
     <string name="invite_action_btn">Convidar</string>
     <string name="dm_fact_check_chip">Fatos Reais (+110 XP)</string>
     <string name="dm_riddle_duel_chip">Duelo Enigma (+175 XP)</string>
-    <string name="dm_voice_log_chip">Nota de Voz (+140 XP)</string>
-    <string name="dm_voice_field_placeholder">Descreva um detalhe arquitetônico ou placa...</string>
-    <string name="catalog_note_placeholder">Digite notas de observação...</string>
     <string name="splash_subtitle">SOLOPRONO • RPG DE ÁUDIO NO MUNDO REAL</string>
     <string name="splash_tap_to_enter">Toque em qualquer lugar para entrar</string>
     <string name="session_quota_format">📊 Cota da sessão: %1$d em Cache • %2$d Flash Grátis • %3$d Imagens Pagas</string>
@@ -150,7 +69,6 @@
 • Pré-carregamento de Histórias e Áudio Offline
 • Escudo de Sequência Diária e Bônus de Forja</string>
     <string name="live_audio_narration_format">NARRAÇÃO DE ÁUDIO AO VIVO • %1$s</string>
-    <string name="anchored_at_format">Ancorado em: %1$s</string>
     <string name="local_sector">Setor Local</string>
     <string name="live_voice_transcriber_title">TRANSCRITOR DE VOZ AO VIVO (GEMINI AI)</string>
     <string name="spoken_field_obs_label">Observação de Campo Ditada</string>
@@ -183,7 +101,6 @@
     <string name="journal_local_sector">Setor de Exploração Local</string>
     <string name="journal_date_completed_label">Concluída em</string>
     <string name="journal_started_on_label">Iniciada em</string>
-    <string name="journal_distance_stops_format">%1$dm • %2$d/%3$d paradas</string>
     <string name="journal_waypoints_format">Paradas: %1$s</string>
     <string name="journal_narrate_btn">Narrar</string>
     <string name="journal_mark_complete_btn">Concluir</string>
@@ -191,21 +108,15 @@
     <string name="step_boost_btn">+250m Impulso (+50 XP)</string>
     <string name="world_atmosphere_format">ATMOSFERA DO MUNDO: %1$s</string>
     <string name="shift_weather_btn">Mudar Clima ↻</string>
-    <string name="stops_progress_format">%1$d / %2$d Paradas</string>
-    <string name="walk_stats_format">🚶 %1$dm • ~%2$d min • 🔥 %3$d kcal</string>
-    <string name="guild_pass_badge">PASSE 1,5x</string>
     <string name="pinpointing_landmarks_desc">Localizando parques, placas históricas e cafés + consultando o Mestre Gemini...</string>
     <string name="official_trails_header">TRILHAS OFICIAIS DE TURISMO E PATRIMÔNIO (1,5X XP)</string>
     <string name="daily_bounties_header">RECOMPENSAS DIÁRIAS E BENEFÍCIOS LOCAIS</string>
     <string name="tavern_vouchers_header">VOUCHERS DE TAVERNA (CAFÉS E MUSEUS LOCAIS)</string>
     <string name="trail_duration_format">%1$d min</string>
     <string name="launch_trail_btn">Iniciar →</string>
-    <string name="tap_waypoint_hint">Toque em qualquer marcador no mapa</string>
-    <string name="audio_lore_btn_format">Áudio História %1$s</string>
     <string name="real_landmark_intel">INFO DO LOCAL REAL</string>
     <string name="gemini_vision_scanner">SCANNER DE RELÍQUIAS GEMINI VISION</string>
     <string name="vision_reward_badge">+175 XP e Relíquia Épica</string>
-    <string name="vision_scanner_desc">Aponte a câmera para a placa ou fachada de %1$s para %2$s analisar com o Gemini Vision.</string>
     <string name="vision_analyzing_desc">Gemini Multimodal Vision está analisando a inscrição e forjando relíquia...</string>
     <string name="vision_camera_btn">Câmera</string>
     <string name="vision_photo_btn">Foto</string>
@@ -213,7 +124,6 @@
     <string name="vision_verified_format">VISION VERIFICADA • +%1$d XP</string>
     <string name="dismiss_btn">Fechar</string>
     <string name="minted_relic_format">Relíquia Épica Forjada: %1$s</string>
-    <string name="choose_landmark_action_format">ESCOLHA SUA AÇÃO AQUI (+%1$d XP e \'%2$s\')</string>
     <string name="google_maps_btn">Google Maps</string>
     <string name="ask_dm_lore_btn">Perguntar ao DM</string>
     <string name="onboarding_step_of_4">Passo %1$d de 4</string>
@@ -254,10 +164,6 @@
     <string name="lifecycle_share_btn">Compartilhar</string>
     <string name="lifecycle_update_btn">Atualizar</string>
     <string name="lifecycle_tracked_events_format">Eventos Registrados (%1$d)</string>
-    <string name="codex_tab_artifacts_badges_format">Artefatos e Insígnias (%1$d)</string>
-    <string name="codex_tab_satchel_forge_format">Mochila e Forja (%1$d)</string>
-    <string name="codex_tab_quests_studio_format">Missões e Estúdio (%1$d)</string>
-    <string name="codex_tab_party_rank">Grupo e Ranking</string>
     <string name="codex_open_full_journal_btn">Abrir Diário Completo</string>
     <string name="codex_creator_studio_eyebrow">ESTÚDIO DE CRIAÇÃO DE MISSÕES</string>
     <string name="codex_creator_studio_title">Crie e Publique Trilhas Locais (+200 XP)</string>
@@ -275,15 +181,12 @@
     <string name="codex_select_party_role">ESCOLHA SEU PAPEL NO GRUPO</string>
     <string name="codex_role_perk_format">Vantagem do Papel: %1$s</string>
     <string name="codex_clue_specialty_format">Especialidade de Pista: %1$s</string>
-    <string name="codex_member_distance_ready_format">A %1$dm • Pronto</string>
     <string name="codex_leaderboard_eyebrow">RANKING DE SOBERANIA DO BAIRRO</string>
     <string name="codex_leaderboard_title_format">Melhores Exploradores em %1$s</string>
     <string name="codex_leaderboard_stats_format">%1$s • %2$d Marcos</string>
     <string name="codex_xp_score_format">%1$d XP</string>
-    <string name="codex_resonance_bonus_format">+%1$d Ressonância</string>
     <string name="codex_landmark_prefix_format">Local: %1$s</string>
     <string name="codex_quest_status_stops_format">%1$s • %2$d/%3$d PARADAS</string>
-    <string name="codex_quest_xp_dist_format">+%1$d XP • %2$dm</string>
     <string name="vault_filter_all_format">Tudo (%1$d)</string>
     <string name="vault_filter_artifacts_format">Artefatos (%1$d)</string>
     <string name="vault_filter_badges_format">Insígnias (%1$d)</string>
@@ -336,7 +239,7 @@
     <string name="support_us_eyebrow">APOIE-NOS</string>
     <string name="support_indie_title">Apoie o Desenvolvimento Independente</string>
     <string name="support_static_badge">Estático • Sem Pop-Ups</string>
-    <string name="support_adfree_desc">SideQuest é 100% livre de anúncios e focado em privacidade. Escolha um valor via PayPal ou Ko-fi.</string>
+    <string name="support_adfree_desc" formatted="false">SideQuest é 100% livre de anúncios e focado em privacidade. Escolha um valor via PayPal ou Ko-fi.</string>
     <string name="support_custom_amount_label">Valor Personalizado (USD) — Opcional (Ativo: $%1$s USD)</string>
     <string name="support_copy_btn">Copiar</string>
     <string name="support_scan_qr_format">Escanear com PayPal ou App Bancário ($%1$s USD)</string>
@@ -360,21 +263,9 @@
     <string name="sign_out_adventurer_btn">Sair da Conta de Aventureiro</string>
     <string name="support_banner_desc">Vá em Configurações → Apoiar o Desenvolvimento (PayPal / Ko-fi e Google Play Premium).</string>
     <string name="open_btn">Abrir</string>
-
     <string name="quota_soft_nudge_format">Você usou %1$d%% da cota padrão de IA de hoje (%2$d restantes • Reinicia em %3$s)</string>
-    <string name="quota_switch_to_eco_lite">Mudar para Modo Eco Lite</string>
     <string name="quota_eco_lite_active_pill">⚡ Modo Eco Lite Ativo (Rende 3x-5x mais)</string>
-    <string name="quota_recovery_title">Recuperação Inteligente de Cota</string>
-    <string name="quota_recovery_subtitle">Continue explorando com opções rápidas de recuperação</string>
-    <string name="quota_suggestion_grace_title">Resgatar Créditos de Cortesia (+3 Grátis)</string>
     <string name="quota_suggestion_grace_desc">No meio de uma tarefa? Resgate +3 Créditos de Cortesia (1 vez/dia) para concluir agora.</string>
-    <string name="quota_suggestion_grace_btn">Resgatar +3 Créditos de Cortesia</string>
-    <string name="quota_suggestion_eco_title">Tentar novamente com IA Eco Lite (Rápida e Leve)</string>
-    <string name="quota_suggestion_eco_desc">Executa a solicitação em um modelo mais rápido e leve com maior disponibilidade gratuita.</string>
-    <string name="quota_suggestion_eco_btn">Ativar IA Eco Lite</string>
-    <string name="quota_suggestion_local_title">Usar Alternativa Local Sem Cota</string>
-    <string name="quota_suggestion_local_desc">Não perca seu progresso! Use síntese local, check-in de honra ou emblemas Canvas com 0 créditos na nuvem.</string>
-    <string name="quota_suggestion_local_btn">Usar Alternativa Sem Cota</string>
     <string name="quota_suggestion_wait_format">Sua cota gratuita reinicia automaticamente em %1$s (à meia-noite).</string>
     <string name="quota_value_receipt_eyebrow">RESUMO DE VALOR IA DE HOJE</string>
     <string name="quota_value_receipt_title">Seu Resumo de Explorador</string>
@@ -385,19 +276,16 @@
     <string name="quota_pro_desc">Limites diários 10x maiores, modelos principais prioritários e diário na nuvem ilimitado.</string>
     <string name="quota_byok_title">Chave API Gemini Própria (BYOK)</string>
     <string name="quota_byok_desc">Desenvolvedor ou usuário avançado? Configure sua própria chave nos Segredos do AI Studio.</string>
-
     <string name="auth_error_missing_config">Configuração do Login com Google ausente.</string>
     <string name="auth_error_client_id_unconfigured">O ID de cliente do Google Sign-In ainda não está configurado.</string>
     <string name="auth_error_unexpected_credential">Tipo de credencial inesperado recebido.</string>
     <string name="auth_error_signin_failed">Falha no login com Google.</string>
     <string name="auth_hero_banner_cd">Banner principal do mapa RPG SideQuest</string>
     <string name="guest_explorer_name">Explorador Convidado</string>
-
     <string name="splash_stage_1">Calibrando bússola GPS e linhas ley reais...</string>
     <string name="splash_stage_2">Sincronizando parques, placas e cafés do OpenStreetMap...</string>
     <string name="splash_stage_3">Despertando o Mestre de Jogo de Áudio Gemini...</string>
     <string name="splash_compass_cd">Emblema da bússola SideQuest</string>
-
     <string name="header_level_rank_xp_format">NVL %1$d %2$s • %3$d XP</string>
     <string name="header_level_xp_format">NVL %1$d • %2$d XP</string>
     <string name="narrator_tagline_format">%1$s: %2$s</string>
@@ -412,7 +300,6 @@
     <string name="invite_share_body">Junte-se a mim no SideQuest — transforme sua caminhada diária em um RPG de áudio com IA! Código da Guilda: SIDEQUEST-VIP</string>
     <string name="invite_share_chooser">Convidar Explorador</string>
     <string name="cd_share_invite">Compartilhar convite</string>
-
     <string name="quota_left_format">%1$d restantes</string>
     <string name="quota_eco_nudge_subtitle">Ative o Modo Eco Lite para estender a cota restante de 3x a 5x mais.</string>
     <string name="quota_eco_lite_short">Eco Lite</string>
@@ -448,7 +335,6 @@
     <string name="quota_stat_relics_label">Relíquias e Cartões Criados</string>
     <string name="quota_stat_relics_val">%1$d curiosidades</string>
     <string name="quota_stat_walk_label">Caminhada de Exploração Ativa</string>
-    <string name="quota_stat_walk_val">%1$dm (%2$d missões)</string>
     <string name="quota_upgrade_paths_header">Opções Flexíveis de Upgrade (Para Cada Estilo):</string>
     <string name="quota_sync_title">Sincronização e Backup Google</string>
     <string name="quota_sync_desc">Entre grátis com o Google para desbloquear sincronização entre dispositivos, backup do diário e cota Starter.</string>
@@ -457,7 +343,6 @@
     <string name="quota_badge_best_value">MELHOR VALOR</string>
     <string name="quota_badge_byok">ACESSO DIRETO</string>
     <string name="quota_close_receipt_btn">Fechar Resumo</string>
-
     <string name="dm_speech_prompt_field">Fale sua observação de campo para transcrição do Gemini...</string>
     <string name="dm_speech_prompt_chat_format">Falar com %1$s...</string>
     <string name="dm_this_landmark">este marco</string>
@@ -475,7 +360,6 @@
     <string name="dm_quota_checks_format">%1$d/%2$d usos • Reinicia %3$s</string>
     <string name="dm_verifying">Verificando...</string>
     <string name="dm_crafting">Forjando...</string>
-    <string name="dm_cd_close_voice_log">Fechar registro de voz</string>
     <string name="dm_polishing">Refinando...</string>
     <string name="dm_mint_chronicle_btn">Cunhar Crônica (+140 XP)</string>
     <string name="dm_cd_speak">Falar com o Mestre de Jogo</string>
@@ -487,26 +371,17 @@
     <string name="dm_grounding_vision_format">Gemini Vision Multimodal • %1$s</string>
     <string name="dm_grounding_at_format">Ancorado em %1$s</string>
     <string name="riddle_correct_prefix">CORRETO</string>
-
     <string name="tier_1_label">Nível 1</string>
     <string name="tier_1_title">Expresso Pioneiro</string>
-    <string name="tier_1_perks">Insígnia Apoiador + 200 XP Bônus</string>
     <string name="tier_2_label">Nível 2</string>
     <string name="tier_2_title">Ração de Elixir da Taverna</string>
-    <string name="tier_2_perks">Insígnia Apoiador + Brasão Soberano + 500 XP Bônus</string>
     <string name="tier_3_label">Nível 3</string>
     <string name="tier_3_title">Lanterna do Cartógrafo</string>
-    <string name="tier_3_perks">Insígnia Apoiador + Boost Passe Guilda + 1.000 XP Bônus</string>
     <string name="tier_4_label">Nível 4</string>
     <string name="tier_4_title">Grande Patrono da Guilda</string>
-    <string name="tier_4_perks">Insígnia Apoiador + Relíquia Fundadora + 2.500 XP Bônus</string>
-    <string name="donation_preset_1_label">$3 USD</string>
     <string name="donation_preset_1_subtitle">Café Matinal</string>
-    <string name="donation_preset_2_label">$5 USD</string>
     <string name="donation_preset_2_subtitle">Ração de Trilha</string>
-    <string name="donation_preset_3_label">$10 USD</string>
     <string name="donation_preset_3_subtitle">Óleo de Lanterna</string>
-    <string name="donation_preset_4_label">$25 USD</string>
     <string name="donation_preset_4_subtitle">Patrono da Guilda</string>
     <string name="cd_back_to_settings">Voltar para Configurações</string>
     <string name="support_paypal_usd_format">PayPal ($%1$s USD)</string>
@@ -541,7 +416,6 @@
     <string name="support_card_eyebrow">APOIAR O DESENVOLVIMENTO</string>
     <string name="support_opening_link_format">Abrindo %1$s (%2$s) — link também copiado!</string>
     <string name="support_copied_link_format">Link %1$s copiado para a área de transferência: %2$s</string>
-
     <string name="onboarding_prev_step_cd">Passo anterior</string>
     <string name="onboarding_radar_image_cd">Radar do Mundo Real SideQuest</string>
     <string name="onboarding_step1_b1_title">Descoberta ao Vivo OpenStreetMap e GPS</string>
@@ -570,7 +444,6 @@
     <string name="lifecycle_view_log">Ver Log</string>
     <string name="share_app_invite_text_format">🧭 Junte-se a mim (%1$s) no SideQuest — o RPG de áudio no mundo real! Já completei %2$d missões por parques, placas e cafés. %3$s</string>
     <string name="share_app_chooser">Compartilhar SideQuest</string>
-
     <string name="journal_chronicle_narration_format">Concluída em %1$s. %2$s</string>
     <string name="journal_default_location">San Francisco — Embarcadero</string>
     <string name="journal_default_quest_name">Sombras do Arco da Balsa</string>
@@ -578,7 +451,6 @@
     <string name="journal_cd_back">Diário de Missões</string>
     <string name="journal_cd_search">Pesquisar no Diário</string>
     <string name="journal_cd_clear_search">Limpar pesquisa</string>
-    <string name="journal_share_body_format">📜 Diário SideQuest — Missão Concluída\n⚔️ Missão: %1$s\n📍 Local: %2$s\n🗓️ Concluída: %3$s\n✨ Recompensas: +%4$d XP • %5$dm caminhados (%6$d/%7$d paradas)\n🧭 Paradas: %8$s\n📜 %9$s</string>
     <string name="journal_share_chooser">Compartilhar Entrada do Diário</string>
     <string name="journal_in_progress_format">EM ANDAMENTO (%1$d/%2$d)</string>
     <string name="journal_xp_badge_format">+%1$d XP</string>
@@ -590,35 +462,23 @@
     <string name="journal_cd_delete">Excluir entrada</string>
     <string name="journal_synced_just_now">Sincronizado • Agora mesmo</string>
     <string name="journal_completed_recently">Concluída recentemente</string>
-
-    <string name="map_pocket_distance_format">%1$s: %2$dm</string>
     <string name="map_cd_pocket_dm">Alternar DM de Bolso Mãos Livres</string>
     <string name="map_cd_auto_narration">Alternar Narração Automática</string>
-    <string name="map_walk_progress_format">%1$dm / %2$dm</string>
     <string name="map_cadence_reached">Meta de Cadência Atingida! (+100 XP)</string>
-    <string name="map_cadence_remaining_format">%1$dm restantes hoje</string>
-    <string name="map_atmosphere_bonus_format">%1$s (%2$s)</string>
     <string name="map_cd_search_location">Pesquisar local</string>
-    <string name="map_cd_generate_quest">Gerar missão</string>
     <string name="map_cd_scan_gps">Escanear GPS ao vivo</string>
     <string name="map_cd_offline_pack">Pacote de expedição offline</string>
     <string name="map_share_walk_format">🗺️ SideQuest RPG de Caminhada: %1$s\n🎭 Arquétipo: %2$s (%3$s)\n📍 Marco Atual: %4$s (%5$s)\n🏆 Progresso: %6$d/%7$d paradas reais concluídas em %8$s!</string>
     <string name="map_share_walk_chooser">Compartilhar Caminhada SideQuest</string>
     <string name="map_voucher_code_label">Código de Voucher SideQuest</string>
     <string name="map_cd_copy_code">Copiar código</string>
-    <string name="map_copied_badge">COPIADO</string>
     <string name="map_perk_claimed_format">Vantagem Resgatada (%1$s)</string>
     <string name="map_claim_perk_btn">Resgatar Vantagem (+100 XP)</string>
     <string name="map_bounty_claimed">RECOMPENSA RESGATADA</string>
-    <string name="map_hud_gps_walk_format">GPS %1$.4f, %2$.4f • %3$dm caminhada</string>
     <string name="map_cd_cycle_zoom">Alternar zoom do mapa</string>
-    <string name="map_zoom_format">%1$.1fx</string>
-    <string name="map_waypoint_cleared_format">PARADA %1$d/%2$d CONCLUÍDA</string>
-    <string name="map_waypoint_stop_format">PARADA %1$d/%2$d • %3$s</string>
     <string name="map_cd_share_passport">Compartilhar passaporte da missão</string>
     <string name="map_cd_stop_voice">Parar narração por voz</string>
     <string name="map_cd_play_voice">Reproduzir narração por voz</string>
-
     <string name="codex_rank_title_format">%1$s • %2$s</string>
     <string name="codex_adventurer_fallback">Aventureiro</string>
     <string name="codex_level_format">NVL %1$d</string>
@@ -634,10 +494,6 @@
     <string name="codex_activate_short">Ativar</string>
     <string name="codex_satchel_empty_title">Sua mochila está vazia</string>
     <string name="codex_satchel_empty_desc">Visite um parque, placa histórica ou café no Mapa do Mundo e interaja para coletar relíquias RPG!</string>
-    <string name="codex_quests_empty_title">Nenhuma missão registrada</string>
-    <string name="codex_quests_empty_desc">Inicie uma caminhada no Mapa do Mundo ou publique uma trilha acima para arquivar no Cloud Firestore.</string>
-    <string name="codex_share_chronicle_format">📜 Diário SideQuest: %1$s\n📍 %2$s\n🗓️ Concluída: %3$s\n✨ %4$d/%5$d paradas (%6$dm) • +%7$d XP</string>
-    <string name="codex_share_chronicle_chooser">Compartilhar Crônica</string>
     <string name="codex_creator_default_title">Lanternas do Bairro Antigo</string>
     <string name="codex_creator_default_landmark">Placa do Arco da Fundição 1898</string>
     <string name="codex_creator_default_riddle">Encontre a rosa dos ventos de ferro incrustada na calçada e leia o lema em voz alta.</string>
@@ -650,7 +506,6 @@
     <string name="codex_item_equipped">Equipado</string>
     <string name="codex_item_equip_relic">Equipar Relíquia</string>
     <string name="codex_member_role_format">%1$s • %2$s</string>
-
     <string name="vault_rarity_all">Todas Raridades</string>
     <string name="vault_rarity_legendary">Lendário</string>
     <string name="vault_rarity_epic">Épico</string>
@@ -660,8 +515,6 @@
     <string name="vault_empty_artifacts_desc">Conclua paradas no Mapa do Mundo, escaneie placas com Gemini Vision ou toque em \'Catalogar Descoberta\' acima.</string>
     <string name="vault_empty_badges_title">Nenhuma Insígnia da Guilda</string>
     <string name="vault_empty_badges_desc">Complete caminhadas, escaneie marcos com Gemini Vision ou resolva enigmas Co-Op para ganhar insígnias.</string>
-    <string name="vault_share_artifact_format">🧭 CRÔNICA DE ARTEFATO SIDEQUEST\n✨ %1$s [%2$s]\n📍 Origem: %3$s (%4$s)\n🌐 Coordenadas: %5$s\n⚡ Ressonância: +%6$d • Método: %7$s\n📜 Inscrição: \"%8$s\"\n🖋️ Notas do Explorador: %9$s</string>
-    <string name="vault_share_artifact_chooser">Compartilhar Cartão-Postal Ilustrado</string>
     <string name="vault_share_badge_format">🏅 Brasão da Guilda SideQuest Desbloqueado: %1$s [%2$s]\n📍 Conquistado em: %3$s\n📜 Citação: %4$s</string>
     <string name="vault_share_badge_chooser">Compartilhar Insígnia</string>
     <string name="vault_stat_artifacts">Artefatos</string>
@@ -691,7 +544,6 @@
     <string name="studio_remix_btn">Remixar Imagem (+125 XP)</string>
     <string name="studio_locked_remix_btn">Bloqueado (Modo Eco $0)</string>
     <string name="studio_cd_generated_art">Arte de relíquia gerada por IA</string>
-
     <string name="vm_err_load_profile">Falha ao carregar perfil do aventureiro</string>
     <string name="vm_err_load_quest_log">Falha ao carregar registro de missões</string>
     <string name="vm_err_load_journal">Falha ao carregar diário de missões</string>
@@ -729,7 +581,6 @@
     <string name="vm_vision_err_generic">O scanner Vision encontrou um erro.</string>
     <string name="vm_voucher_activated_format">Voucher Ativado! Mostre o código %1$s em %2$s (+100 XP)</string>
     <string name="vm_forge_need_2">Colete pelo menos 2 Relíquias para usar a Forja de Alquimia!</string>
-    <string name="vm_forge_success_format">Lendária \'%1$s\' forjada (+%2$d Ressonância e +225 XP)!</string>
     <string name="vm_forge_failed">Falha ao forjar relíquia.</string>
     <string name="vm_artifact_removed">Artefato removido do Cofre.</string>
     <string name="vm_artifact_catalog_failed">Falha ao catalogar artefato.</string>
@@ -800,62 +651,54 @@
     <string name="vm_you_explorer">Você (Explorador)</string>
     <string name="vm_you_suffix_format">%1$s (Você)</string>
     <string name="vm_guild_pass_sovereign">Soberano do Passe da Guilda</string>
-    <string name="vm_active_explorer">Explorador Ativo</string>
     <string name="vm_sender_you_format">Você (%1$s)</string>
-
     <string name="style_cyberpunk_tagline">Reconhecimento sob neon por monumentos cifrados e cafés synth</string>
     <string name="style_victorian_tagline">Antiquário à luz de gás revelando placas esquecidas e jardins</string>
     <string name="style_arcane_tagline">Explorador místico de linhas ley, runas e tavernas de alquimia</string>
     <string name="style_noir_tagline">Detetive sob a chuva desvendando segredos urbanos com café preto</string>
-
     <string name="rank_initiate_title">Iniciado da Guilda</string>
     <string name="rank_initiate_badge">Nível I</string>
     <string name="rank_initiate_perk">XP Base 1.0x • Histórias em Áudio Padrão</string>
     <string name="rank_pathfinder_title">Desbravador Urbano</string>
     <string name="rank_pathfinder_badge">Nível II</string>
-    <string name="rank_pathfinder_perk">+10% XP Bônus • Notas Históricas Profundas</string>
+    <string name="rank_pathfinder_perk" formatted="false">+10% XP Bônus • Notas Históricas Profundas</string>
     <string name="rank_lorekeeper_title">Mestre Cronista</string>
     <string name="rank_lorekeeper_badge">Nível III</string>
-    <string name="rank_lorekeeper_perk">+20% XP Bônus • Mais Relíquias Raras</string>
+    <string name="rank_lorekeeper_perk" formatted="false">+20% XP Bônus • Mais Relíquias Raras</string>
     <string name="rank_cartographer_title">Grão-Cartógrafo</string>
     <string name="rank_cartographer_badge">Nível IV</string>
-    <string name="rank_cartographer_perk">+35% XP Bônus • Prioridade em Cafés Locais</string>
+    <string name="rank_cartographer_perk" formatted="false">+35% XP Bônus • Prioridade em Cafés Locais</string>
     <string name="rank_vanguard_title">Vanguarda Mítica</string>
     <string name="rank_vanguard_badge">Nível V</string>
-    <string name="rank_vanguard_perk">+50% XP Bônus • Aura Lendária da Guilda</string>
-
+    <string name="rank_vanguard_perk" formatted="false">+50% XP Bônus • Aura Lendária da Guilda</string>
     <string name="cat_plaque_rubbing">Decalque de Placa</string>
     <string name="cat_relic_shard">Fragmento de Relíquia</string>
     <string name="cat_botanical_specimen">Espécime Botânico</string>
     <string name="cat_brew_seal">Selo de Torrefação</string>
     <string name="cat_vision_scan">Curiosidade Óptica</string>
     <string name="cat_creator_token">Brasão Pioneiro</string>
-
     <string name="atmos_golden_hour_title">Surto Ley Hora Dourada</string>
-    <string name="atmos_golden_hour_bonus">+25% XP Bônus e Ressonância em Monumentos</string>
+    <string name="atmos_golden_hour_bonus" formatted="false">+25% XP Bônus e Ressonância em Monumentos</string>
     <string name="atmos_noir_rain_title">Neblina e Chuva Noturna</string>
-    <string name="atmos_noir_rain_bonus">+25% XP Bônus e Ressonância em Placas</string>
+    <string name="atmos_noir_rain_bonus" formatted="false">+25% XP Bônus e Ressonância em Placas</string>
     <string name="atmos_solar_canopy_title">Floração sob Copa Solar</string>
-    <string name="atmos_solar_canopy_bonus">+25% XP Bônus e Ressonância em Parques</string>
+    <string name="atmos_solar_canopy_bonus" formatted="false">+25% XP Bônus e Ressonância em Parques</string>
     <string name="atmos_roaster_hour_title">Alquimia da Torrefação Matinal</string>
-    <string name="atmos_roaster_hour_bonus">+25% XP Bônus e Ressonância em Cafés</string>
-
+    <string name="atmos_roaster_hour_bonus" formatted="false">+25% XP Bônus e Ressonância em Cafés</string>
     <string name="role_scout_title">Batedor de Campo</string>
-    <string name="role_scout_perk">+20% Alcance do Radar e Alertas de Proximidade</string>
+    <string name="role_scout_perk" formatted="false">+20% Alcance do Radar e Alertas de Proximidade</string>
     <string name="role_scout_clue">Detecta símbolos arquitetônicos e rumos da bússola</string>
     <string name="role_lorekeeper_title">Mestre Cronista</string>
-    <string name="role_lorekeeper_perk">+25% XP Bônus em Placas e Monumentos</string>
+    <string name="role_lorekeeper_perk" formatted="false">+25% XP Bônus em Placas e Monumentos</string>
     <string name="role_lorekeeper_clue">Decifra datas históricas e inscrições em bronze</string>
     <string name="role_quartermaster_title">Intendente Alquímico</string>
     <string name="role_quartermaster_perk">2x Vouchers de Taverna e Ressonância</string>
     <string name="role_quartermaster_clue">Identifica torrefações locais, elixires e esconderijos</string>
-
     <string name="landmark_cat_park">Parque Santuário</string>
     <string name="landmark_cat_plaque">Placa Histórica</string>
     <string name="landmark_cat_coffee">Cafeteria / Elixir</string>
     <string name="landmark_cat_monument">Monumento Histórico</string>
     <string name="landmark_cat_museum">Arquivo de Histórias</string>
-
     <string name="event_app_launch">Sessão do App Iniciada</string>
     <string name="event_onboarding_completed">Tour Inicial Concluído</string>
     <string name="event_quest_generated">Missão de Caminhada IA Gerada</string>
@@ -868,15 +711,12 @@
     <string name="event_prompt_shown">Sugestão Inteligente Exibida</string>
     <string name="event_prompt_accepted">Sugestão Inteligente Aceita</string>
     <string name="event_prompt_dismissed">Sugestão Dispensada (Pausa Ativa)</string>
-
-    <!-- Map-First HUD, Live GPS & Compass, Expedition Hub & Branching Story -->
     <string name="hud_gps_live_active">Proximidade GPS ao vivo e bússola ativas.</string>
     <string name="hud_indoor_fallback_active">Modo interno ativo — toque em Aproximar para avançar até o marco.</string>
     <string name="hud_signal_live_gps">GPS AO VIVO</string>
     <string name="hud_signal_indoor">INTERNO</string>
     <string name="hud_signal_remote">REMOTO</string>
     <string name="hud_arrived_badge">CHEGOU</string>
-    <string name="hud_distance_bearing_format">%1$dm • %2$s</string>
     <string name="hud_step_closer_btn">Aproximar</string>
     <string name="hud_expedition_hub_btn">Hub</string>
     <string name="hud_cd_expedition_hub">Abrir Hub da Expedição</string>
@@ -906,8 +746,6 @@
     <string name="story_arc_decisions_header">Decisões da Expedição</string>
     <string name="story_branching_choices_title">Escolhas Narrativas Ramificadas</string>
     <string name="story_branching_choices_subtitle">Cada decisão molda seu caminho e concede bônus permanentes nas próximas paradas.</string>
-
-    <!-- Voice Companion, Gear Loadout & Journal Analytics -->
     <string name="dm_speak_btn">Falar</string>
     <string name="dm_tools_btn">Ferramentas</string>
     <string name="dm_tool_drawer_title">Ferramentas do Mestre</string>
@@ -936,8 +774,6 @@
     <string name="journal_story_paths_header">FINAIS DOS CAMINHOS RAMIFICADOS</string>
     <string name="journal_recent_walks_chart_label">DISTÂNCIAS RECENTES DE CAMINHADA</string>
     <string name="journal_analytics_empty_hint">Conclua sua primeira expedição para ver gráficos de caminhada e finais.</string>
-
-    <!-- Photo Proof, Walking Streak & RPG Trophy Cards -->
     <string name="photo_proof_sheet_title">Prova fotográfica do marco</string>
     <string name="photo_proof_sheet_subtitle">Tire uma foto real ou escolha na galeria para ganhar XP bônus e um Cartão Troféu com foto.</string>
     <string name="photo_proof_camera_title">Tirar foto com a câmera</string>
@@ -1020,7 +856,6 @@
     <string name="pocket_walk_status_speaking">Narrando parada…</string>
     <string name="pocket_walk_status_ready">Guia por áudio ativo</string>
     <string name="pocket_walk_cd_exit">Sair do Modo Bolso</string>
-    <string name="pocket_walk_stop_progress_format">PARADA %1$d DE %2$d</string>
     <string name="pocket_walk_listen_btn">Ouvir parada</string>
     <string name="pocket_walk_stop_audio">Parar áudio</string>
     <string name="pocket_walk_step_closer">Aproximar</string>
@@ -1044,8 +879,6 @@
     <string name="weekly_goal_claimed">Resgatado</string>
     <string name="weekly_goal_claim_format">Resgatar +%1$d XP</string>
     <string name="weekly_goal_claimed_banner_format">Meta semanal resgatada! +%1$d XP</string>
-
-    <!-- Cycle 7: Settings Accordion, Vault Progress & Distance Unit Parity -->
     <string name="settings_section_walking_title">Caminhada e áudio</string>
     <string name="settings_section_walking_subtitle">%1$s • voz %2$s</string>
     <string name="settings_section_ai_title">IA e dados</string>
@@ -1060,8 +893,6 @@
     <string name="quota_stat_walk_text_val">%1$s (%2$d missões)</string>
     <string name="map_cadence_remaining_text_format">Restam %1$s hoje</string>
     <string name="journal_share_body_text_format">📜 Diário SideQuest — Missão Concluída\n⚔️ Missão: %1$s\n📍 Local: %2$s\n🗓️ Concluída: %3$s\n✨ Recompensas: +%4$d XP • %5$s caminhados (%6$d/%7$d paradas)\n🧭 Paradas: %8$s\n📜 %9$s</string>
-
-    <!-- Cycle 8: Co-Op Party Live Radar, Shared Waypoints & Audio Cues -->
     <string name="radar_hud_party_title">Radar do grupo • %1$d online • %2$d sinais</string>
     <string name="radar_ping_btn">Sinal</string>
     <string name="radar_cd_toggle_panel">Expandir ou recolher o radar do grupo</string>
@@ -1070,8 +901,6 @@
     <string name="radar_ping_broadcast_banner">Sinal cooperativo enviado ao grupo! +50 XP compartilhado</string>
     <string name="map_arrival_chime_title">Ponto alcançado</string>
     <string name="map_arrival_chime_announcement">Você chegou a %1$s. Seu desafio está pronto.</string>
-
-    <!-- Cycle 9: Interactive DM Skill Checks & Collapsible Clean Map HUD -->
     <string name="skill_check_quick_chip">Teste</string>
     <string name="skill_check_dm_intro_format">Um desafio surge em %1$s. Role um d20 com seus bônus de equipamento e persona.</string>
     <string name="skill_check_dc_format">CD %1$d</string>
@@ -1096,7 +925,6 @@
     <string name="map_hud_hide_cd">Ocultar HUD do mapa</string>
     <string name="map_hud_show_btn">Mostrar HUD</string>
     <string name="map_hud_show_cd">Mostrar HUD do mapa</string>
-    <!-- Cycle 10: Journal Tabs, Monthly Recap Trophy Card, Saved Walks & DM Attribute Picker -->
     <string name="trophy_share_monthly_caption_format">Meu resumo mensal do SideQuest (%1$s): %2$s caminhados em %3$d missões (+%4$d XP)! #SideQuestRPG</string>
     <string name="journal_tab_chronicles">Crônicas</string>
     <string name="journal_tab_goals_stats">Metas e Stats</string>
@@ -1117,7 +945,6 @@
     <string name="dm_skill_picker_toggle_cd">Escolher atributo do teste de perícia</string>
     <string name="dm_skill_picker_prompt">Escolha um atributo para testar (inclui bônus de equipamento e persona):</string>
     <string name="dm_skill_picker_auto">Auto</string>
-    <!-- Cycle 11: Hero RPG Stats Radar, Relic Upgrade Forge, Map Stat Pill & Explorer Rank-Up Banner -->
     <string name="hero_stats_kicker">FICHA DE ATRIBUTOS RPG</string>
     <string name="hero_stats_power_format">POD %1$d</string>
     <string name="hero_stats_xp_bonus_format">+%1$d%% XP</string>
@@ -1140,7 +967,7 @@
     <string name="daily_bounties_progress_format">%1$d / %2$d micromissões concluídas hoje</string>
     <string name="daily_bounties_resets_format">%1$dh %2$dm restantes</string>
     <string name="daily_bounties_streak_bonus_format">Bônus de sequência +%1$d%% ativo (%2$d dias)</string>
-    <string name="daily_bounties_streak_tip">Caminhe 2+ dias seguidos para bônus de XP até +50%</string>
+    <string name="daily_bounties_streak_tip" formatted="false">Caminhe 2+ dias seguidos para bônus de XP até +50%</string>
     <string name="daily_bounties_all_clear_title">Baú diário completo</string>
     <string name="daily_bounties_all_clear_desc_format">Conclua as 3 recompensas por +%1$d XP</string>
     <string name="daily_bounty_walk_title_format">Caminhe %1$s hoje</string>
@@ -1231,4 +1058,45 @@
     <string name="badge_cat_supporter">Apoiador</string>
     <string name="badge_cat_forge">Forja</string>
     <string name="journal_default_explorer">Explorador SideQuest</string>
+    <string name="codex_party_empty_hint">Nenhum membro no grupo ainda. Partilhe o código.</string>
+    <string name="default_adventurer_name">Aventureiro</string>
+    <string name="guild_bounty_cafe_desc">Visite uma cafetaria para ganhar XP bónus.</string>
+    <string name="guild_bounty_cafe_perk">+150 XP</string>
+    <string name="guild_bounty_cafe_tag">MISSÃO CAFÉ</string>
+    <string name="guild_bounty_cafe_title">Alquimia do torrador local</string>
+    <string name="guild_bounty_park_desc">Explore um parque para registar os seus passos.</string>
+    <string name="guild_bounty_park_perk">+125 XP</string>
+    <string name="guild_bounty_park_tag">CAMINHADA SAUDÁVEL</string>
+    <string name="guild_bounty_park_title">Ronda sob a copa</string>
+    <string name="guild_bounty_plaque_desc">Decifre uma placa histórica ou monumento no caminho.</string>
+    <string name="guild_bounty_plaque_perk">+175 XP</string>
+    <string name="guild_bounty_plaque_tag">MISSÃO PATRIMÓNIO</string>
+    <string name="guild_bounty_plaque_title">Ecos em latão e pedra</string>
+    <string name="radar_party_empty_hint">Sem grupo por perto. Toque em Ping para marcar.</string>
+    <string name="radar_ping_default_note">Aviso partilhado do radar do grupo.</string>
+    <string name="tavern_vouchers_empty_hint">Ainda sem vantagens de parceiros desbloqueadas.</string>
+    <string name="trophy_card_expedition_badge">EXPEDIÇÃO</string>
+    <string name="trophy_card_explored_trail">TRILHO EXPLORADO</string>
+    <string name="trophy_card_fallback_title">Expedição SideQuest</string>
+    <string name="trophy_card_footer">RPG áudio real • Colecionável verificado</string>
+    <string name="trophy_card_header">CRÓNICA SIDEQUEST</string>
+    <string name="trophy_card_highlights_header">DESTAQUES</string>
+    <string name="trophy_card_monthly_badge">RESUMO MENSAL</string>
+    <string name="trophy_card_monthly_header">RESUMO DE CAMINHADA</string>
+    <string name="trophy_card_path_badge_format">VIA %1$s</string>
+    <string name="trophy_card_stat_dist_walked">DISTÂNCIA PERCORRIDA</string>
+    <string name="trophy_card_stat_distance">DISTÂNCIA</string>
+    <string name="trophy_card_stat_quests">MISSÕES CONCLUÍDAS</string>
+    <string name="trophy_card_stat_stops_regions">PARAGENS • REGIÕES</string>
+    <string name="trophy_card_stat_total_xp">XP TOTAL</string>
+    <string name="trophy_card_stat_waypoints">PONTOS</string>
+    <string name="trophy_card_stat_xp">XP GANHOS</string>
+    <string name="trophy_card_streak_badge_format">SÉRIE %1$dD</string>
+    <string name="trophy_card_top_sector_format">SETOR TOP: %1$s%2$s</string>
+    <string name="vm_partner_seal_format">Selo parceiro de %1$s</string>
+    <string name="vm_pocket_approach_speech_format">Alerta de proximidade: %1$d metros %2$s até %3$s.</string>
+    <string name="vm_pocket_arrival_speech_format">Chegou a %1$s. %2$s Desafio: %3$s</string>
+    <string name="vm_sponsored_fact_format">Local parceiro. Vantagem: %1$s.</string>
+    <string name="vm_sponsored_name_format">%1$s (Parceiro)</string>
+    <string name="vm_voucher_terms_sponsored">Adicionado ao seu radar ativo.</string>
 </resources>

@@ -16,6 +16,7 @@ import com.example.model.AiLandmarkRiddle
 import com.example.model.AiValueReceipt
 import com.example.model.ArtifactCategory
 import com.example.model.CharacterStyle
+import com.example.model.ExplorerRank
 import com.example.model.ChatMessage
 import com.example.model.CompletedQuest
 import com.example.model.EarnedBadge
@@ -570,38 +571,8 @@ class SideQuestViewModel(
         )
     )
 
-    // Suggestion 1: Location-Based B2B2C "Tavern Rest Stops" & Redeemable Vouchers
-    private val _tavernVouchers = MutableStateFlow(
-        listOf(
-            TavernVoucher(
-                id = "voucher_artisan_espresso",
-                partnerName = "Guild Roasters & Co. (Partner Cafe)",
-                discountHeadline = "20% OFF Any Artisanal Espresso or Matcha Elixir",
-                termsDescription = "Unlocked by visiting a Coffee House waypoint on your walking route.",
-                redemptionCode = "SQ-BREW-2099",
-                landmarkCategory = LandmarkCategory.COFFEE_SHOP,
-                isUnlocked = false
-            ),
-            TavernVoucher(
-                id = "voucher_museum_pass",
-                partnerName = "Civic Heritage Society & Athenaeum",
-                discountHeadline = "Complimentary Audio Guide & Commemorative Pin",
-                termsDescription = "Unlocked by deciphering any Historical Plaque or Monument.",
-                redemptionCode = "SQ-LORE-1894",
-                landmarkCategory = LandmarkCategory.PLAQUE,
-                isUnlocked = false
-            ),
-            TavernVoucher(
-                id = "voucher_botanical_tea",
-                partnerName = "Conservatory Apothecary & Tea Pavilion",
-                discountHeadline = "Free Herbal Infusion Boost After Park Walk",
-                termsDescription = "Unlocked by completing a Sanctuary Park waypoint.",
-                redemptionCode = "SQ-GROVE-77",
-                landmarkCategory = LandmarkCategory.PARK,
-                isUnlocked = false
-            )
-        )
-    )
+    // Location-Based Local Partner "Tavern Rest Stops" & Redeemable Vouchers (empty until pinned/earned)
+    private val _tavernVouchers = MutableStateFlow<List<TavernVoucher>>(emptyList())
     val tavernVouchers: StateFlow<List<TavernVoucher>> = _tavernVouchers.asStateFlow()
 
     // Suggestion 6: Co-Op Party Expeditions & Role Clues
@@ -614,46 +585,16 @@ class SideQuestViewModel(
     private val _isCoOpRiddleSolved = MutableStateFlow(false)
     val isCoOpRiddleSolved: StateFlow<Boolean> = _isCoOpRiddleSolved.asStateFlow()
 
-    private val _partyMembers = MutableStateFlow(
-        listOf(
-            PartyMemberStatus(
-                name = "Aria_Vanguard",
-                role = PartyRole.LOREKEEPER,
-                style = CharacterStyle.VICTORIAN_HISTORIAN,
-                distanceMetersAway = 18,
-                isReady = true,
-                discoveredClue = "Inscription Fragment: 'Founded when iron rails met the tidal bay (1898)'"
-            ),
-            PartyMemberStatus(
-                name = "Kaelen_Hex",
-                role = PartyRole.QUARTERMASTER,
-                style = CharacterStyle.ARCANE_CARTOGRAPHER,
-                distanceMetersAway = 32,
-                isReady = true,
-                discoveredClue = "Ley-Compass Bearing: 'Follow the roasted bean aroma 40 paces north of the arch'"
-            )
-        )
-    )
+    // Co-op party members & shared pings start empty until joined or broadcast in-session
+    private val _partyMembers = MutableStateFlow<List<PartyMemberStatus>>(emptyList())
     val partyMembers: StateFlow<List<PartyMemberStatus>> = _partyMembers.asStateFlow()
 
-    private val _sharedPartyPings = MutableStateFlow<List<SharedPartyPing>>(
-        listOf(
-            SharedPartyPing(
-                id = "ping_1",
-                senderName = "Aria_Vanguard",
-                landmarkId = "lm_1",
-                landmarkName = "Ferry Building",
-                latitude = 37.7955,
-                longitude = -122.3937,
-                note = "Found historic cornerstone inscription here!",
-                timestampEpochMs = System.currentTimeMillis() - 120_000L
-            )
-        )
-    )
+    private val _sharedPartyPings = MutableStateFlow<List<SharedPartyPing>>(emptyList())
     val sharedPartyPings: StateFlow<List<SharedPartyPing>> = _sharedPartyPings.asStateFlow()
 
     fun sendSharedPartyPing(landmarkId: String, landmarkName: String, lat: Double, lon: Double, note: String) {
-        val profileName = profileState.value?.displayName?.ifBlank { null } ?: "Adventurer"
+        val profileName = profileState.value?.displayName?.ifBlank { null }
+            ?: getStr(R.string.default_adventurer_name, "Adventurer")
         val newPing = SharedPartyPing(
             id = "ping_${System.currentTimeMillis()}",
             senderName = profileName,
@@ -661,7 +602,7 @@ class SideQuestViewModel(
             landmarkName = landmarkName,
             latitude = lat,
             longitude = lon,
-            note = note.ifBlank { "Shared waypoint ping from party radar." },
+            note = note.ifBlank { getStr(R.string.radar_ping_default_note, "Shared waypoint ping from party radar.") },
             timestampEpochMs = System.currentTimeMillis()
         )
         _sharedPartyPings.value = listOf(newPing) + _sharedPartyPings.value.take(4)
@@ -691,28 +632,28 @@ class SideQuestViewModel(
         listOf(
             GuildBounty(
                 id = "bounty_cafe_elixir",
-                title = "Local Roaster Alchemy",
-                sponsorTag = "FEATURED CAFE PARTNER",
-                description = "Visit any real-world Coffee Shop waypoint to unlock the Artisanal Elixir Relic & support local roasters.",
-                rewardPerk = "Unlocks 'Cafe Alchemist' Crest + 20% Cafe Voucher + 150 XP",
+                title = getStr(R.string.guild_bounty_cafe_title, "Local Roaster Alchemy"),
+                sponsorTag = getStr(R.string.guild_bounty_cafe_tag, "CAFE BOUNTY"),
+                description = getStr(R.string.guild_bounty_cafe_desc, "Visit any Coffee Shop waypoint to earn bonus XP."),
+                rewardPerk = getStr(R.string.guild_bounty_cafe_perk, "+150 XP"),
                 targetCategory = LandmarkCategory.COFFEE_SHOP,
                 bonusXp = 150
             ),
             GuildBounty(
                 id = "bounty_heritage_plaque",
-                title = "Echoes in Brass & Stone",
-                sponsorTag = "HERITAGE SOCIETY BOUNTY",
-                description = "Decipher any Historical Plaque or Monument inscription along your walking tour.",
-                rewardPerk = "Unlocks 'Keeper of Plaques' Crest + Museum Pass + 175 XP",
+                title = getStr(R.string.guild_bounty_plaque_title, "Echoes in Brass & Stone"),
+                sponsorTag = getStr(R.string.guild_bounty_plaque_tag, "HERITAGE BOUNTY"),
+                description = getStr(R.string.guild_bounty_plaque_desc, "Decipher a Historical Plaque or Monument along your walk."),
+                rewardPerk = getStr(R.string.guild_bounty_plaque_perk, "+175 XP"),
                 targetCategory = LandmarkCategory.PLAQUE,
                 bonusXp = 175
             ),
             GuildBounty(
                 id = "bounty_green_sanctuary",
-                title = "Canopy Ley-Line Survey",
-                sponsorTag = "DAILY WELLNESS WALK",
-                description = "Explore a Sanctuary Park waypoint to attune your compass and log outdoor steps.",
-                rewardPerk = "Unlocks 'Sanctuary Pathfinder' + Botanical Perk + 125 XP",
+                title = getStr(R.string.guild_bounty_park_title, "Canopy Ley-Line Survey"),
+                sponsorTag = getStr(R.string.guild_bounty_park_tag, "WELLNESS WALK"),
+                description = getStr(R.string.guild_bounty_park_desc, "Explore a Sanctuary Park waypoint to log outdoor steps."),
+                rewardPerk = getStr(R.string.guild_bounty_park_perk, "+125 XP"),
                 targetCategory = LandmarkCategory.PARK,
                 bonusXp = 125
             )
@@ -1351,11 +1292,11 @@ class SideQuestViewModel(
         val style = _selectedStyle.value
 
         val newSeed = SeedLandmark(
-            name = "$cleanName (Sponsored Tavern)",
+            name = getStr(R.string.vm_sponsored_name_format, "%1\$s (Partner Stop)", cleanName),
             category = LandmarkCategory.COFFEE_SHOP,
             latitude = baseLat + 0.0022,
             longitude = baseLon + 0.0018,
-            realFact = "Verified SideQuest Local Partner Venue. Exclusive Explorer Perk: $cleanOffer."
+            realFact = getStr(R.string.vm_sponsored_fact_format, "Local Partner Venue. Perk: %1\$s.", cleanOffer)
         )
         val currentList = _landmarks.value
         val styledStop = landmarkRepo.buildStyledLandmark(
@@ -1364,7 +1305,7 @@ class SideQuestViewModel(
             distanceMeters = 210,
             style = style
         ).copy(
-            rewardItemName = "Partner Seal of $cleanName",
+            rewardItemName = getStr(R.string.vm_partner_seal_format, "Partner Seal of %1\$s", cleanName),
             rewardRarity = "EPIC",
             xpReward = 175
         )
@@ -1378,7 +1319,7 @@ class SideQuestViewModel(
             id = "voucher_${UUID.randomUUID().toString().take(8)}",
             partnerName = cleanName,
             discountHeadline = cleanOffer,
-            termsDescription = "Sponsored Waypoint added to your live tactical radar.",
+            termsDescription = getStr(R.string.vm_voucher_terms_sponsored, "Added to your active tactical radar."),
             redemptionCode = code,
             landmarkCategory = LandmarkCategory.COFFEE_SHOP,
             isUnlocked = true,
@@ -1443,7 +1384,13 @@ class SideQuestViewModel(
                 if (nav.isWithinArrivalZone && lastAnnouncedArrivalLandmarkId != currentLm.id) {
                     lastAnnouncedArrivalLandmarkId = currentLm.id
                     lastAnnouncedApproachLandmarkId = currentLm.id
-                    val arrival = "Waypoint reached: ${currentLm.name}. ${currentLm.loreSnippet} Challenge: ${currentLm.questChallenge}"
+                    val arrival = getStr(
+                        R.string.vm_pocket_arrival_speech_format,
+                        "Waypoint reached: %1\$s. %2\$s Challenge: %3\$s",
+                        currentLm.name,
+                        currentLm.loreSnippet,
+                        currentLm.questChallenge
+                    )
                     _rewardBanner.value = getStr(
                         R.string.vm_pocket_arrived_format,
                         "Arrived at ${currentLm.name}! Auto-narrating waypoint briefing.",
@@ -1456,7 +1403,13 @@ class SideQuestViewModel(
                     )
                 } else if (nav.isApproachingTarget && !nav.isWithinArrivalZone && lastAnnouncedApproachLandmarkId != currentLm.id) {
                     lastAnnouncedApproachLandmarkId = currentLm.id
-                    val cue = "Proximity alert: ${nav.distanceToTargetMeters} meters ${nav.cardinalDirection} to ${currentLm.name}. ${currentLm.rpgNodeTitle} energy signature rising."
+                    val cue = getStr(
+                        R.string.vm_pocket_approach_speech_format,
+                        "Proximity alert: %1\$d meters %2\$s to %3\$s.",
+                        nav.distanceToTargetMeters,
+                        nav.cardinalDirection,
+                        currentLm.name
+                    )
                     voiceNarrator.speak(
                         cue,
                         _selectedStyle.value,
@@ -3083,59 +3036,32 @@ class SideQuestViewModel(
     fun buildNeighborhoodLeaderboard(profile: AdventurerProfile?): List<NeighborhoodStanding> {
         val userXp = profile?.xp ?: 0L
         val userLandmarks = profile?.landmarksVisited ?: 0L
+        val userLevel = profile?.level ?: 1L
+        val rank = ExplorerRank.fromLevel(userLevel)
         val youFallback = getStr(R.string.vm_you_explorer, "You (Explorer)")
         val userName = profile?.displayName?.ifBlank { youFallback } ?: youFallback
 
-        val rivals = listOf(
+        return listOf(
             NeighborhoodStanding(
-                rankPosition = 0,
-                explorerName = "Lyra_StarChart",
-                titleBadge = "Grand Cartographer",
-                xpScore = 1420L,
-                landmarksCleared = 14L,
-                isCurrentUser = false
-            ),
-            NeighborhoodStanding(
-                rankPosition = 0,
-                explorerName = "ZeroCool_2099",
-                titleBadge = "Master Lorekeeper",
-                xpScore = 980L,
-                landmarksCleared = 9L,
-                isCurrentUser = false
-            ),
-            NeighborhoodStanding(
-                rankPosition = 0,
-                explorerName = "Prof_Cromwell",
-                titleBadge = "Urban Pathfinder",
-                xpScore = 540L,
-                landmarksCleared = 6L,
-                isCurrentUser = false
-            ),
-            NeighborhoodStanding(
-                rankPosition = 0,
-                explorerName = "Detective_Marlowe",
-                titleBadge = "Guild Initiate",
-                xpScore = 210L,
-                landmarksCleared = 3L,
-                isCurrentUser = false
-            ),
-            NeighborhoodStanding(
-                rankPosition = 0,
+                rankPosition = 1,
                 explorerName = getStr(R.string.vm_you_suffix_format, "$userName (You)", userName),
                 titleBadge = if (_isGuildPassActive.value) {
                     getStr(R.string.vm_guild_pass_sovereign, "Guild Pass Sovereign")
                 } else {
-                    getStr(R.string.vm_active_explorer, "Active Explorer")
+                    val rankTitleRes = when (rank) {
+                        ExplorerRank.INITIATE -> R.string.rank_initiate_title
+                        ExplorerRank.PATHFINDER -> R.string.rank_pathfinder_title
+                        ExplorerRank.LOREKEEPER -> R.string.rank_lorekeeper_title
+                        ExplorerRank.GRAND_CARTOGRAPHER -> R.string.rank_cartographer_title
+                        ExplorerRank.MYTHIC_VANGUARD -> R.string.rank_vanguard_title
+                    }
+                    getStr(rankTitleRes, rank.title)
                 },
                 xpScore = userXp,
                 landmarksCleared = userLandmarks,
                 isCurrentUser = true
             )
         )
-
-        return rivals
-            .sortedByDescending { it.xpScore }
-            .mapIndexed { idx, entry -> entry.copy(rankPosition = idx + 1) }
     }
 
     fun selectCharacterStyle(style: CharacterStyle) {

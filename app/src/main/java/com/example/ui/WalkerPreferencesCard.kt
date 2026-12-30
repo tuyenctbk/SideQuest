@@ -22,7 +22,7 @@ import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.Straighten
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.Vibration
-import androidx.compose.material.icons.filled.VolumeUp
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
@@ -192,7 +192,7 @@ fun WalkerPreferencesCard(
                                             modifier = Modifier.testTag("settings_tone_preview_${tone.id}")
                                         ) {
                                             Icon(
-                                                imageVector = Icons.Default.VolumeUp,
+                                                imageVector = Icons.AutoMirrored.Filled.VolumeUp,
                                                 contentDescription = stringResource(
                                                     id = R.string.dm_tone_preview_cd_format,
                                                     tone.localizedTitle()
@@ -344,7 +344,7 @@ fun WalkerPreferencesCard(
                             .testTag("test_voice_speed_button")
                     ) {
                         Icon(
-                            imageVector = Icons.Default.VolumeUp,
+                            imageVector = Icons.AutoMirrored.Filled.VolumeUp,
                             contentDescription = null,
                             tint = CyberCyan,
                             modifier = Modifier.size(16.dp)

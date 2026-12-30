@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">SideQuest</string>
-    <string name="app_tagline">เกม RPG เสียงในโลกจริงและคู่มือเดินเที่ยวแบบโต้ตอบ</string>
     <string name="sign_in_with_google">ลงชื่อเข้าใช้ด้วย Google</string>
     <string name="sign_in_as_guest">ดำเนินการต่อในฐานะผู้สำรวจรับเชิญ</string>
     <string name="auth_subtitle">เปลี่ยนการเดินประจำวันเป็นการผจญภัยเสียง RPG ผ่าน AI ที่เชื่อมโยงกับสวนสาธารณะ ป้ายประวัติศาสตร์ และคาเฟ่จริง</string>
@@ -13,7 +12,6 @@
     <string name="auth_feature_2_desc">เล่าขานตำนานด้วยเสียงและตอบสนองต่อการกระทำของคุณแบบเรียลไทม์</string>
     <string name="auth_feature_3_title">คลังไอเทมและตราเกียรติยศบน Cloud Firestore</string>
     <string name="auth_feature_3_desc">รวบรวมโบราณวัตถุ ปลดล็อกตราเกียรติยศ และบันทึกประวัติการเดิน</string>
-    <string name="sign_out">ลงชื่อออก</string>
     <string name="tab_map_quest">แผนที่โลก</string>
     <string name="tab_dungeon_master">ดันเจี้ยนมาสเตอร์</string>
     <string name="tab_codex_loot">คัมภีร์กิลด์</string>
@@ -21,90 +19,17 @@
     <string name="tab_settings">การตั้งค่า</string>
     <string name="action_close">ปิด</string>
     <string name="action_dismiss">ละเว้น</string>
-    <string name="action_back">ย้อนกลับ</string>
     <string name="action_next">ขั้นตอนถัดไป</string>
     <string name="action_finish">เสร็จสิ้นและเริ่มสำรวจ</string>
-    <string name="action_cancel">ยกเลิก</string>
-    <string name="action_confirm">ยืนยัน</string>
-    <string name="action_save">บันทึก</string>
-    <string name="action_delete">ลบ</string>
-    <string name="action_copy">คัดลอก</string>
-    <string name="action_share">แชร์</string>
-    <string name="action_search">ค้นหา</string>
-    <string name="action_scan">สแกน</string>
-    <string name="action_clear">ล้างข้อมูล</string>
-    <string name="action_filter">ตัวกรอง</string>
-    <string name="action_retry">ลองใหม่</string>
-    <string name="action_skip">ข้ามคำแนะนำ</string>
-    <string name="scan_gps_button">สแกนพิกัด GPS</string>
-    <string name="generate_ai_quest">สร้างเควสต์ AI ใหม่</string>
-    <string name="open_google_maps">เดินตามเส้นทางบน Google Maps</string>
-    <string name="search_place_hint">ค้นหาเมืองหรือสถานที่สำคัญ (เช่น เกียวโต, สวนลุมพินี)...</string>
-    <string name="select_preset_region">เลือกภูมิภาค</string>
-    <string name="pocket_walk_mode_on">โหมดพกพาแบบแฮนด์ฟรีเปิดอยู่</string>
-    <string name="pocket_walk_mode_off">โหมดพกพาหยุดชั่วคราว</string>
-    <string name="pocket_walk_start">เริ่มโหมดพกพา</string>
-    <string name="pocket_walk_stop">หยุดโหมดพกพา</string>
-    <string name="daily_walk_goal">เป้าหมายจังหวะก้าวเดินประจำวัน</string>
-    <string name="daily_step_boost">บันทึกการเดิน +250 ม.</string>
     <string name="style_cyberpunk_title">หน่วยสอดแนมไซเบอร์พังก์</string>
     <string name="style_victorian_title">นักประวัติศาสตร์วิกตอเรียน</string>
     <string name="style_arcane_title">นักทำแผนที่เวทมนตร์</string>
     <string name="style_noir_title">นักสืบฟิล์มนัวร์</string>
-    <string name="dm_chat_title">วิทยุสื่อสารเสียงดันเจี้ยนมาสเตอร์</string>
-    <string name="dm_input_placeholder">สอบถามเรื่องราวสถานที่ใกล้เคียงหรือบอกการกระทำของคุณ...</string>
-    <string name="dm_voice_log_button">บันทึกเสียงภาคสนาม</string>
-    <string name="dm_send_message">ส่งการกระทำ</string>
-    <string name="dm_riddle_duel">ประลองปริศนา</string>
-    <string name="dm_fact_check">แฟ้มตรวจสอบข้อเท็จจริงประวัติศาสตร์</string>
-    <string name="dm_listening">กำลังฟังเสียงผู้สำรวจ...</string>
     <string name="journal_title">บันทึกเควสต์</string>
     <string name="journal_subtitle">พงศาวดารการเดินบน Cloud Firestore</string>
-    <string name="journal_filter_completed">เฉพาะที่เสร็จแล้ว</string>
-    <string name="journal_filter_all">เควสต์ทั้งหมด</string>
-    <string name="journal_empty_title">ยังไม่มีเควสต์ที่บันทึกไว้</string>
-    <string name="journal_empty_desc">เดินไปยังสถานที่สำคัญใกล้เคียงและทำเควสต์เพื่อบันทึกประวัติศาสตร์การเดินทาง</string>
     <string name="journal_completed_badge">เสร็จสิ้นแล้ว</string>
-    <string name="journal_active_badge">กำลังดำเนินการ</string>
     <string name="journal_log_manual_btn">บันทึกเควสต์ที่เสร็จสมบูรณ์</string>
-    <string name="codex_title">คัมภีร์กิลด์และช่องเก็บของ</string>
-    <string name="codex_tab_all">คลังสมบัติทั้งหมด</string>
-    <string name="codex_tab_artifacts">โบราณวัตถุที่ค้นพบ</string>
-    <string name="codex_tab_badges">ตราที่ได้รับ</string>
-    <string name="codex_tab_inventory">อุปกรณ์สำรวจ</string>
-    <string name="codex_empty_artifacts">ยังไม่พบวัตถุโบราณ เดินสำรวจจุดสำคัญเพื่อค้นหาของล้ำค่า</string>
-    <string name="codex_empty_badges">ยังไม่ได้รับตราสัญลักษณ์ บรรลุเป้าหมายการเดินเพื่อปลดล็อก</string>
-    <string name="codex_alchemy_forge">เตาหลอมเล่นแร่แปรธาตุวัตถุโบราณ</string>
-    <string name="codex_relic_art_studio">สตูดิโอศิลปะวัตถุโบราณ AI</string>
-    <string name="settings_title">การตั้งค่าและการปรับแต่ง</string>
-    <string name="support_dev_title">สนับสนุนการพัฒนา</string>
-    <string name="support_dev_desc">สนับสนุนการพัฒนาแอปอิสระ ปลอดโฆษณา และเคารพความเป็นส่วนตัว</string>
-    <string name="support_paypal_btn">สนับสนุนผ่าน PayPal</string>
-    <string name="support_kofi_btn">สนับสนุนผ่าน Ko-fi</string>
-    <string name="support_qr_btn">แสดงคิวอาร์โค้ดสด</string>
-    <string name="support_google_play_title">Google Play พรีเมียม</string>
-    <string name="support_google_play_upcoming">ระบบชำระเงินในแอปเร็วๆ นี้</string>
     <string name="supporter_active_badge">ผู้สนับสนุนที่กระตือรือร้น</string>
-    <string name="onboarding_step_1_title">เรดาร์ยุทธวิธีโลกแห่งความจริง</string>
-    <string name="onboarding_step_1_desc">เปลี่ยนการเดินเล่นกลางแจ้งเป็นการผจญภัยแบบโต้ตอบ</string>
-    <string name="onboarding_step_2_title">เลือกบุคลิกผู้บรรยายของคุณ</string>
-    <string name="onboarding_step_2_desc">เลือกสไตล์การเล่าเรื่องที่คุณชื่นชอบและฟังตัวอย่างเสียง</string>
-    <string name="onboarding_step_3_title">AI มัลติโมดอลและระบบป้องกันค่าใช้จ่ายเป็นศูนย์</string>
-    <string name="onboarding_step_3_desc">ตรวจสอบป้ายอนุสรณ์ด้วย Gemini Vision อย่างปลอดภัยไร้ค่าใช้จ่ายแอบแฝง</string>
-    <string name="onboarding_step_4_title">พงศาวดารบันทึกบน Cloud Firestore</string>
-    <string name="onboarding_step_4_desc">เก็บบันทึกเควสต์และของสะสมไว้ถาวรและซิงค์ได้ทุกอุปกรณ์</string>
-    <string name="prompt_rate_title">ชอบใช้งาน SideQuest ไหม?</string>
-    <string name="prompt_rate_desc">คุณได้สำรวจสถานที่สำคัญหลายแห่งสำเร็จแล้ว! การให้คะแนนรีวิวช่วยให้นักสำรวจคนอื่นค้นพบเรา</string>
-    <string name="prompt_rate_action">ให้คะแนนบน Google Play (+100 XP)</string>
-    <string name="prompt_rate_later">ไว้ทีหลัง (21 วัน)</string>
-    <string name="prompt_share_title">ชวนเพื่อนร่วมสำรวจ</string>
-    <string name="prompt_share_desc">แชร์การเดินทางของคุณให้เพื่อนๆ และรับโบนัสค่าประสบการณ์กิลด์</string>
-    <string name="prompt_share_action">แชร์แอป (+75 XP)</string>
-    <string name="prompt_share_later">ยังไม่ใช่ตอนนี้ (14 วัน)</string>
-    <string name="prompt_update_title">มีเวอร์ชันอัปเดตใหม่</string>
-    <string name="prompt_update_desc">SideQuest เวอร์ชันใหม่พร้อมแผนที่ออฟไลน์ที่ราบรื่นขึ้นพร้อมให้ดาวน์โหลดแล้ว</string>
-    <string name="prompt_update_action">อัปเดตทันที</string>
-    <string name="prompt_update_later">ไว้คราวหน้า (7 วัน)</string>
     <string name="nav_map">แผนที่</string>
     <string name="nav_dungeon">ดันเจี้ยน</string>
     <string name="nav_dm">DM</string>
@@ -112,9 +37,6 @@
     <string name="nav_codex">คัมภีร์</string>
     <string name="nav_settings">ตั้งค่า</string>
     <string name="choose_character_archetype">เลือกสายอาชีพตัวละคร</string>
-    <string name="pocket_dm_label">DM พกพา</string>
-    <string name="auto_voice_label">เสียงอัตโนมัติ</string>
-    <string name="muted_label">ปิดเสียง</string>
     <string name="use_live_gps">ใช้ GPS สด</string>
     <string name="cache_offline_pack">แคชแพ็กออฟไลน์</string>
     <string name="offline_pack_ready">แพ็กออฟไลน์: พร้อม</string>
@@ -133,16 +55,13 @@
     <string name="partner_venue_label">ชื่อร้าน / คาเฟ่</string>
     <string name="partner_venue_placeholder">เช่น ร้านกาแฟและหนังสือชุมชน</string>
     <string name="partner_offer_label">สิทธิพิเศษผู้สำรวจ</string>
-    <string name="partner_offer_placeholder">เช่น ส่วนลดกาแฟ 20%</string>
+    <string name="partner_offer_placeholder" formatted="false">เช่น ส่วนลดกาแฟ 20%</string>
     <string name="pin_sponsored_stop_btn">ปักหมุดจุดสนับสนุน (+คูปอง)</string>
     <string name="invite_explorer_title">ชวนเพื่อนนักสำรวจ (+250 XP)</string>
     <string name="invite_explorer_desc">แชร์รหัสเชิญเพื่อให้เพื่อนทดลองใช้กิลด์พาส 7 วัน</string>
     <string name="invite_action_btn">ชวนเพื่อน</string>
     <string name="dm_fact_check_chip">ตรวจข้อเท็จจริง (+110 XP)</string>
     <string name="dm_riddle_duel_chip">ดวลปริศนา (+175 XP)</string>
-    <string name="dm_voice_log_chip">บันทึกเสียง (+140 XP)</string>
-    <string name="dm_voice_field_placeholder">อธิบายรายละเอียดสถาปัตยกรรม ป้ายจารึก หรือสิ่งที่พบ...</string>
-    <string name="catalog_note_placeholder">กรอกบันทึกการสำรวจ...</string>
     <string name="splash_subtitle">SOLOPRONO • RPG เสียงในโลกจริง</string>
     <string name="splash_tap_to_enter">แตะที่ใดก็ได้เพื่อเข้าสู่เกมทันที</string>
     <string name="session_quota_format">📊 โควตาเซสชัน: แคช %1$d ครั้ง • Flash ฟรี %2$d ครั้ง • ภาพจ่ายเงิน %3$d ครั้ง</string>
@@ -150,7 +69,6 @@
 • โหลดเรื่องราวและเสียงแบบออฟไลน์ล่วงหน้า
 • โล่รักษาสถิติรายวันและเร่งความเร็วโรงตีเหล็ก</string>
     <string name="live_audio_narration_format">เสียงบรรยายสด • %1$s</string>
-    <string name="anchored_at_format">ปักหมุดที่: %1$s</string>
     <string name="local_sector">พื้นที่ท้องถิ่น</string>
     <string name="live_voice_transcriber_title">ถอดเสียงบันทึกภาคสนามสด (GEMINI AI)</string>
     <string name="spoken_field_obs_label">บันทึกการสังเกตด้วยเสียง</string>
@@ -183,7 +101,6 @@
     <string name="journal_local_sector">เขตสำรวจท้องถิ่น</string>
     <string name="journal_date_completed_label">วันที่สำเร็จ</string>
     <string name="journal_started_on_label">เริ่มเมื่อ</string>
-    <string name="journal_distance_stops_format">%1$dม. • %2$d/%3$d จุด</string>
     <string name="journal_waypoints_format">จุดแวะ: %1$s</string>
     <string name="journal_narrate_btn">บรรยาย</string>
     <string name="journal_mark_complete_btn">ทำสำเร็จ</string>
@@ -191,21 +108,15 @@
     <string name="step_boost_btn">+250ม. เร่งก้าว (+50 XP)</string>
     <string name="world_atmosphere_format">บรรยากาศโลก: %1$s</string>
     <string name="shift_weather_btn">เปลี่ยนสภาพอากาศ ↻</string>
-    <string name="stops_progress_format">%1$d / %2$d จุด</string>
-    <string name="walk_stats_format">🚶 %1$dม. • ~%2$d นาที • 🔥 %3$d kcal</string>
-    <string name="guild_pass_badge">บัตรกิลด์ 1.5x</string>
     <string name="pinpointing_landmarks_desc">กำลังระบุสวนสาธารณะ ป้ายประวัติศาสตร์ และคาเฟ่ + ปรึกษา Gemini DM...</string>
     <string name="official_trails_header">เส้นทางท่องเที่ยวและมรดกวัฒนธรรมทางการ (1.5X XP)</string>
     <string name="daily_bounties_header">ภารกิจล่าค่าหัวรายวันและสิทธิพิเศษท้องถิ่น</string>
     <string name="tavern_vouchers_header">คูปองจุดพักโรงเตี๊ยม (คาเฟ่และพิพิธภัณฑ์ท้องถิ่น)</string>
     <string name="trail_duration_format">%1$d นาที</string>
     <string name="launch_trail_btn">เริ่ม →</string>
-    <string name="tap_waypoint_hint">แตะที่หมุดใดก็ได้บนแผนที่</string>
-    <string name="audio_lore_btn_format">เสียงตำนาน %1$s</string>
     <string name="real_landmark_intel">ข้อมูลสถานที่จริง</string>
     <string name="gemini_vision_scanner">เครื่องสแกนวัตถุโบราณ GEMINI VISION</string>
     <string name="vision_reward_badge">+175 XP &amp; วัตถุระดับมหากาพย์</string>
-    <string name="vision_scanner_desc">ส่องกล้องไปที่ป้ายหรือด้านหน้าของ %1$s เพื่อให้ %2$s ตรวจสอบด้วย Gemini Vision</string>
     <string name="vision_analyzing_desc">Gemini Multimodal Vision กำลังวิเคราะห์จารึกและสร้างวัตถุโบราณ...</string>
     <string name="vision_camera_btn">กล้อง</string>
     <string name="vision_photo_btn">รูปภาพ</string>
@@ -213,7 +124,6 @@
     <string name="vision_verified_format">VISION ยืนยันแล้ว • +%1$d XP</string>
     <string name="dismiss_btn">ปิด</string>
     <string name="minted_relic_format">สร้างวัตถุมหากาพย์แล้ว: %1$s</string>
-    <string name="choose_landmark_action_format">เลือกการกระทำที่จุดนี้ (+%1$d XP &amp; \'%2$s\')</string>
     <string name="google_maps_btn">Google Maps</string>
     <string name="ask_dm_lore_btn">ถาม DM</string>
     <string name="onboarding_step_of_4">ขั้นตอนที่ %1$d จาก 4</string>
@@ -254,10 +164,6 @@
     <string name="lifecycle_share_btn">แชร์</string>
     <string name="lifecycle_update_btn">อัปเดต</string>
     <string name="lifecycle_tracked_events_format">เหตุการณ์ที่ติดตาม (%1$d)</string>
-    <string name="codex_tab_artifacts_badges_format">วัตถุโบราณและตรา (%1$d)</string>
-    <string name="codex_tab_satchel_forge_format">กระเป๋าและโรงตี (%1$d)</string>
-    <string name="codex_tab_quests_studio_format">เควสต์และสตูดิโอ (%1$d)</string>
-    <string name="codex_tab_party_rank">ปาร์ตี้และอันดับ</string>
     <string name="codex_open_full_journal_btn">เปิดสมุดบันทึกเควสต์ฉบับเต็ม</string>
     <string name="codex_creator_studio_eyebrow">สตูดิโอสร้างเควสต์สำหรับผู้สร้าง</string>
     <string name="codex_creator_studio_title">สร้างและเผยแพร่เส้นทางเดิน (+200 XP)</string>
@@ -275,15 +181,12 @@
     <string name="codex_select_party_role">เลือกบทบาทในปาร์ตี้</string>
     <string name="codex_role_perk_format">สิทธิพิเศษบทบาท: %1$s</string>
     <string name="codex_clue_specialty_format">ความถนัดเบาะแส: %1$s</string>
-    <string name="codex_member_distance_ready_format">ห่าง %1$dม. • พร้อม</string>
     <string name="codex_leaderboard_eyebrow">กระดานผู้นำประจำย่าน</string>
     <string name="codex_leaderboard_title_format">สุดยอดนักสำรวจประจำสัปดาห์ใน %1$s</string>
     <string name="codex_leaderboard_stats_format">%1$s • %2$d สถานที่</string>
     <string name="codex_xp_score_format">%1$d XP</string>
-    <string name="codex_resonance_bonus_format">+%1$d พลังสะท้อน</string>
     <string name="codex_landmark_prefix_format">สถานที่: %1$s</string>
     <string name="codex_quest_status_stops_format">%1$s • %2$d/%3$d จุด</string>
-    <string name="codex_quest_xp_dist_format">+%1$d XP • %2$dม.</string>
     <string name="vault_filter_all_format">ทั้งหมด (%1$d)</string>
     <string name="vault_filter_artifacts_format">วัตถุโบราณ (%1$d)</string>
     <string name="vault_filter_badges_format">ตรา (%1$d)</string>
@@ -336,7 +239,7 @@
     <string name="support_us_eyebrow">สนับสนุนเรา</string>
     <string name="support_indie_title">สนับสนุนนักพัฒนาอิสระ</string>
     <string name="support_static_badge">หน้าคงที่ • ไม่มีป๊อปอัป</string>
-    <string name="support_adfree_desc">SideQuest ไร้โฆษณา 100% และเคารพความเป็นส่วนตัว สนับสนุนผ่าน PayPal หรือ Ko-fi</string>
+    <string name="support_adfree_desc" formatted="false">SideQuest ไร้โฆษณา 100% และเคารพความเป็นส่วนตัว สนับสนุนผ่าน PayPal หรือ Ko-fi</string>
     <string name="support_custom_amount_label">จำนวนเงินกำหนดเอง (USD) — ไม่บังคับ (เลือก: $%1$s USD)</string>
     <string name="support_copy_btn">คัดลอก</string>
     <string name="support_scan_qr_format">สแกนด้วย PayPal หรือแอปธนาคาร ($%1$s USD)</string>
@@ -360,22 +263,9 @@
     <string name="sign_out_adventurer_btn">ออกจากระบบบัญชีนักผจญภัย</string>
     <string name="support_banner_desc">ไปที่ การตั้งค่า → สนับสนุนการพัฒนา (PayPal / Ko-fi และ Google Play Premium)</string>
     <string name="open_btn">เปิด</string>
-
-    <!-- Free-Tier Handling, Fallback Architecture & Quota Recovery Strings -->
     <string name="quota_soft_nudge_format">คุณใช้โควตา AI มาตรฐานของวันนี้ไปแล้ว %1$d%% (เหลือ %2$d ครั้ง • รีเซ็ตใน %3$s)</string>
-    <string name="quota_switch_to_eco_lite">สลับเป็นโหมด Eco Lite</string>
     <string name="quota_eco_lite_active_pill">⚡ โหมด Eco Lite ทำงานอยู่ (ยืดโควตา 3x-5x)</string>
-    <string name="quota_recovery_title">กู้คืนโควตาอัจฉริยะ</string>
-    <string name="quota_recovery_subtitle">สำรวจต่อได้ด้วยตัวเลือกกู้คืนด้วยตนเอง</string>
-    <string name="quota_suggestion_grace_title">รับเครดิตสำรองครั้งเดียว (+3 เครดิตฟรี)</string>
     <string name="quota_suggestion_grace_desc">กำลังทำภารกิจค้างอยู่ใช่ไหม? รับ +3 เครดิตสำรองฟรี (วันละครั้ง) เพื่อทำงานตรงหน้าให้เสร็จ</string>
-    <string name="quota_suggestion_grace_btn">รับ +3 เครดิตสำรองฟรี</string>
-    <string name="quota_suggestion_eco_title">ลองใหม่ด้วย Eco Lite AI (เร็ว &amp; ประหยัดโควตา)</string>
-    <string name="quota_suggestion_eco_desc">ประมวลผลคำขอนี้ด้วย Eco Lite AI — ใช้โมเดลระดับเบากว่าและเร็วกว่าที่มีโควตาฟรีสูงกว่า</string>
-    <string name="quota_suggestion_eco_btn">เปิดใช้งาน Eco Lite AI</string>
-    <string name="quota_suggestion_local_title">ใช้ทางเลือกในเครื่องโดยไม่ใช้โควตา</string>
-    <string name="quota_suggestion_local_desc">ไม่เสียความคืบหน้าแน่นอน! ใช้การสังเคราะห์ในเครื่อง ยืนยันการเดินแบบสัจจะ หรือตรา Canvas ในเครื่องโดยใช้ 0 เครดิตคลาวด์</string>
-    <string name="quota_suggestion_local_btn">ใช้ทางเลือกที่ไม่ใช้โควตา</string>
     <string name="quota_suggestion_wait_format">โควตาฟรีของคุณจะรีเซ็ตอัตโนมัติใน %1$s (เที่ยงคืน)</string>
     <string name="quota_value_receipt_eyebrow">ใบสรุปมูลค่า AI วันนี้</string>
     <string name="quota_value_receipt_title">สรุปมูลค่านักสำรวจของคุณ</string>
@@ -386,22 +276,16 @@
     <string name="quota_pro_desc">ขีดจำกัดรายวันสูงขึ้น 10 เท่า โมเดลหลักแบบเร่งด่วน และประวัติบันทึกคลาวด์ไม่จำกัด</string>
     <string name="quota_byok_title">คีย์ Gemini API ส่วนตัว (BYOK)</string>
     <string name="quota_byok_desc">นักพัฒนาหรือผู้ใช้ขั้นสูง? ตั้งค่าคีย์ของคุณเองใน AI Studio Secrets เพื่อใช้งานโดยตรง</string>
-
-    <!-- Authentication & Account -->
     <string name="auth_error_missing_config">ไม่พบการตั้งค่า Google Sign-In</string>
     <string name="auth_error_client_id_unconfigured">ยังไม่ได้ตั้งค่า Client ID สำหรับ Google Sign-In</string>
     <string name="auth_error_unexpected_credential">ได้รับข้อมูลรับรองประเภทที่ไม่คาดคิด</string>
     <string name="auth_error_signin_failed">ลงชื่อเข้าใช้ด้วย Google ไม่สำเร็จ</string>
     <string name="auth_hero_banner_cd">แบนเนอร์หลักแผนที่ RPG ของ SideQuest</string>
     <string name="guest_explorer_name">นักสำรวจรับเชิญ</string>
-
-    <!-- Splash Screen -->
     <string name="splash_stage_1">กำลังปรับเข็มทิศ GPS และเส้นพลังโลกจริง...</string>
     <string name="splash_stage_2">กำลังซิงค์สวนสาธารณะ ป้ายประวัติศาสตร์ และคาเฟ่ OpenStreetMap...</string>
     <string name="splash_stage_3">กำลังปลุก Dungeon Master เสียง Gemini...</string>
     <string name="splash_compass_cd">ตราเข็มทิศ SideQuest</string>
-
-    <!-- Main Chrome & Navigation -->
     <string name="header_level_rank_xp_format">LV %1$d %2$s • %3$d XP</string>
     <string name="header_level_xp_format">LV %1$d • %2$d XP</string>
     <string name="narrator_tagline_format">%1$s: %2$s</string>
@@ -416,8 +300,6 @@
     <string name="invite_share_body">มาร่วมเดินกับฉันใน SideQuest — เปลี่ยนการเดินประจำวันให้เป็น Audio RPG สด! รหัสกิลด์: SIDEQUEST-VIP</string>
     <string name="invite_share_chooser">เชิญนักสำรวจ</string>
     <string name="cd_share_invite">แชร์คำเชิญ</string>
-
-    <!-- Quota Recovery & Value Receipt -->
     <string name="quota_left_format">เหลือ %1$d</string>
     <string name="quota_eco_nudge_subtitle">เปิดโหมด Eco Lite เพื่อยืดโควตาที่เหลือให้นานขึ้น 3x-5x</string>
     <string name="quota_eco_lite_short">Eco Lite</string>
@@ -453,7 +335,6 @@
     <string name="quota_stat_relics_label">วัตถุโบราณและโปสการ์ดที่สร้าง</string>
     <string name="quota_stat_relics_val">%1$d ชิ้น</string>
     <string name="quota_stat_walk_label">การเดินสำรวจจริง</string>
-    <string name="quota_stat_walk_val">%1$d ม. (%2$d เควสต์)</string>
     <string name="quota_upgrade_paths_header">แนวทางอัปเกรดที่ยืดหยุ่น (เหมาะกับสไตล์การเดินที่ต่างกัน):</string>
     <string name="quota_sync_title">ซิงค์และสำรองข้อมูลบัญชี Google</string>
     <string name="quota_sync_desc">ลงชื่อเข้าใช้ด้วย Google ฟรีเพื่อปลดล็อกการซิงค์ข้ามอุปกรณ์ การสำรองสมุดบันทึก และโควตา Starter มาตรฐาน</string>
@@ -462,8 +343,6 @@
     <string name="quota_badge_best_value">คุ้มที่สุด</string>
     <string name="quota_badge_byok">เชื่อมต่อโดยตรง</string>
     <string name="quota_close_receipt_btn">ปิดใบสรุป</string>
-
-    <!-- Dungeon Master Chat -->
     <string name="dm_speech_prompt_field">พูดบันทึกภาคสนามของคุณเพื่อให้ Gemini ถอดความ...</string>
     <string name="dm_speech_prompt_chat_format">พูดกับ %1$s...</string>
     <string name="dm_this_landmark">สถานที่แห่งนี้</string>
@@ -481,7 +360,6 @@
     <string name="dm_quota_checks_format">%1$d/%2$d ครั้ง • รีเซ็ต %3$s</string>
     <string name="dm_verifying">กำลังยืนยัน...</string>
     <string name="dm_crafting">กำลังสร้าง...</string>
-    <string name="dm_cd_close_voice_log">ปิดบันทึกเสียง</string>
     <string name="dm_polishing">กำลังเกลาข้อความ...</string>
     <string name="dm_mint_chronicle_btn">บันทึกพงศาวดาร (+140 XP)</string>
     <string name="dm_cd_speak">พูดกับ Dungeon Master</string>
@@ -493,27 +371,17 @@
     <string name="dm_grounding_vision_format">Gemini Vision หลายรูปแบบ • %1$s</string>
     <string name="dm_grounding_at_format">อ้างอิงตำแหน่ง: %1$s</string>
     <string name="riddle_correct_prefix">ถูกต้อง</string>
-
-    <!-- Donation & Settings Support -->
     <string name="tier_1_label">ระดับ 1</string>
     <string name="tier_1_title">เอสเปรสโซผู้บุกเบิก</string>
-    <string name="tier_1_perks">ตราผู้สนับสนุน + โบนัส 200 XP</string>
     <string name="tier_2_label">ระดับ 2</string>
     <string name="tier_2_title">เสบียงน้ำอมฤตโรงเตี๊ยม</string>
-    <string name="tier_2_perks">ตราผู้สนับสนุน + ตราจอมราชัน + โบนัส 500 XP</string>
     <string name="tier_3_label">ระดับ 3</string>
     <string name="tier_3_title">ตะเกียงนักทำแผนที่</string>
-    <string name="tier_3_perks">ตราผู้สนับสนุน + บูสต์บัตรกิลด์ + โบนัส 1,000 XP</string>
     <string name="tier_4_label">ระดับ 4</string>
     <string name="tier_4_title">ผู้อุปถัมภ์ใหญ่แห่งกิลด์</string>
-    <string name="tier_4_perks">ตราผู้สนับสนุน + วัตถุโบราณผู้ก่อตั้ง + โบนัส 2,500 XP</string>
-    <string name="donation_preset_1_label">$3 USD</string>
     <string name="donation_preset_1_subtitle">เอสเปรสโซยามเช้า</string>
-    <string name="donation_preset_2_label">$5 USD</string>
     <string name="donation_preset_2_subtitle">เสบียงเดินทาง</string>
-    <string name="donation_preset_3_label">$10 USD</string>
     <string name="donation_preset_3_subtitle">น้ำมันตะเกียง</string>
-    <string name="donation_preset_4_label">$25 USD</string>
     <string name="donation_preset_4_subtitle">ผู้อุปถัมภ์กิลด์</string>
     <string name="cd_back_to_settings">กลับไปที่การตั้งค่า</string>
     <string name="support_paypal_usd_format">PayPal ($%1$s USD)</string>
@@ -548,8 +416,6 @@
     <string name="support_card_eyebrow">สนับสนุนการพัฒนา</string>
     <string name="support_opening_link_format">กำลังเปิด %1$s (%2$s) — คัดลอกลิงก์ไปยังคลิปบอร์ดแล้วด้วย!</string>
     <string name="support_copied_link_format">คัดลอกลิงก์ %1$s ไปยังคลิปบอร์ดแล้ว: %2$s</string>
-
-    <!-- Onboarding & Lifecycle Prompts -->
     <string name="onboarding_prev_step_cd">ขั้นตอนก่อนหน้า</string>
     <string name="onboarding_radar_image_cd">เรดาร์โลกจริง SideQuest</string>
     <string name="onboarding_step1_b1_title">ค้นหาสดด้วย OpenStreetMap และ GPS</string>
@@ -578,8 +444,6 @@
     <string name="lifecycle_view_log">ดูบันทึกเหตุการณ์</string>
     <string name="share_app_invite_text_format">🧭 มาร่วมผจญภัยกับฉัน (%1$s) ใน SideQuest — เกม Audio RPG ในโลกจริง! ฉันทำเควสต์เดินสำรวจสำเร็จแล้ว %2$d ครั้งตามสวน ป้ายประวัติศาสตร์ และคาเฟ่ %3$s</string>
     <string name="share_app_chooser">แชร์ SideQuest</string>
-
-    <!-- Quest Journal -->
     <string name="journal_chronicle_narration_format">สำเร็จที่ %1$s. %2$s</string>
     <string name="journal_default_location">ซานฟรานซิสโก — เอมบาร์คาเดโร</string>
     <string name="journal_default_quest_name">เงาแห่งซุ้มเรือข้ามฟาก</string>
@@ -587,7 +451,6 @@
     <string name="journal_cd_back">สมุดบันทึกเควสต์</string>
     <string name="journal_cd_search">ค้นหาในสมุดบันทึกเควสต์</string>
     <string name="journal_cd_clear_search">ล้างการค้นหา</string>
-    <string name="journal_share_body_format">📜 สมุดบันทึก SideQuest — เควสต์ที่สำเร็จ\n⚔️ เควสต์: %1$s\n📍 สถานที่: %2$s\n🗓️ สำเร็จเมื่อ: %3$s\n✨ รางวัล: +%4$d XP • เดิน %5$d ม. (%6$d/%7$d จุด)\n🧭 จุดหมาย: %8$s\n📜 %9$s</string>
     <string name="journal_share_chooser">แชร์รายการสมุดบันทึกเควสต์</string>
     <string name="journal_in_progress_format">กำลังดำเนินการ (%1$d/%2$d)</string>
     <string name="journal_xp_badge_format">+%1$d XP</string>
@@ -599,37 +462,23 @@
     <string name="journal_cd_delete">ลบรายการสมุดบันทึกเควสต์</string>
     <string name="journal_synced_just_now">ซิงค์แล้ว • เมื่อสักครู่</string>
     <string name="journal_completed_recently">สำเร็จเมื่อเร็วๆ นี้</string>
-
-    <!-- Quest Map -->
-    <string name="map_pocket_distance_format">%1$s: %2$d ม.</string>
     <string name="map_cd_pocket_dm">เปิด/ปิด Pocket Dungeon Master แบบแฮนด์ฟรี</string>
     <string name="map_cd_auto_narration">เปิด/ปิดเสียงบรรยายอัตโนมัติ</string>
-    <string name="map_walk_progress_format">%1$d ม. / %2$d ม.</string>
     <string name="map_cadence_reached">ถึงเป้าหมายจังหวะการเดินแล้ว! (+100 XP)</string>
-    <string name="map_cadence_remaining_format">เหลืออีก %1$d ม. วันนี้</string>
-    <string name="map_atmosphere_bonus_format">%1$s (%2$s)</string>
     <string name="map_cd_search_location">ค้นหาสถานที่</string>
-    <string name="map_cd_generate_quest">สร้างเควสต์</string>
     <string name="map_cd_scan_gps">สแกน GPS สด</string>
     <string name="map_cd_offline_pack">แพ็กสำรวจออฟไลน์</string>
     <string name="map_share_walk_format">🗺️ SideQuest Walking RPG: %1$s\n🎭 สายอาชีพ: %2$s (%3$s)\n📍 จุดปัจจุบัน: %4$s (%5$s)\n🏆 ความคืบหน้า: ผ่านแล้ว %6$d/%7$d จุดจริงใน %8$s!</string>
     <string name="map_share_walk_chooser">แชร์การเดิน SideQuest</string>
     <string name="map_voucher_code_label">รหัสบัตรกำนัล SideQuest</string>
     <string name="map_cd_copy_code">คัดลอกรหัส</string>
-    <string name="map_copied_badge">คัดลอกแล้ว</string>
     <string name="map_perk_claimed_format">รับสิทธิพิเศษแล้ว (%1$s)</string>
     <string name="map_claim_perk_btn">รับสิทธิพิเศษพันธมิตร (+100 XP)</string>
     <string name="map_bounty_claimed">รับรางวัลแล้ว</string>
-    <string name="map_hud_gps_walk_format">GPS %1$.4f, %2$.4f • เดิน %3$d ม.</string>
     <string name="map_cd_cycle_zoom">สลับระดับซูมแผนที่</string>
-    <string name="map_zoom_format">%1$.1fx</string>
-    <string name="map_waypoint_cleared_format">ผ่านจุดหมาย %1$d/%2$d แล้ว</string>
-    <string name="map_waypoint_stop_format">จุดที่ %1$d/%2$d • %3$s</string>
     <string name="map_cd_share_passport">แชร์พาสปอร์ตเควสต์</string>
     <string name="map_cd_stop_voice">หยุดเสียงบรรยาย</string>
     <string name="map_cd_play_voice">เล่นเสียงบรรยาย</string>
-
-    <!-- Codex & Inventory -->
     <string name="codex_rank_title_format">%1$s • %2$s</string>
     <string name="codex_adventurer_fallback">นักผจญภัย</string>
     <string name="codex_level_format">LV %1$d</string>
@@ -645,10 +494,6 @@
     <string name="codex_activate_short">เปิดใช้งาน</string>
     <string name="codex_satchel_empty_title">กระเป๋าของคุณว่างเปล่า</string>
     <string name="codex_satchel_empty_desc">ไปที่สวน ป้ายประวัติศาสตร์ หรือคาเฟ่จริงบนแผนที่โลก แล้วทำภารกิจเพื่อรับวัตถุโบราณ RPG!</string>
-    <string name="codex_quests_empty_title">ยังไม่มีเควสต์ที่บันทึกไว้</string>
-    <string name="codex_quests_empty_desc">เริ่มเควสต์เดินสำรวจบนแผนที่โลกหรือเผยแพร่เส้นทางด้านบนเพื่อบันทึกการผจญภัยลง Cloud Firestore</string>
-    <string name="codex_share_chronicle_format">📜 สมุดบันทึก SideQuest: %1$s\n📍 %2$s\n🗓️ สำเร็จ: %3$s\n✨ %4$d/%5$d จุด (%6$d ม.) • +%7$d XP</string>
-    <string name="codex_share_chronicle_chooser">แชร์พงศาวดารเควสต์</string>
     <string name="codex_creator_default_title">ตะเกียงย่านเมืองเก่า</string>
     <string name="codex_creator_default_landmark">ป้ายซุ้มโรงหล่อปี 1898</string>
     <string name="codex_creator_default_riddle">ค้นหาดอกกุหลาบเข็มทิศเหล็กที่ฝังอยู่ในทางเดินแล้วอ่านคำขวัญออกเสียง</string>
@@ -661,8 +506,6 @@
     <string name="codex_item_equipped">สวมใส่แล้ว</string>
     <string name="codex_item_equip_relic">สวมใส่วัตถุโบราณ</string>
     <string name="codex_member_role_format">%1$s • %2$s</string>
-
-    <!-- Artifact & Badge Vault & Art Studio -->
     <string name="vault_rarity_all">ทุกระดับความหายาก</string>
     <string name="vault_rarity_legendary">ระดับตำนาน</string>
     <string name="vault_rarity_epic">ระดับมหากาพย์</string>
@@ -672,8 +515,6 @@
     <string name="vault_empty_artifacts_desc">ผ่านจุดหมายบนแผนที่โลก สแกนป้ายด้วย Gemini Vision หรือแตะ \'ลงทะเบียนการค้นพบ\' ด้านบนเพื่อบันทึกใน Firestore</string>
     <string name="vault_empty_badges_title">ไม่พบตรากิลด์ที่ตรงกัน</string>
     <string name="vault_empty_badges_desc">ทำเควสต์เดินให้สำเร็จ สแกนสถานที่ด้วย Gemini Vision หรือไขปริศนาปาร์ตี้ Co-Op เพื่อรับตรากิลด์</string>
-    <string name="vault_share_artifact_format">🧭 พงศาวดารวัตถุโบราณ SIDEQUEST\n✨ %1$s [%2$s]\n📍 แหล่งกำเนิด: %3$s (%4$s)\n🌐 พิกัด: %5$s\n⚡ พลังสะท้อน: +%6$d • วิธี: %7$s\n📜 จารึก: \"%8$s\"\n🖋️ บันทึกนักสำรวจ: %9$s</string>
-    <string name="vault_share_artifact_chooser">แชร์การ์ดบันทึกการเดินทางพร้อมภาพ</string>
     <string name="vault_share_badge_format">🏅 ปลดล็อกตรากิลด์ SideQuest: %1$s [%2$s]\n📍 ได้รับที่: %3$s\n📜 คำประกาศ: %4$s</string>
     <string name="vault_share_badge_chooser">แชร์ตรากิลด์</string>
     <string name="vault_stat_artifacts">วัตถุโบราณ</string>
@@ -703,8 +544,6 @@
     <string name="studio_remix_btn">รีมิกซ์ภาพ (+125 XP)</string>
     <string name="studio_locked_remix_btn">ล็อกอยู่ (โหมด Eco $0)</string>
     <string name="studio_cd_generated_art">ภาพศิลป์วัตถุโบราณที่สร้างโดย AI</string>
-
-    <!-- ViewModel Banners, Statuses & Error Messages -->
     <string name="vm_err_load_profile">โหลดโปรไฟล์นักผจญภัยไม่สำเร็จ</string>
     <string name="vm_err_load_quest_log">โหลดบันทึกเควสต์ไม่สำเร็จ</string>
     <string name="vm_err_load_journal">โหลดสมุดบันทึกเควสต์ไม่สำเร็จ</string>
@@ -742,7 +581,6 @@
     <string name="vm_vision_err_generic">ตัวสแกน Vision พบข้อผิดพลาด</string>
     <string name="vm_voucher_activated_format">เปิดใช้บัตรกำนัลแล้ว! แสดงรหัส %1$s ที่ %2$s (+100 XP)</string>
     <string name="vm_forge_need_2">สะสมวัตถุโบราณอย่างน้อย 2 ชิ้นจากจุดหมายหรือการสแกนเพื่อใช้เตาหลอมแปรธาตุ!</string>
-    <string name="vm_forge_success_format">หลอมวัตถุตำนาน \'%1$s\' (+%2$d พลังสะท้อน &amp; +225 XP)!</string>
     <string name="vm_forge_failed">หลอมวัตถุโบราณไม่สำเร็จ</string>
     <string name="vm_artifact_removed">ลบวัตถุออกจากคลังแล้ว</string>
     <string name="vm_artifact_catalog_failed">ลงทะเบียนวัตถุไม่สำเร็จ</string>
@@ -813,63 +651,54 @@
     <string name="vm_you_explorer">คุณ (นักสำรวจ)</string>
     <string name="vm_you_suffix_format">%1$s (คุณ)</string>
     <string name="vm_guild_pass_sovereign">ผู้ถือบัตรกิลด์</string>
-    <string name="vm_active_explorer">นักสำรวจปัจจุบัน</string>
     <string name="vm_sender_you_format">คุณ (%1$s)</string>
-
-    <!-- Model Enum Display Labels -->
     <string name="style_cyberpunk_tagline">การลาดตระเวนแสงนีออนผ่านอนุสาวรีย์เข้ารหัสและคาเฟ่ซินธ์</string>
     <string name="style_victorian_tagline">นักโบราณคดีสมัยตะเกียงแก๊สผู้ค้นพบป้ายที่ถูกลืมและพฤกษศาสตร์มหัศจรรย์</string>
     <string name="style_arcane_tagline">ผู้ตามหาเส้นพลังลี้ลับที่ทำแผนที่ป่าศักดิ์สิทธิ์ อักษรรูน และโรงเตี๊ยมแปรธาตุ</string>
     <string name="style_noir_tagline">นักสืบกลางสายฝนผู้ปะติดปะต่อความลับของเมืองพร้อมกาแฟดำ</string>
-
     <string name="rank_initiate_title">สมาชิกใหม่กิลด์</string>
     <string name="rank_initiate_badge">ระดับ I</string>
     <string name="rank_initiate_perk">XP พื้นฐาน 1.0x • เสียงบรรยายมาตรฐาน</string>
     <string name="rank_pathfinder_title">ผู้บุกเบิกเมือง</string>
     <string name="rank_pathfinder_badge">ระดับ II</string>
-    <string name="rank_pathfinder_perk">+10% โบนัส XP • เชิงอรรถประวัติศาสตร์เชิงลึก</string>
+    <string name="rank_pathfinder_perk" formatted="false">+10% โบนัส XP • เชิงอรรถประวัติศาสตร์เชิงลึก</string>
     <string name="rank_lorekeeper_title">ปรมาจารย์ผู้พิทักษ์ตำนาน</string>
     <string name="rank_lorekeeper_badge">ระดับ III</string>
-    <string name="rank_lorekeeper_perk">+20% โบนัส XP • เพิ่มโอกาสดรอปวัตถุโบราณหายาก</string>
+    <string name="rank_lorekeeper_perk" formatted="false">+20% โบนัส XP • เพิ่มโอกาสดรอปวัตถุโบราณหายาก</string>
     <string name="rank_cartographer_title">มหาผู้ทำแผนที่</string>
     <string name="rank_cartographer_badge">ระดับ IV</string>
-    <string name="rank_cartographer_perk">+35% โบนัส XP • สิทธิพิเศษคาเฟ่ท้องถิ่นก่อนใคร</string>
+    <string name="rank_cartographer_perk" formatted="false">+35% โบนัส XP • สิทธิพิเศษคาเฟ่ท้องถิ่นก่อนใคร</string>
     <string name="rank_vanguard_title">แนวหน้าในตำนาน</string>
     <string name="rank_vanguard_badge">ระดับ V</string>
-    <string name="rank_vanguard_perk">+50% โบนัส XP • ออร่ากิลด์ระดับตำนาน</string>
-
+    <string name="rank_vanguard_perk" formatted="false">+50% โบนัส XP • ออร่ากิลด์ระดับตำนาน</string>
     <string name="cat_plaque_rubbing">รอยพิมพ์ป้าย</string>
     <string name="cat_relic_shard">เศษวัตถุโบราณ</string>
     <string name="cat_botanical_specimen">ตัวอย่างพฤกษศาสตร์</string>
     <string name="cat_brew_seal">ตราโรงคั่วกาแฟ</string>
     <string name="cat_vision_scan">ของสะสม Vision</string>
     <string name="cat_creator_token">ตราผู้บุกเบิก</string>
-
     <string name="atmos_golden_hour_title">คลื่นพลังชั่วโมงทอง</string>
-    <string name="atmos_golden_hour_bonus">+25% โบนัส XP &amp; พลังสะท้อนที่อนุสาวรีย์</string>
+    <string name="atmos_golden_hour_bonus" formatted="false">+25% โบนัส XP &amp; พลังสะท้อนที่อนุสาวรีย์</string>
     <string name="atmos_noir_rain_title">หมอกและฝนยามรัตติกาล</string>
-    <string name="atmos_noir_rain_bonus">+25% โบนัส XP &amp; พลังสะท้อนที่ป้ายประวัติศาสตร์</string>
+    <string name="atmos_noir_rain_bonus" formatted="false">+25% โบนัส XP &amp; พลังสะท้อนที่ป้ายประวัติศาสตร์</string>
     <string name="atmos_solar_canopy_title">พุ่มไม้รับแสงตะวัน</string>
-    <string name="atmos_solar_canopy_bonus">+25% โบนัส XP &amp; พลังสะท้อนในสวนสาธารณะ</string>
+    <string name="atmos_solar_canopy_bonus" formatted="false">+25% โบนัส XP &amp; พลังสะท้อนในสวนสาธารณะ</string>
     <string name="atmos_roaster_hour_title">แปรธาตุโรงคั่วยามเช้า</string>
-    <string name="atmos_roaster_hour_bonus">+25% โบนัส XP &amp; พลังสะท้อนที่ร้านกาแฟ</string>
-
+    <string name="atmos_roaster_hour_bonus" formatted="false">+25% โบนัส XP &amp; พลังสะท้อนที่ร้านกาแฟ</string>
     <string name="role_scout_title">หน่วยสอดแนม</string>
-    <string name="role_scout_perk">+20% ระยะเรดาร์ &amp; แจ้งเตือนระยะใกล้</string>
+    <string name="role_scout_perk" formatted="false">+20% ระยะเรดาร์ &amp; แจ้งเตือนระยะใกล้</string>
     <string name="role_scout_clue">ตรวจจับสัญลักษณ์สถาปัตยกรรม &amp; ทิศเข็มทิศ</string>
     <string name="role_lorekeeper_title">ปรมาจารย์ผู้พิทักษ์ตำนาน</string>
-    <string name="role_lorekeeper_perk">+25% โบนัส XP บนป้าย &amp; อนุสาวรีย์</string>
+    <string name="role_lorekeeper_perk" formatted="false">+25% โบนัส XP บนป้าย &amp; อนุสาวรีย์</string>
     <string name="role_lorekeeper_clue">ถอดรหัสปีประวัติศาสตร์ &amp; จารึกทองเหลือง</string>
     <string name="role_quartermaster_title">พลาธิการแปรธาตุ</string>
     <string name="role_quartermaster_perk">2x สิทธิ์บัตรกำนัลโรงเตี๊ยม &amp; พลังสะท้อนวัตถุ</string>
     <string name="role_quartermaster_clue">ระบุโรงคั่วกาแฟ น้ำอมฤต &amp; แหล่งเสบียงลับ</string>
-
     <string name="landmark_cat_park">สวนแห่งความสงบ</string>
     <string name="landmark_cat_plaque">ป้ายประวัติศาสตร์</string>
     <string name="landmark_cat_coffee">เรือนน้ำอมฤต / ร้านกาแฟ</string>
     <string name="landmark_cat_monument">อนุสาวรีย์สำคัญ</string>
     <string name="landmark_cat_museum">คลังตำนาน</string>
-
     <string name="event_app_launch">เริ่มเซสชันแอปแล้ว</string>
     <string name="event_onboarding_completed">ทัวร์แนะนำเสร็จสมบูรณ์</string>
     <string name="event_quest_generated">สร้างเควสต์เดิน AI แล้ว</string>
@@ -882,15 +711,12 @@
     <string name="event_prompt_shown">แสดงคำแนะนำอัจฉริยะ</string>
     <string name="event_prompt_accepted">ยอมรับคำแนะนำอัจฉริยะ</string>
     <string name="event_prompt_dismissed">ปฏิเสธคำแนะนำอัจฉริยะ (เริ่มระยะพัก)</string>
-
-    <!-- Map-First HUD, Live GPS & Compass, Expedition Hub & Branching Story -->
     <string name="hud_gps_live_active">เปิดใช้งาน GPS แบบเรียลไทม์และเข็มทิศแล้ว</string>
     <string name="hud_indoor_fallback_active">โหมดในอาคารทำงานอยู่ — แตะ ก้าวเข้าใกล้ เพื่อเดินหน้าไปยังจุดหมาย</string>
     <string name="hud_signal_live_gps">GPS สด</string>
     <string name="hud_signal_indoor">ในอาคาร</string>
     <string name="hud_signal_remote">ระยะไกล</string>
     <string name="hud_arrived_badge">ถึงแล้ว</string>
-    <string name="hud_distance_bearing_format">%1$d ม. • %2$s</string>
     <string name="hud_step_closer_btn">ก้าวเข้าใกล้</string>
     <string name="hud_expedition_hub_btn">ศูนย์รวม</string>
     <string name="hud_cd_expedition_hub">เปิดศูนย์รวมการผจญภัย</string>
@@ -920,8 +746,6 @@
     <string name="story_arc_decisions_header">การตัดสินใจระหว่างทาง</string>
     <string name="story_branching_choices_title">ตัวเลือกเนื้อเรื่องแบบแตกแขนง</string>
     <string name="story_branching_choices_subtitle">ทุกการตัดสินใจกำหนดเส้นทางและมอบโบนัสต่อเนื่องสำหรับจุดถัดไป</string>
-
-    <!-- Voice Companion, Gear Loadout & Journal Analytics -->
     <string name="dm_speak_btn">พูด</string>
     <string name="dm_tools_btn">เครื่องมือ</string>
     <string name="dm_tool_drawer_title">เครื่องมือดันเจี้ยนมาสเตอร์</string>
@@ -950,8 +774,6 @@
     <string name="journal_story_paths_header">ตอนจบเส้นทางเนื้อเรื่องแบบแยกสาย</string>
     <string name="journal_recent_walks_chart_label">ระยะทางเดินล่าสุด</string>
     <string name="journal_analytics_empty_hint">ทำภารกิจแรกให้สำเร็จเพื่อแสดงกราฟระยะเดินและตอนจบเนื้อเรื่อง</string>
-
-    <!-- Photo Proof, Walking Streak & RPG Trophy Cards -->
     <string name="photo_proof_sheet_title">ยืนยันสถานที่ด้วยภาพถ่าย</string>
     <string name="photo_proof_sheet_subtitle">ถ่ายภาพจริงหรือเลือกจากแกลเลอรีเพื่อรับ XP โบนัสและการ์ดรางวัลพร้อมภาพของคุณ</string>
     <string name="photo_proof_camera_title">ถ่ายภาพด้วยกล้องสด</string>
@@ -1034,7 +856,6 @@
     <string name="pocket_walk_status_speaking">กำลังเล่าเรื่องจุดแวะ…</string>
     <string name="pocket_walk_status_ready">ระบบนำทางเสียงพร้อม</string>
     <string name="pocket_walk_cd_exit">ออกจากโหมดพกพา</string>
-    <string name="pocket_walk_stop_progress_format">จุดที่ %1$d จาก %2$d</string>
     <string name="pocket_walk_listen_btn">ฟังข้อมูลจุดแวะ</string>
     <string name="pocket_walk_stop_audio">หยุดเสียง</string>
     <string name="pocket_walk_step_closer">ขยับเข้าใกล้</string>
@@ -1058,8 +879,6 @@
     <string name="weekly_goal_claimed">รับแล้ว</string>
     <string name="weekly_goal_claim_format">รับ +%1$d XP</string>
     <string name="weekly_goal_claimed_banner_format">รับเป้าหมายสัปดาห์แล้ว! +%1$d XP</string>
-
-    <!-- Cycle 7: Settings Accordion, Vault Progress & Distance Unit Parity -->
     <string name="settings_section_walking_title">การเดินและเสียง</string>
     <string name="settings_section_walking_subtitle">%1$s • เสียง %2$s</string>
     <string name="settings_section_ai_title">AI และข้อมูล</string>
@@ -1074,8 +893,6 @@
     <string name="quota_stat_walk_text_val">%1$s (%2$d เควสต์)</string>
     <string name="map_cadence_remaining_text_format">วันนี้เหลืออีก %1$s</string>
     <string name="journal_share_body_text_format">📜 สมุดบันทึก SideQuest — เควสต์ที่สำเร็จ\n⚔️ เควสต์: %1$s\n📍 สถานที่: %2$s\n🗓️ สำเร็จเมื่อ: %3$s\n✨ รางวัล: +%4$d XP • เดิน %5$s ม. (%6$d/%7$d จุด)\n🧭 จุดหมาย: %8$s\n📜 %9$s</string>
-
-    <!-- Cycle 8: Co-Op Party Live Radar, Shared Waypoints & Audio Cues -->
     <string name="radar_hud_party_title">เรดาร์ปาร์ตี้ • ออนไลน์ %1$d • พิง %2$d</string>
     <string name="radar_ping_btn">พิง</string>
     <string name="radar_cd_toggle_panel">ขยายหรือย่อเรดาร์ปาร์ตี้</string>
@@ -1084,8 +901,6 @@
     <string name="radar_ping_broadcast_banner">ส่งพิงจุดหมายร่วมมือให้ปาร์ตี้แล้ว! +50 XP ร่วม</string>
     <string name="map_arrival_chime_title">ถึงจุดหมายแล้ว</string>
     <string name="map_arrival_chime_announcement">คุณมาถึง %1$s แล้ว ภารกิจของคุณพร้อมแล้ว</string>
-
-    <!-- Cycle 9: Interactive DM Skill Checks & Collapsible Clean Map HUD -->
     <string name="skill_check_quick_chip">ทอยทักษะ</string>
     <string name="skill_check_dm_intro_format">เกิดภารกิจท้าทายที่ %1$s ทอยลูกเต๋า d20 พร้อมโบนัสอุปกรณ์และบุคลิกของคุณ</string>
     <string name="skill_check_dc_format">DC %1$d</string>
@@ -1110,7 +925,6 @@
     <string name="map_hud_hide_cd">ซ่อน HUD แผนที่</string>
     <string name="map_hud_show_btn">แสดง HUD</string>
     <string name="map_hud_show_cd">แสดง HUD แผนที่</string>
-    <!-- Cycle 10: Journal Tabs, Monthly Recap Trophy Card, Saved Walks & DM Attribute Picker -->
     <string name="trophy_share_monthly_caption_format">สรุปรายเดือน SideQuest ของฉัน (%1$s): เดินไป %2$s ใน %3$d เควสต์ (+%4$d XP)! #SideQuestRPG</string>
     <string name="journal_tab_chronicles">บันทึก</string>
     <string name="journal_tab_goals_stats">เป้าหมาย</string>
@@ -1131,7 +945,6 @@
     <string name="dm_skill_picker_toggle_cd">เลือกค่าพลังสำหรับทดสอบทักษะ</string>
     <string name="dm_skill_picker_prompt">เลือกค่าพลังที่จะทดสอบ (รวมโบนัสอุปกรณ์และบุคลิกแล้ว):</string>
     <string name="dm_skill_picker_auto">อัตโนมัติ</string>
-    <!-- Cycle 11: Hero RPG Stats Radar, Relic Upgrade Forge, Map Stat Pill & Explorer Rank-Up Banner -->
     <string name="hero_stats_kicker">ตารางค่าพลัง RPG ฮีโร่</string>
     <string name="hero_stats_power_format">พลัง %1$d</string>
     <string name="hero_stats_xp_bonus_format">+%1$d%% XP</string>
@@ -1154,7 +967,7 @@
     <string name="daily_bounties_progress_format">สำเร็จแล้ว %1$d / %2$d ภารกิจย่อยวันนี้</string>
     <string name="daily_bounties_resets_format">เหลืออีก %1$dชม. %2$dน.</string>
     <string name="daily_bounties_streak_bonus_format">โบนัสต่อเนื่อง +%1$d%% (%2$d วัน)</string>
-    <string name="daily_bounties_streak_tip">เดินต่อเนื่อง 2+ วันเพื่อรับโบนัส XP สูงสุด +50%</string>
+    <string name="daily_bounties_streak_tip" formatted="false">เดินต่อเนื่อง 2+ วันเพื่อรับโบนัส XP สูงสุด +50%</string>
     <string name="daily_bounties_all_clear_title">หีบพิชิตรายวัน</string>
     <string name="daily_bounties_all_clear_desc_format">ทำครบทั้ง 3 ภารกิจรับ +%1$d XP</string>
     <string name="daily_bounty_walk_title_format">เดิน %1$s วันนี้</string>
@@ -1245,4 +1058,45 @@
     <string name="badge_cat_supporter">ผู้สนับสนุน</string>
     <string name="badge_cat_forge">เตาหลอม</string>
     <string name="journal_default_explorer">นักสำรวจ SideQuest</string>
+    <string name="codex_party_empty_hint">ยังไม่มีสมาชิกปาร์ตี้ แชร์รหัสปาร์ตี้เพื่อร่วมเดินทาง</string>
+    <string name="default_adventurer_name">นักผจญภัย</string>
+    <string name="guild_bounty_cafe_desc">แวะร้านกาแฟเพื่อรับโบนัส XP</string>
+    <string name="guild_bounty_cafe_perk">+150 XP</string>
+    <string name="guild_bounty_cafe_tag">ภารกิจคาเฟ่</string>
+    <string name="guild_bounty_cafe_title">ศาสตร์การคั่วกาแฟท้องถิ่น</string>
+    <string name="guild_bounty_park_desc">สำรวจสวนสาธารณะเพื่อบันทึกก้าวเดินกลางแจ้ง</string>
+    <string name="guild_bounty_park_perk">+125 XP</string>
+    <string name="guild_bounty_park_tag">เดินเพื่อสุขภาพ</string>
+    <string name="guild_bounty_park_title">สำรวจร่มเงาไม้</string>
+    <string name="guild_bounty_plaque_desc">ถอดรหัสป้ายประวัติศาสตร์หรืออนุสาวรีย์ระหว่างทาง</string>
+    <string name="guild_bounty_plaque_perk">+175 XP</string>
+    <string name="guild_bounty_plaque_tag">ภารกิจมรดก</string>
+    <string name="guild_bounty_plaque_title">เสียงสะท้อนในทองเหลืองและหิน</string>
+    <string name="radar_party_empty_hint">ไม่มีสมาชิกใกล้เคียง แตะ Ping เพื่อปักหมุดจุดนี้</string>
+    <string name="radar_ping_default_note">ปักหมุดที่แชร์จากเรดาร์ปาร์ตี้</string>
+    <string name="tavern_vouchers_empty_hint">ยังไม่มีสิทธิพิเศษพันธมิตรที่ปลดล็อก</string>
+    <string name="trophy_card_expedition_badge">การสำรวจ</string>
+    <string name="trophy_card_explored_trail">เส้นทางที่สำรวจ</string>
+    <string name="trophy_card_fallback_title">การสำรวจ SideQuest</string>
+    <string name="trophy_card_footer">RPG เสียงจริง • ของสะสมที่ยืนยันแล้ว</string>
+    <string name="trophy_card_header">บันทึก SIDEQUEST</string>
+    <string name="trophy_card_highlights_header">ไฮไลต์การเดินทาง</string>
+    <string name="trophy_card_monthly_badge">สรุปรายเดือน</string>
+    <string name="trophy_card_monthly_header">สรุปบันทึกการเดิน</string>
+    <string name="trophy_card_path_badge_format">เส้นทาง %1$s</string>
+    <string name="trophy_card_stat_dist_walked">ระยะทางที่เดิน</string>
+    <string name="trophy_card_stat_distance">ระยะทาง</string>
+    <string name="trophy_card_stat_quests">เควสต์ที่สำเร็จ</string>
+    <string name="trophy_card_stat_stops_regions">จุด • พื้นที่</string>
+    <string name="trophy_card_stat_total_xp">XP รวม</string>
+    <string name="trophy_card_stat_waypoints">จุดหมาย</string>
+    <string name="trophy_card_stat_xp">XP ที่ได้รับ</string>
+    <string name="trophy_card_streak_badge_format">ต่อเนื่อง %1$d วัน</string>
+    <string name="trophy_card_top_sector_format">พื้นที่เด่น: %1$s%2$s</string>
+    <string name="vm_partner_seal_format">ตราพันธมิตร %1$s</string>
+    <string name="vm_pocket_approach_speech_format">แจ้งเตือนใกล้ถึง: %1$d เมตร %2$s ไปยัง %3$s</string>
+    <string name="vm_pocket_arrival_speech_format">ถึง %1$s แล้ว %2$s ความท้าทาย: %3$s</string>
+    <string name="vm_sponsored_fact_format">ร้านพันธมิตรท้องถิ่น สิทธิพิเศษ: %1$s</string>
+    <string name="vm_sponsored_name_format">%1$s (จุดพันธมิตร)</string>
+    <string name="vm_voucher_terms_sponsored">เพิ่มไปยังเรดาร์ของคุณแล้ว</string>
 </resources>

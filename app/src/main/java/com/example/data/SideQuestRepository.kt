@@ -252,62 +252,15 @@ class SideQuestRepository(private val db: FirebaseFirestore? = null) {
                     )
                 }
 
-                val artSnap = docRef.collection("artifacts").limit(1).get().await()
-                if (artSnap.isEmpty) {
-                    recordFoundArtifact(
-                        artifactCode = "FOUNDER_COMPASS_SHARD",
-                        name = "Astral Wayfarer's Compass Shard",
-                        loreInscription = "Awarded upon initiation into the SideQuest Guild. Resonates with nearby parks, historical plaques, and coffee houses.",
-                        category = ArtifactCategory.RELIC_SHARD,
-                        rarity = "RARE",
-                        landmarkName = "Ferry Building Marketplace Clocktower",
-                        regionName = "San Francisco — Embarcadero",
-                        characterStyle = style,
-                        latitude = 37.7955,
-                        longitude = -122.3937,
-                        resonanceValue = 85,
-                        isFavorite = true,
-                        inspectionNotes = "Inaugural Guild curio calibrated to real-world ley-lines."
-                    )
-                }
-
-                unlockBadgeIfAbsent(
-                    badgeId = "badge_guild_initiate",
-                    badgeCode = "GUILD_INITIATE_CREST",
-                    title = "Guild Initiate Crest",
-                    description = "Swore the SideQuest Explorer's Oath and calibrated the tactical radar.",
-                    category = "EXPLORATION",
-                    rarity = "RARE",
-                    landmarkName = "Guild Initiation Sanctum"
-                )
-
                 AdventurerProfile(
                     id = uid,
                     userId = uid,
                     displayName = safeName,
                     characterStyle = style.id,
-                    xp = 350L,
-                    level = 2L,
-                    questsCompleted = 1L,
-                    landmarksVisited = 3L
-                )
-            }
-
-            val questSnap = docRef.collection("quests").limit(1).get().await()
-            if (questSnap.isEmpty) {
-                recordCompletedQuest(
-                    title = "Inaugural Trial: Embarcadero Clocktower Recon",
-                    characterStyle = style,
-                    regionName = "San Francisco — Embarcadero",
-                    summary = "Cleared all 3 inaugural Guild waypoints from the 1898 Ferry Building Clocktower to Rincon Park.",
-                    landmarksCount = 3,
-                    xpEarned = 350,
-                    distanceMeters = 840,
-                    stopsSummary = listOf(
-                        "Ferry Building Marketplace Clocktower",
-                        "Rincon Park Cupid's Span",
-                        "Red Bay Coffee Roasters"
-                    )
+                    xp = 0L,
+                    level = 1L,
+                    questsCompleted = 0L,
+                    landmarksVisited = 0L
                 )
             }
 

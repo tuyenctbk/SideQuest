@@ -828,6 +828,21 @@ private fun CoOpPartyExpeditionCard(
                 }
             }
 
+            if (partyMembers.isEmpty()) {
+                Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    color = ElevatedSanctum,
+                    shape = RoundedCornerShape(14.dp),
+                    border = BorderStroke(1.dp, SlateCardSurface)
+                ) {
+                    Text(
+                        text = stringResource(id = R.string.codex_party_empty_hint),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(12.dp)
+                    )
+                }
+            }
             partyMembers.forEach { member ->
                 Surface(
                     modifier = Modifier.fillMaxWidth(),

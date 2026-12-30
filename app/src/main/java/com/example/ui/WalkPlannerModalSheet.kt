@@ -26,7 +26,7 @@ import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.DeleteOutline
-import androidx.compose.material.icons.filled.DirectionsWalk
+import androidx.compose.material.icons.automirrored.filled.DirectionsWalk
 import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.LocalCafe
 import androidx.compose.material.icons.filled.Park
@@ -517,7 +517,7 @@ fun WalkPlannerModalSheet(
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         PlanMetricChip(
-                            icon = Icons.Default.DirectionsWalk,
+                            icon = Icons.AutoMirrored.Filled.DirectionsWalk,
                             text = distanceUnit.formatShort(planPreview.totalDistanceMeters),
                             tint = CyberCyan
                         )

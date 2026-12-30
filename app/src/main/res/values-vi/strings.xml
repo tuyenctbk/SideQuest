@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">SideQuest</string>
-    <string name="app_tagline">Game nhập vai âm thanh đời thực và hướng dẫn đi bộ tương tác</string>
     <string name="sign_in_with_google">Đăng nhập bằng Google</string>
     <string name="sign_in_as_guest">Tiếp tục với tư cách Khách</string>
     <string name="auth_subtitle">Biến những bước đi hàng ngày thành chuyến phiêu lưu âm thanh AI gắn liền với công viên, bia lịch sử và quán cà phê có thật.</string>
@@ -13,7 +12,6 @@
     <string name="auth_feature_2_desc">Thuyết minh truyền thuyết và phản hồi các lựa chọn của bạn trong thời gian thực.</string>
     <string name="auth_feature_3_title">Kho đồ và huy hiệu trên Cloud Firestore</string>
     <string name="auth_feature_3_desc">Thu thập cổ vật RPG, mở khóa huy hiệu và ghi lại nhật ký đi bộ.</string>
-    <string name="sign_out">Đăng xuất</string>
     <string name="tab_map_quest">Bản đồ thế giới</string>
     <string name="tab_dungeon_master">Chủ ngục tối</string>
     <string name="tab_codex_loot">Điển tịch bang hội</string>
@@ -21,90 +19,17 @@
     <string name="tab_settings">Cài đặt</string>
     <string name="action_close">Đóng</string>
     <string name="action_dismiss">Bỏ qua</string>
-    <string name="action_back">Quay lại</string>
     <string name="action_next">Bước tiếp theo</string>
     <string name="action_finish">Hoàn tất và khám phá</string>
-    <string name="action_cancel">Hủy</string>
-    <string name="action_confirm">Xác nhận</string>
-    <string name="action_save">Lưu</string>
-    <string name="action_delete">Xóa</string>
-    <string name="action_copy">Sao chép</string>
-    <string name="action_share">Chia sẻ</string>
-    <string name="action_search">Tìm kiếm</string>
-    <string name="action_scan">Quét</string>
-    <string name="action_clear">Xóa sạch</string>
-    <string name="action_filter">Bộ lọc</string>
-    <string name="action_retry">Thử lại</string>
-    <string name="action_skip">Bỏ qua hướng dẫn</string>
-    <string name="scan_gps_button">Quét GPS của tôi</string>
-    <string name="generate_ai_quest">Tạo nhiệm vụ AI</string>
-    <string name="open_google_maps">Mở tuyến đường trên Google Maps</string>
-    <string name="search_place_hint">Tìm thành phố hoặc địa danh (vd: Kyoto, Hồ Gươm)...</string>
-    <string name="select_preset_region">Chọn khu vực</string>
-    <string name="pocket_walk_mode_on">DM bỏ túi rảnh tay đang bật</string>
-    <string name="pocket_walk_mode_off">DM bỏ túi tạm dừng</string>
-    <string name="pocket_walk_start">Bật DM bỏ túi</string>
-    <string name="pocket_walk_stop">Tắt DM bỏ túi</string>
-    <string name="daily_walk_goal">Mục tiêu đi bộ hàng ngày</string>
-    <string name="daily_step_boost">Ghi nhận +250m nhịp đi bộ</string>
     <string name="style_cyberpunk_title">Trinh sát Cyberpunk</string>
     <string name="style_victorian_title">Nhà sử học Victoria</string>
     <string name="style_arcane_title">Nhà vẽ bản đồ huyền bí</string>
     <string name="style_noir_title">Thám tử Noir</string>
-    <string name="dm_chat_title">Đàm thoại âm thanh với Chủ ngục tối</string>
-    <string name="dm_input_placeholder">Hỏi người dẫn chuyện về địa danh hoặc tuyên bố hành động tiếp theo...</string>
-    <string name="dm_voice_log_button">Ghi âm thực địa</string>
-    <string name="dm_send_message">Gửi hành động</string>
-    <string name="dm_riddle_duel">Thách đố câu đố</string>
-    <string name="dm_fact_check">Hồ sơ xác minh lịch sử</string>
-    <string name="dm_listening">Đang lắng nghe nhà thám hiểm...</string>
     <string name="journal_title">Nhật ký nhiệm vụ</string>
     <string name="journal_subtitle">Sử ký đi bộ trên Cloud Firestore</string>
-    <string name="journal_filter_completed">Chỉ nhiệm vụ đã hoàn thành</string>
-    <string name="journal_filter_all">Tất cả nhiệm vụ</string>
-    <string name="journal_empty_title">Chưa có nhiệm vụ nào được ghi lại</string>
-    <string name="journal_empty_desc">Hãy đi bộ đến các địa danh và hoàn thành nhiệm vụ để lưu lại dấu ấn.</string>
     <string name="journal_completed_badge">ĐÃ HOÀN THÀNH</string>
-    <string name="journal_active_badge">ĐANG DIỄN RA</string>
     <string name="journal_log_manual_btn">Ghi nhận nhiệm vụ hoàn thành</string>
-    <string name="codex_title">Điển tịch bang hội &amp; Túi đồ</string>
-    <string name="codex_tab_all">Tất cả kho tàng</string>
-    <string name="codex_tab_artifacts">Cổ vật tìm thấy</string>
-    <string name="codex_tab_badges">Huy hiệu đạt được</string>
-    <string name="codex_tab_inventory">Trang bị</string>
-    <string name="codex_empty_artifacts">Chưa thu thập cổ vật nào. Hãy khám phá các mốc để tìm kiếm bảo vật.</string>
-    <string name="codex_empty_badges">Chưa mở khóa huy hiệu. Hoàn thành mục tiêu đi bộ để nhận gia huy.</string>
-    <string name="codex_alchemy_forge">Lò luyện kim cổ vật</string>
-    <string name="codex_relic_art_studio">Xưởng nghệ thuật di vật AI</string>
-    <string name="settings_title">Cài đặt và tùy chọn</string>
-    <string name="support_dev_title">Hỗ trợ nhà phát triển</string>
-    <string name="support_dev_desc">Ủng hộ dự án độc lập, không quảng cáo và tôn trọng quyền riêng tư.</string>
-    <string name="support_paypal_btn">Ủng hộ qua PayPal</string>
-    <string name="support_kofi_btn">Ủng hộ qua Ko-fi</string>
-    <string name="support_qr_btn">Xem mã QR trực tiếp</string>
-    <string name="support_google_play_title">Google Play Cao Cấp</string>
-    <string name="support_google_play_upcoming">Thanh toán trong ứng dụng sắp ra mắt</string>
     <string name="supporter_active_badge">NGƯỜI ỦNG HỘ TÍCH CỰC</string>
-    <string name="onboarding_step_1_title">Rada chiến thuật đời thực</string>
-    <string name="onboarding_step_1_desc">Biến những buổi đi dạo ngoài trời thành chuyến phiêu lưu tương tác.</string>
-    <string name="onboarding_step_2_title">Chọn hình tượng người dẫn chuyện</string>
-    <string name="onboarding_step_2_desc">Chọn phong cách bạn yêu thích và nghe thử giọng đọc mẫu.</string>
-    <string name="onboarding_step_3_title">AI đa phương thức và kiểm soát chi phí 0đ</string>
-    <string name="onboarding_step_3_desc">Xác thực bia tưởng niệm qua Gemini Vision hoàn toàn miễn phí.</string>
-    <string name="onboarding_step_4_title">Lưu trữ vĩnh viễn trên Cloud Firestore</string>
-    <string name="onboarding_step_4_desc">Đồng bộ hóa thành tích và bảo vật của bạn trên mọi thiết bị.</string>
-    <string name="prompt_rate_title">Bạn thấy SideQuest thế nào?</string>
-    <string name="prompt_rate_desc">Bạn đã khám phá nhiều địa danh! Một đánh giá tốt sẽ giúp những người yêu đi bộ khác biết đến ứng dụng.</string>
-    <string name="prompt_rate_action">Đánh giá trên Google Play (+100 XP)</string>
-    <string name="prompt_rate_later">Để sau (21 ngày)</string>
-    <string name="prompt_share_title">Rủ thêm bạn thám hiểm</string>
-    <string name="prompt_share_desc">Chia sẻ hành trình với bạn bè và nhận thêm điểm kinh nghiệm bang hội.</string>
-    <string name="prompt_share_action">Chia sẻ ứng dụng (+75 XP)</string>
-    <string name="prompt_share_later">Lúc khác (14 ngày)</string>
-    <string name="prompt_update_title">Đã có bản cập nhật mới</string>
-    <string name="prompt_update_desc">Phiên bản SideQuest mới với bản đồ tối ưu và chế độ ngoại tuyến đã sẵn sàng.</string>
-    <string name="prompt_update_action">Cập nhật ngay</string>
-    <string name="prompt_update_later">Để sau (7 ngày)</string>
     <string name="nav_map">Bản đồ</string>
     <string name="nav_dungeon">Ngục tối</string>
     <string name="nav_dm">DM</string>
@@ -112,9 +37,6 @@
     <string name="nav_codex">Điển tịch</string>
     <string name="nav_settings">Cài đặt</string>
     <string name="choose_character_archetype">CHỌN HÌNH MẪU NHÂN VẬT</string>
-    <string name="pocket_dm_label">DM Bỏ túi</string>
-    <string name="auto_voice_label">Tự phát giọng</string>
-    <string name="muted_label">Đã tắt tiếng</string>
     <string name="use_live_gps">Dùng GPS trực tiếp</string>
     <string name="cache_offline_pack">Lưu gói ngoại tuyến</string>
     <string name="offline_pack_ready">Gói ngoại tuyến: Sẵn sàng</string>
@@ -133,16 +55,13 @@
     <string name="partner_venue_label">Tên địa điểm / Quán cà phê</string>
     <string name="partner_venue_placeholder">vd. Tiệm Cà Phê &amp; Sách Phố Cổ</string>
     <string name="partner_offer_label">Ưu đãi cho Nhà thám hiểm</string>
-    <string name="partner_offer_placeholder">vd. Giảm 20% đồ uống đặc biệt</string>
+    <string name="partner_offer_placeholder" formatted="false">vd. Giảm 20% đồ uống đặc biệt</string>
     <string name="pin_sponsored_stop_btn">Ghim điểm tài trợ lên Radar (+Ưu đãi)</string>
     <string name="invite_explorer_title">MỜI BẠN THÁM HIỂM (+250 XP)</string>
     <string name="invite_explorer_desc">Chia sẻ mã mời để bạn bè dùng thử Thẻ Bang Hội 7 ngày.</string>
     <string name="invite_action_btn">Mời bạn</string>
     <string name="dm_fact_check_chip">Kiểm chứng (+110 XP)</string>
     <string name="dm_riddle_duel_chip">Đấu câu đố (+175 XP)</string>
-    <string name="dm_voice_log_chip">Ghi âm (+140 XP)</string>
-    <string name="dm_voice_field_placeholder">Mô tả chi tiết kiến trúc, bia đá hoặc quan sát thực tế...</string>
-    <string name="catalog_note_placeholder">Nhập ghi chú quan sát thực địa...</string>
     <string name="splash_subtitle">SOLOPRONO • RPG ÂM THANH THẾ GIỚI THỰC</string>
     <string name="splash_tap_to_enter">Chạm vào bất kỳ đâu để vào ngay</string>
     <string name="session_quota_format">📊 Hạn mức phiên: %1$d Lần lưu cache • %2$d Lần Flash miễn phí • %3$d Lần tạo ảnh trả phí</string>
@@ -150,7 +69,6 @@
 • Tải trước Gói Truyền thuyết &amp; Âm thanh Ngoại tuyến
 • Khiên Chuỗi Đi bộ Hàng ngày &amp; Tăng tốc Lò Rèn Cổ vật</string>
     <string name="live_audio_narration_format">THUYẾT MINH ÂM THANH TRỰC TIẾP • %1$s</string>
-    <string name="anchored_at_format">Neo tại: %1$s</string>
     <string name="local_sector">Khu vực địa phương</string>
     <string name="live_voice_transcriber_title">PHIÊN ÂM NHẬT KÝ GIỌNG NÓI TRỰC TIẾP (GEMINI AI)</string>
     <string name="spoken_field_obs_label">Ghi chép Thực địa bằng Giọng nói</string>
@@ -183,7 +101,6 @@
     <string name="journal_local_sector">Khu vực Khám phá Địa phương</string>
     <string name="journal_date_completed_label">Ngày Hoàn thành</string>
     <string name="journal_started_on_label">Bắt đầu vào</string>
-    <string name="journal_distance_stops_format">%1$dm • %2$d/%3$d điểm dừng</string>
     <string name="journal_waypoints_format">Điểm dừng: %1$s</string>
     <string name="journal_narrate_btn">Thuyết minh</string>
     <string name="journal_mark_complete_btn">Đánh dấu Hoàn thành</string>
@@ -191,21 +108,15 @@
     <string name="step_boost_btn">+250m Bước chạy (+50 XP)</string>
     <string name="world_atmosphere_format">KHÍ QUYỂN THẾ GIỚI: %1$s</string>
     <string name="shift_weather_btn">Đổi Thời tiết ↻</string>
-    <string name="stops_progress_format">%1$d / %2$d Điểm dừng</string>
-    <string name="walk_stats_format">🚶 %1$dm • ~%2$d phút đi bộ • 🔥 %3$d kcal</string>
-    <string name="guild_pass_badge">THẺ HỘI 1.5x</string>
     <string name="pinpointing_landmarks_desc">Đang định vị công viên, bia lịch sử &amp; quán cà phê thực tế + hỏi Quản trò Gemini...</string>
     <string name="official_trails_header">TUYẾN DU LỊCH &amp; DI SẢN VĂN HÓA CHÍNH THỨC (1.5X XP)</string>
     <string name="daily_bounties_header">TIỀN THƯỞNG HỘI HÀNG NGÀY &amp; ƯU ĐÃI ĐỐI TÁC</string>
     <string name="tavern_vouchers_header">PHIẾU DỪNG CHÂN QUÁN TRỌ (ƯU ĐÃI CÀ PHÊ &amp; BẢO TÀNG)</string>
     <string name="trail_duration_format">%1$d phút</string>
     <string name="launch_trail_btn">Bắt đầu →</string>
-    <string name="tap_waypoint_hint">Chạm vào bất kỳ điểm dừng nào trên bản đồ</string>
-    <string name="audio_lore_btn_format">Truyền thuyết Âm thanh %1$s</string>
     <string name="real_landmark_intel">THÔNG TIN ĐỊA DANH THỰC TẾ</string>
     <string name="gemini_vision_scanner">MÁY QUÉT CỔ VẬT GEMINI VISION</string>
     <string name="vision_reward_badge">+175 XP &amp; Cổ vật Sử thi</string>
-    <string name="vision_scanner_desc">Hướng ống kính vào bia, mặt tiền hoặc cảnh quan của %1$s để %2$s kiểm tra bằng Gemini Vision.</string>
     <string name="vision_analyzing_desc">Gemini Multimodal Vision đang phân tích bia địa danh &amp; đúc cổ vật...</string>
     <string name="vision_camera_btn">Máy ảnh</string>
     <string name="vision_photo_btn">Thư viện</string>
@@ -213,7 +124,6 @@
     <string name="vision_verified_format">VISION ĐÃ XÁC MINH • +%1$d XP</string>
     <string name="dismiss_btn">Đóng</string>
     <string name="minted_relic_format">Đã đúc Cổ vật Sử thi: %1$s</string>
-    <string name="choose_landmark_action_format">CHỌN HÀNH ĐỘNG TẠI ĐỊA DANH NÀY (+%1$d XP &amp; \'%2$s\')</string>
     <string name="google_maps_btn">Google Maps</string>
     <string name="ask_dm_lore_btn">Hỏi Quản trò</string>
     <string name="onboarding_step_of_4">Bước %1$d / 4</string>
@@ -254,10 +164,6 @@
     <string name="lifecycle_share_btn">Chia sẻ</string>
     <string name="lifecycle_update_btn">Cập nhật</string>
     <string name="lifecycle_tracked_events_format">Sự kiện Ứng dụng Đã theo dõi (%1$d)</string>
-    <string name="codex_tab_artifacts_badges_format">Cổ vật &amp; Huy hiệu (%1$d)</string>
-    <string name="codex_tab_satchel_forge_format">Túi đồ &amp; Lò rèn (%1$d)</string>
-    <string name="codex_tab_quests_studio_format">Nhiệm vụ &amp; Studio (%1$d)</string>
-    <string name="codex_tab_party_rank">Tổ đội &amp; Xếp hạng</string>
     <string name="codex_open_full_journal_btn">Mở Màn hình Nhật ký Đầy đủ</string>
     <string name="codex_creator_studio_eyebrow">STUDIO TẠO NHIỆM VỤ SÁNG TẠO</string>
     <string name="codex_creator_studio_title">Soạn &amp; Xuất bản Tuyến Đi bộ Địa phương (+200 XP)</string>
@@ -275,15 +181,12 @@
     <string name="codex_select_party_role">CHỌN VAI TRÒ TỔ ĐỘI</string>
     <string name="codex_role_perk_format">Đặc quyền Vai trò: %1$s</string>
     <string name="codex_clue_specialty_format">Chuyên môn Manh mối: %1$s</string>
-    <string name="codex_member_distance_ready_format">Cách %1$dm • Sẵn sàng</string>
     <string name="codex_leaderboard_eyebrow">BẢNG XẾP HẠNG CHỦ QUYỀN KHU VỰC</string>
     <string name="codex_leaderboard_title_format">Top Nhà thám hiểm Tuần tại %1$s</string>
     <string name="codex_leaderboard_stats_format">%1$s • %2$d Địa danh</string>
     <string name="codex_xp_score_format">%1$d XP</string>
-    <string name="codex_resonance_bonus_format">+%1$d Cộng hưởng</string>
     <string name="codex_landmark_prefix_format">Địa danh: %1$s</string>
     <string name="codex_quest_status_stops_format">%1$s • %2$d/%3$d ĐIỂM DỪNG</string>
-    <string name="codex_quest_xp_dist_format">+%1$d XP • %2$dm</string>
     <string name="vault_filter_all_format">Tất cả (%1$d)</string>
     <string name="vault_filter_artifacts_format">Cổ vật Tìm thấy (%1$d)</string>
     <string name="vault_filter_badges_format">Huy hiệu (%1$d)</string>
@@ -336,7 +239,7 @@
     <string name="support_us_eyebrow">ỦNG HỘ CHÚNG TÔI</string>
     <string name="support_indie_title">Ủng hộ Nhà phát triển Độc lập</string>
     <string name="support_static_badge">Tĩnh • Không Pop-Up</string>
-    <string name="support_adfree_desc">SideQuest 100% không quảng cáo và tôn trọng quyền riêng tư. Chọn mức ủng hộ bên dưới qua PayPal hoặc Ko-fi.</string>
+    <string name="support_adfree_desc" formatted="false">SideQuest 100% không quảng cáo và tôn trọng quyền riêng tư. Chọn mức ủng hộ bên dưới qua PayPal hoặc Ko-fi.</string>
     <string name="support_custom_amount_label">Số tiền Tùy chỉnh (USD) — Tùy chọn (Đang chọn: $%1$s USD)</string>
     <string name="support_copy_btn">Sao chép</string>
     <string name="support_scan_qr_format">Quét bằng PayPal hoặc Ứng dụng Ngân hàng ($%1$s USD)</string>
@@ -360,22 +263,9 @@
     <string name="sign_out_adventurer_btn">Đăng xuất Khỏi Tài khoản Nhà thám hiểm</string>
     <string name="support_banner_desc">Đi tới Cài đặt → Ủng hộ Phát triển (Ủng hộ &amp; Google Play Premium sắp ra mắt).</string>
     <string name="open_btn">Mở</string>
-
-    <!-- Free-Tier Handling, Fallback Architecture & Quota Recovery Strings -->
     <string name="quota_soft_nudge_format">Bạn đã dùng %1$d%% hạn mức AI tiêu chuẩn hôm nay (còn %2$d lượt • Đặt lại sau %3$s)</string>
-    <string name="quota_switch_to_eco_lite">Chuyển sang Chế độ Eco Lite</string>
     <string name="quota_eco_lite_active_pill">⚡ Chế độ Eco Lite Đang bật (Kéo dài hạn mức 3x-5x)</string>
-    <string name="quota_recovery_title">Khôi phục hạn mức thông minh</string>
-    <string name="quota_recovery_subtitle">Tiếp tục khám phá với các tùy chọn tự khôi phục</string>
-    <string name="quota_suggestion_grace_title">Nhận lượt dự phòng một lần (+3 Lượt miễn phí)</string>
     <string name="quota_suggestion_grace_desc">Đang dở nhiệm vụ? Nhận +3 lượt dự phòng miễn phí (mỗi ngày 1 lần) để hoàn tất việc bạn đang làm.</string>
-    <string name="quota_suggestion_grace_btn">Nhận +3 Lượt miễn phí</string>
-    <string name="quota_suggestion_eco_title">Thử lại với Eco Lite AI (Nhanh &amp; Tiết kiệm hạn mức)</string>
-    <string name="quota_suggestion_eco_desc">Chạy yêu cầu này bằng Eco Lite AI — dùng tầng mô hình nhẹ hơn, nhanh hơn với độ sẵn sàng miễn phí cao hơn.</string>
-    <string name="quota_suggestion_eco_btn">Kích hoạt Eco Lite AI</string>
-    <string name="quota_suggestion_local_title">Dùng giải pháp cục bộ không tốn hạn mức</string>
-    <string name="quota_suggestion_local_desc">Không bao giờ mất tiến trình! Dùng tổng hợp trên thiết bị, xác thực đi bộ danh dự hoặc huy hiệu Canvas cục bộ với 0 lượt đám mây.</string>
-    <string name="quota_suggestion_local_btn">Dùng giải pháp 0 hạn mức</string>
     <string name="quota_suggestion_wait_format">Hạn mức miễn phí của bạn sẽ tự động đặt lại sau %1$s (vào nửa đêm).</string>
     <string name="quota_value_receipt_eyebrow">BIÊN NHẬN GIÁ TRỊ AI HÔM NAY</string>
     <string name="quota_value_receipt_title">Tóm tắt giá trị thám hiểm của bạn</string>
@@ -386,22 +276,16 @@
     <string name="quota_pro_desc">Giới hạn ngày cao gấp 10 lần, ưu tiên mô hình chính và lịch sử nhật ký đám mây không giới hạn.</string>
     <string name="quota_byok_title">Khóa Gemini API Riêng (BYOK)</string>
     <string name="quota_byok_desc">Lập trình viên hoặc người dùng chuyên sâu? Cấu hình khóa riêng trong AI Studio Secrets để dùng trực tiếp.</string>
-
-    <!-- Authentication & Account -->
     <string name="auth_error_missing_config">Thiếu cấu hình Đăng nhập Google.</string>
     <string name="auth_error_client_id_unconfigured">Chưa cấu hình ID ứng dụng khách Đăng nhập Google.</string>
     <string name="auth_error_unexpected_credential">Nhận được loại thông tin xác thực không mong đợi.</string>
     <string name="auth_error_signin_failed">Đăng nhập Google thất bại.</string>
     <string name="auth_hero_banner_cd">Biểu ngữ bản đồ RPG SideQuest</string>
     <string name="guest_explorer_name">Nhà Thám Hiểm Khách</string>
-
-    <!-- Splash Screen -->
     <string name="splash_stage_1">Đang hiệu chỉnh la bàn GPS &amp; long mạch thực tế...</string>
     <string name="splash_stage_2">Đang đồng bộ công viên, bia lịch sử &amp; quán cà phê OpenStreetMap...</string>
     <string name="splash_stage_3">Đang đánh thức Quản Trò Âm Thanh Gemini...</string>
     <string name="splash_compass_cd">Biểu tượng la bàn SideQuest</string>
-
-    <!-- Main Chrome & Navigation -->
     <string name="header_level_rank_xp_format">CẤP %1$d %2$s • %3$d XP</string>
     <string name="header_level_xp_format">CẤP %1$d • %2$d XP</string>
     <string name="narrator_tagline_format">%1$s: %2$s</string>
@@ -416,8 +300,6 @@
     <string name="invite_share_body">Tham gia cùng tôi trên SideQuest — biến chuyến đi bộ hằng ngày thành RPG Âm Thanh sống động! Mã Hội: SIDEQUEST-VIP</string>
     <string name="invite_share_chooser">Mời nhà thám hiểm</string>
     <string name="cd_share_invite">Chia sẻ lời mời</string>
-
-    <!-- Quota Recovery & Value Receipt -->
     <string name="quota_left_format">Còn %1$d</string>
     <string name="quota_eco_nudge_subtitle">Bật Chế độ Eco Lite để kéo dài hạn mức còn lại gấp 3x-5x.</string>
     <string name="quota_eco_lite_short">Eco Lite</string>
@@ -453,7 +335,6 @@
     <string name="quota_stat_relics_label">Thánh vật &amp; bưu thiếp đã chế tác</string>
     <string name="quota_stat_relics_val">%1$d cổ vật</string>
     <string name="quota_stat_walk_label">Đi bộ thám hiểm thực tế</string>
-    <string name="quota_stat_walk_val">%1$dm (%2$d nhiệm vụ)</string>
     <string name="quota_upgrade_paths_header">Lộ trình nâng cấp linh hoạt (Cho mọi phong cách đi bộ):</string>
     <string name="quota_sync_title">Đồng bộ &amp; Sao lưu Tài khoản Google</string>
     <string name="quota_sync_desc">Đăng nhập Google miễn phí để mở khóa đồng bộ đám mây liên thiết bị, sao lưu nhật ký và hạn mức Starter chuẩn.</string>
@@ -462,8 +343,6 @@
     <string name="quota_badge_best_value">GIÁ TRỊ NHẤT</string>
     <string name="quota_badge_byok">TRUYỀN THẲNG</string>
     <string name="quota_close_receipt_btn">Đóng biên nhận</string>
-
-    <!-- Dungeon Master Chat -->
     <string name="dm_speech_prompt_field">Nói quan sát thực địa của bạn để Gemini chép lời...</string>
     <string name="dm_speech_prompt_chat_format">Nói chuyện với %1$s...</string>
     <string name="dm_this_landmark">địa danh này</string>
@@ -481,7 +360,6 @@
     <string name="dm_quota_checks_format">%1$d/%2$d lượt • Đặt lại %3$s</string>
     <string name="dm_verifying">Đang xác thực...</string>
     <string name="dm_crafting">Đang chế tác...</string>
-    <string name="dm_cd_close_voice_log">Đóng nhật ký thoại</string>
     <string name="dm_polishing">Đang trau chuốt...</string>
     <string name="dm_mint_chronicle_btn">Đúc biên niên sử (+140 XP)</string>
     <string name="dm_cd_speak">Nói với Quản Trò</string>
@@ -493,27 +371,17 @@
     <string name="dm_grounding_vision_format">Gemini Vision Đa Phương Thức • %1$s</string>
     <string name="dm_grounding_at_format">Xác định tại %1$s</string>
     <string name="riddle_correct_prefix">CHÍNH XÁC</string>
-
-    <!-- Donation & Settings Support -->
     <string name="tier_1_label">Bậc 1</string>
     <string name="tier_1_title">Espresso Tiên Phong</string>
-    <string name="tier_1_perks">Huy hiệu Người ủng hộ + 200 XP Thưởng</string>
     <string name="tier_2_label">Bậc 2</string>
     <string name="tier_2_title">Khẩu Phần Dược Thủy Tửu Quán</string>
-    <string name="tier_2_perks">Huy hiệu Người ủng hộ + Gia huy Tối cao + 500 XP Thưởng</string>
     <string name="tier_3_label">Bậc 3</string>
     <string name="tier_3_title">Đèn Lồng Người Vẽ Bản Đồ</string>
-    <string name="tier_3_perks">Huy hiệu Người ủng hộ + Tăng tốc Thẻ Hội + 1.000 XP Thưởng</string>
     <string name="tier_4_label">Bậc 4</string>
     <string name="tier_4_title">Đại Bảo Trợ Hội</string>
-    <string name="tier_4_perks">Huy hiệu Người ủng hộ + Thánh vật Sáng lập + 2.500 XP Thưởng</string>
-    <string name="donation_preset_1_label">$3 USD</string>
     <string name="donation_preset_1_subtitle">Espresso Sáng</string>
-    <string name="donation_preset_2_label">$5 USD</string>
     <string name="donation_preset_2_subtitle">Khẩu Phần Đường Dài</string>
-    <string name="donation_preset_3_label">$10 USD</string>
     <string name="donation_preset_3_subtitle">Dầu Đèn Lồng</string>
-    <string name="donation_preset_4_label">$25 USD</string>
     <string name="donation_preset_4_subtitle">Bảo Trợ Hội</string>
     <string name="cd_back_to_settings">Quay lại Cài đặt</string>
     <string name="support_paypal_usd_format">PayPal ($%1$s USD)</string>
@@ -548,8 +416,6 @@
     <string name="support_card_eyebrow">ỦNG HỘ PHÁT TRIỂN</string>
     <string name="support_opening_link_format">Đang mở %1$s (%2$s) — liên kết cũng đã được sao chép!</string>
     <string name="support_copied_link_format">Đã sao chép liên kết %1$s: %2$s</string>
-
-    <!-- Onboarding & Lifecycle Prompts -->
     <string name="onboarding_prev_step_cd">Bước trước</string>
     <string name="onboarding_radar_image_cd">Radar Thế Giới Thực SideQuest</string>
     <string name="onboarding_step1_b1_title">Khám phá trực tiếp OpenStreetMap &amp; GPS</string>
@@ -578,8 +444,6 @@
     <string name="lifecycle_view_log">Xem nhật ký sự kiện</string>
     <string name="share_app_invite_text_format">🧭 Tham gia cùng tôi (%1$s) trên SideQuest — tựa game Audio RPG ngoài đời thực! Tôi đã hoàn thành %2$d chuyến đi bộ qua công viên, bia đá và quán cà phê. %3$s</string>
     <string name="share_app_chooser">Chia sẻ SideQuest</string>
-
-    <!-- Quest Journal -->
     <string name="journal_chronicle_narration_format">Hoàn thành tại %1$s. %2$s</string>
     <string name="journal_default_location">San Francisco — Embarcadero</string>
     <string name="journal_default_quest_name">Bóng Đổ Cổng Phà</string>
@@ -587,7 +451,6 @@
     <string name="journal_cd_back">Nhật ký Nhiệm vụ</string>
     <string name="journal_cd_search">Tìm trong Nhật ký Nhiệm vụ</string>
     <string name="journal_cd_clear_search">Xóa tìm kiếm</string>
-    <string name="journal_share_body_format">📜 Nhật ký SideQuest — Nhiệm vụ Hoàn thành\n⚔️ Nhiệm vụ: %1$s\n📍 Vị trí: %2$s\n🗓️ Hoàn thành: %3$s\n✨ Phần thưởng: +%4$d XP • Đã đi %5$dm (%6$d/%7$d điểm)\n🧭 Điểm dừng: %8$s\n📜 %9$s</string>
     <string name="journal_share_chooser">Chia sẻ mục Nhật ký Nhiệm vụ</string>
     <string name="journal_in_progress_format">ĐANG THỰC HIỆN (%1$d/%2$d)</string>
     <string name="journal_xp_badge_format">+%1$d XP</string>
@@ -599,37 +462,23 @@
     <string name="journal_cd_delete">Xóa mục Nhật ký Nhiệm vụ</string>
     <string name="journal_synced_just_now">Đã đồng bộ • Vừa xong</string>
     <string name="journal_completed_recently">Hoàn thành gần đây</string>
-
-    <!-- Quest Map -->
-    <string name="map_pocket_distance_format">%1$s: %2$dm</string>
     <string name="map_cd_pocket_dm">Bật/tắt Quản Trò Bỏ Túi Rảnh Tay</string>
     <string name="map_cd_auto_narration">Bật/tắt Tự động đọc lời dẫn</string>
-    <string name="map_walk_progress_format">%1$dm / %2$dm</string>
     <string name="map_cadence_reached">Đạt mục tiêu nhịp đi bộ! (+100 XP)</string>
-    <string name="map_cadence_remaining_format">Còn lại %1$dm hôm nay</string>
-    <string name="map_atmosphere_bonus_format">%1$s (%2$s)</string>
     <string name="map_cd_search_location">Tìm kiếm vị trí</string>
-    <string name="map_cd_generate_quest">Tạo nhiệm vụ</string>
     <string name="map_cd_scan_gps">Quét GPS trực tiếp</string>
     <string name="map_cd_offline_pack">Gói Thám hiểm Ngoại tuyến</string>
     <string name="map_share_walk_format">🗺️ SideQuest Walking RPG: %1$s\n🎭 Hình mẫu: %2$s (%3$s)\n📍 Địa danh hiện tại: %4$s (%5$s)\n🏆 Tiến độ: Đã qua %6$d/%7$d điểm thực tế tại %8$s!</string>
     <string name="map_share_walk_chooser">Chia sẻ chuyến đi SideQuest</string>
     <string name="map_voucher_code_label">Mã ưu đãi SideQuest</string>
     <string name="map_cd_copy_code">Sao chép mã</string>
-    <string name="map_copied_badge">ĐÃ SAO CHÉP</string>
     <string name="map_perk_claimed_format">Đã nhận ưu đãi (%1$s)</string>
     <string name="map_claim_perk_btn">Nhận ưu đãi đối tác (+100 XP)</string>
     <string name="map_bounty_claimed">ĐÃ NHẬN THƯỞNG</string>
-    <string name="map_hud_gps_walk_format">GPS %1$.4f, %2$.4f • %3$dm đi bộ</string>
     <string name="map_cd_cycle_zoom">Đổi thu phóng bản đồ</string>
-    <string name="map_zoom_format">%1$.1fx</string>
-    <string name="map_waypoint_cleared_format">ĐÃ QUA ĐIỂM %1$d/%2$d</string>
-    <string name="map_waypoint_stop_format">ĐIỂM %1$d/%2$d • %3$s</string>
     <string name="map_cd_share_passport">Chia sẻ Hộ chiếu Nhiệm vụ</string>
     <string name="map_cd_stop_voice">Dừng đọc lời dẫn</string>
     <string name="map_cd_play_voice">Phát đọc lời dẫn</string>
-
-    <!-- Codex & Inventory -->
     <string name="codex_rank_title_format">%1$s • %2$s</string>
     <string name="codex_adventurer_fallback">Nhà Mạo Hiểm</string>
     <string name="codex_level_format">CẤP %1$d</string>
@@ -645,10 +494,6 @@
     <string name="codex_activate_short">Kích hoạt</string>
     <string name="codex_satchel_empty_title">Túi đồ của bạn đang trống</string>
     <string name="codex_satchel_empty_desc">Hãy ghé thăm công viên, tấm bia lịch sử hoặc quán cà phê thật trên Bản đồ Thế giới để nhận thánh vật RPG!</string>
-    <string name="codex_quests_empty_title">Chưa có nhiệm vụ nào được ghi</string>
-    <string name="codex_quests_empty_desc">Bắt đầu nhiệm vụ đi bộ trên Bản đồ Thế giới hoặc đăng tuyến đường ở trên để lưu hành trình vào Cloud Firestore.</string>
-    <string name="codex_share_chronicle_format">📜 Nhật ký SideQuest: %1$s\n📍 %2$s\n🗓️ Hoàn thành: %3$s\n✨ %4$d/%5$d điểm (%6$dm) • +%7$d XP</string>
-    <string name="codex_share_chronicle_chooser">Chia sẻ biên niên sử nhiệm vụ</string>
     <string name="codex_creator_default_title">Đèn Lồng Khu Phố Cổ</string>
     <string name="codex_creator_default_landmark">Bia Cổng Xưởng Đúc 1898</string>
     <string name="codex_creator_default_riddle">Tìm hoa hồng la bàn bằng sắt khảm trên lối đi và đọc to khẩu hiệu.</string>
@@ -661,8 +506,6 @@
     <string name="codex_item_equipped">Đã trang bị</string>
     <string name="codex_item_equip_relic">Trang bị Thánh vật</string>
     <string name="codex_member_role_format">%1$s • %2$s</string>
-
-    <!-- Artifact & Badge Vault & Art Studio -->
     <string name="vault_rarity_all">Mọi độ hiếm</string>
     <string name="vault_rarity_legendary">Huyền thoại</string>
     <string name="vault_rarity_epic">Sử thi</string>
@@ -672,8 +515,6 @@
     <string name="vault_empty_artifacts_desc">Hoàn tất điểm dừng trên Bản đồ Thế giới, quét bia bằng Gemini Vision hoặc chạm \'Lưu Khám phá Thực địa\' ở trên để ghi cổ vật vào Firestore.</string>
     <string name="vault_empty_badges_title">Không có huy hiệu Hội phù hợp</string>
     <string name="vault_empty_badges_desc">Hoàn thành nhiệm vụ đi bộ, quét địa danh với Gemini Vision hoặc giải Câu đố Nhóm Co-Op để nhận Huy hiệu Hội.</string>
-    <string name="vault_share_artifact_format">🧭 BIÊN NIÊN SỬ CỔ VẬT SIDEQUEST\n✨ %1$s [%2$s]\n📍 Nguồn gốc: %3$s (%4$s)\n🌐 Tọa độ: %5$s\n⚡ Cộng hưởng: +%6$d • Cách thức: %7$s\n📜 Khắc chữ: \"%8$s\"\n🖋️ Ghi chú: %9$s</string>
-    <string name="vault_share_artifact_chooser">Chia sẻ Thẻ Du Hành Minh Họa</string>
     <string name="vault_share_badge_format">🏅 Đã mở Gia huy Hội SideQuest: %1$s [%2$s]\n📍 Đạt tại: %3$s\n📜 Tuyên dương: %4$s</string>
     <string name="vault_share_badge_chooser">Chia sẻ Huy hiệu Hội</string>
     <string name="vault_stat_artifacts">Cổ vật</string>
@@ -703,8 +544,6 @@
     <string name="studio_remix_btn">Phối lại ảnh (+125 XP)</string>
     <string name="studio_locked_remix_btn">Đã khóa (Chế độ Eco $0)</string>
     <string name="studio_cd_generated_art">Tác phẩm Thánh vật AI đã tạo</string>
-
-    <!-- ViewModel Banners, Statuses & Error Messages -->
     <string name="vm_err_load_profile">Không thể tải hồ sơ nhà mạo hiểm</string>
     <string name="vm_err_load_quest_log">Không thể tải nhật ký nhiệm vụ</string>
     <string name="vm_err_load_journal">Không thể tải biên niên sử nhiệm vụ</string>
@@ -742,7 +581,6 @@
     <string name="vm_vision_err_generic">Máy quét Vision gặp lỗi.</string>
     <string name="vm_voucher_activated_format">Đã kích hoạt mã ưu đãi! Xuất trình mã %1$s tại %2$s (+100 XP)</string>
     <string name="vm_forge_need_2">Thu thập ít nhất 2 Thánh vật từ điểm dừng hoặc lượt quét để dùng Lò Rèn Giả Kim!</string>
-    <string name="vm_forge_success_format">Đã rèn Huyền thoại \'%1$s\' (+%2$d Cộng hưởng &amp; +225 XP)!</string>
     <string name="vm_forge_failed">Rèn thánh vật thất bại.</string>
     <string name="vm_artifact_removed">Đã xóa cổ vật khỏi Kho.</string>
     <string name="vm_artifact_catalog_failed">Không thể lưu cổ vật vào kho.</string>
@@ -813,63 +651,54 @@
     <string name="vm_you_explorer">Bạn (Thám hiểm)</string>
     <string name="vm_you_suffix_format">%1$s (Bạn)</string>
     <string name="vm_guild_pass_sovereign">Chủ Thẻ Hội Tối Cao</string>
-    <string name="vm_active_explorer">Nhà Thám Hiểm Đang Hoạt Động</string>
     <string name="vm_sender_you_format">Bạn (%1$s)</string>
-
-    <!-- Model Enum Display Labels -->
     <string name="style_cyberpunk_tagline">Trinh sát ánh neon qua các tượng đài mã hóa &amp; quán cà phê synth</string>
     <string name="style_victorian_tagline">Nhà khảo cổ thời đèn khí đốt khám phá những tấm bia bị lãng quên &amp; kỳ quan thực vật</string>
     <string name="style_arcane_tagline">Người tìm long mạch thần thoại vẽ bản đồ rừng thiêng, cổ ngữ &amp; tửu quán giả kim</string>
     <string name="style_noir_tagline">Thám tử dưới mưa ghép nối bí mật thành phố bên tách cà phê đen</string>
-
     <string name="rank_initiate_title">Tân Binh Hội</string>
     <string name="rank_initiate_badge">Bậc I</string>
     <string name="rank_initiate_perk">XP Gốc 1.0x • Truyền thuyết Âm thanh Chuẩn</string>
     <string name="rank_pathfinder_title">Người Mở Đường Đô Thị</string>
     <string name="rank_pathfinder_badge">Bậc II</string>
-    <string name="rank_pathfinder_perk">+10% XP Thưởng • Chú thích Lịch sử Chuyên sâu</string>
+    <string name="rank_pathfinder_perk" formatted="false">+10% XP Thưởng • Chú thích Lịch sử Chuyên sâu</string>
     <string name="rank_lorekeeper_title">Bậc Thầy Lưu Sử</string>
     <string name="rank_lorekeeper_badge">Bậc III</string>
-    <string name="rank_lorekeeper_perk">+20% XP Thưởng • Tăng tỷ lệ rơi Thánh vật Hiếm</string>
+    <string name="rank_lorekeeper_perk" formatted="false">+20% XP Thưởng • Tăng tỷ lệ rơi Thánh vật Hiếm</string>
     <string name="rank_cartographer_title">Đại Sư Bản Đồ</string>
     <string name="rank_cartographer_badge">Bậc IV</string>
-    <string name="rank_cartographer_perk">+35% XP Thưởng • Ưu tiên Quyền lợi Quán Cà Phê</string>
+    <string name="rank_cartographer_perk" formatted="false">+35% XP Thưởng • Ưu tiên Quyền lợi Quán Cà Phê</string>
     <string name="rank_vanguard_title">Tiên Phong Huyền Thoại</string>
     <string name="rank_vanguard_badge">Bậc V</string>
-    <string name="rank_vanguard_perk">+50% XP Thưởng • Hào quang Hội Huyền thoại</string>
-
+    <string name="rank_vanguard_perk" formatted="false">+50% XP Thưởng • Hào quang Hội Huyền thoại</string>
     <string name="cat_plaque_rubbing">Bản Dập Bia</string>
     <string name="cat_relic_shard">Mảnh Thánh Vật</string>
     <string name="cat_botanical_specimen">Mẫu Thực Vật</string>
     <string name="cat_brew_seal">Ấn Triện Rang Xay</string>
     <string name="cat_vision_scan">Cổ Vật Quang Học Vision</string>
     <string name="cat_creator_token">Gia Huy Tiên Phong</string>
-
     <string name="atmos_golden_hour_title">Sóng Long Mạch Giờ Vàng</string>
-    <string name="atmos_golden_hour_bonus">+25% XP Thưởng &amp; Cộng hưởng tại Tượng đài</string>
+    <string name="atmos_golden_hour_bonus" formatted="false">+25% XP Thưởng &amp; Cộng hưởng tại Tượng đài</string>
     <string name="atmos_noir_rain_title">Sương Mù &amp; Mưa Đêm</string>
-    <string name="atmos_noir_rain_bonus">+25% XP Thưởng &amp; Cộng hưởng tại Bia lịch sử</string>
+    <string name="atmos_noir_rain_bonus" formatted="false">+25% XP Thưởng &amp; Cộng hưởng tại Bia lịch sử</string>
     <string name="atmos_solar_canopy_title">Tán Lá Nở Rộ Nắng Vàng</string>
-    <string name="atmos_solar_canopy_bonus">+25% XP Thưởng &amp; Cộng hưởng trong Công viên</string>
+    <string name="atmos_solar_canopy_bonus" formatted="false">+25% XP Thưởng &amp; Cộng hưởng trong Công viên</string>
     <string name="atmos_roaster_hour_title">Giả Kim Rang Xay Buổi Sáng</string>
-    <string name="atmos_roaster_hour_bonus">+25% XP Thưởng &amp; Cộng hưởng tại Quán Cà phê</string>
-
+    <string name="atmos_roaster_hour_bonus" formatted="false">+25% XP Thưởng &amp; Cộng hưởng tại Quán Cà phê</string>
     <string name="role_scout_title">Trinh Sát Thực Địa</string>
-    <string name="role_scout_perk">+20% Tầm Radar &amp; Cảnh báo Tiệm cận</string>
+    <string name="role_scout_perk" formatted="false">+20% Tầm Radar &amp; Cảnh báo Tiệm cận</string>
     <string name="role_scout_clue">Phát hiện biểu tượng kiến trúc &amp; phương vị la bàn</string>
     <string name="role_lorekeeper_title">Bậc Thầy Lưu Sử</string>
-    <string name="role_lorekeeper_perk">+25% XP Thưởng tại Bia &amp; Tượng đài</string>
+    <string name="role_lorekeeper_perk" formatted="false">+25% XP Thưởng tại Bia &amp; Tượng đài</string>
     <string name="role_lorekeeper_clue">Giải mã niên đại lịch sử &amp; văn khắc đồng</string>
     <string name="role_quartermaster_title">Hậu Cần Giả Kim</string>
     <string name="role_quartermaster_perk">2x Quyền lợi Phiếu Tửu Quán &amp; Cộng hưởng Thánh vật</string>
     <string name="role_quartermaster_clue">Nhận diện xưởng rang, dược thủy &amp; kho tiếp tế ẩn</string>
-
     <string name="landmark_cat_park">Công viên Thánh địa</string>
     <string name="landmark_cat_plaque">Bia Lịch sử</string>
     <string name="landmark_cat_coffee">Tiệm Dược Thủy / Cà phê</string>
     <string name="landmark_cat_monument">Tượng đài Biểu tượng</string>
     <string name="landmark_cat_museum">Kho Lưu trữ Sử</string>
-
     <string name="event_app_launch">Phiên ứng dụng bắt đầu</string>
     <string name="event_onboarding_completed">Hoàn tất hướng dẫn làm quen</string>
     <string name="event_quest_generated">Đã tạo nhiệm vụ đi bộ AI</string>
@@ -882,15 +711,12 @@
     <string name="event_prompt_shown">Đã hiển thị gợi ý thông minh</string>
     <string name="event_prompt_accepted">Đã chấp nhận gợi ý thông minh</string>
     <string name="event_prompt_dismissed">Đã bỏ qua gợi ý thông minh (Áp dụng thời gian chờ)</string>
-
-    <!-- Map-First HUD, Live GPS & Compass, Expedition Hub & Branching Story -->
     <string name="hud_gps_live_active">Đã bật khoảng cách GPS trực tiếp &amp; la bàn.</string>
     <string name="hud_indoor_fallback_active">Chế độ trong nhà đang bật — chạm Tiến lại gần để tiến tới điểm dừng.</string>
     <string name="hud_signal_live_gps">GPS TRỰC TIẾP</string>
     <string name="hud_signal_indoor">TRONG NHÀ</string>
     <string name="hud_signal_remote">TỪ XA</string>
     <string name="hud_arrived_badge">ĐÃ ĐẾN</string>
-    <string name="hud_distance_bearing_format">%1$dm • %2$s</string>
     <string name="hud_step_closer_btn">Tiến lại gần</string>
     <string name="hud_expedition_hub_btn">Trung tâm</string>
     <string name="hud_cd_expedition_hub">Mở Trung tâm Thám hiểm</string>
@@ -920,8 +746,6 @@
     <string name="story_arc_decisions_header">Các quyết định hành trình</string>
     <string name="story_branching_choices_title">Lựa chọn cốt truyện phân nhánh</string>
     <string name="story_branching_choices_subtitle">Mỗi quyết định định hình hướng đi và mang lại phần thưởng lâu dài cho các điểm sau.</string>
-
-    <!-- Voice Companion, Gear Loadout & Journal Analytics -->
     <string name="dm_speak_btn">Nói</string>
     <string name="dm_tools_btn">Công cụ</string>
     <string name="dm_tool_drawer_title">Công cụ Quản Trò</string>
@@ -950,8 +774,6 @@
     <string name="journal_story_paths_header">KẾT THÚC NHÁNH TRUYỆN RẼ LỐI</string>
     <string name="journal_recent_walks_chart_label">QUÃNG ĐƯỜNG ĐI BỘ GẦN ĐÂY</string>
     <string name="journal_analytics_empty_hint">Hoàn thành chuyến thám hiểm đầu tiên để xem biểu đồ quãng đường và kết thúc.</string>
-
-    <!-- Photo Proof, Walking Streak & RPG Trophy Cards -->
     <string name="photo_proof_sheet_title">Xác thực bằng ảnh thực tế</string>
     <string name="photo_proof_sheet_subtitle">Chụp ảnh thực tế hoặc chọn từ thư viện để nhận thêm XP và Thẻ Chiến Tích kèm ảnh.</string>
     <string name="photo_proof_camera_title">Chụp ảnh trực tiếp bằng camera</string>
@@ -1034,7 +856,6 @@
     <string name="pocket_walk_status_speaking">Đang thuyết minh…</string>
     <string name="pocket_walk_status_ready">Hướng dẫn âm thanh bật</string>
     <string name="pocket_walk_cd_exit">Thoát chế độ Bỏ túi</string>
-    <string name="pocket_walk_stop_progress_format">ĐIỂM %1$d / %2$d</string>
     <string name="pocket_walk_listen_btn">Nghe thuyết minh</string>
     <string name="pocket_walk_stop_audio">Dừng âm thanh</string>
     <string name="pocket_walk_step_closer">Tiến gần</string>
@@ -1058,8 +879,6 @@
     <string name="weekly_goal_claimed">Đã nhận</string>
     <string name="weekly_goal_claim_format">Nhận +%1$d XP</string>
     <string name="weekly_goal_claimed_banner_format">Đã nhận mục tiêu tuần! +%1$d XP</string>
-
-    <!-- Cycle 7: Settings Accordion, Vault Progress & Distance Unit Parity -->
     <string name="settings_section_walking_title">Đi bộ &amp; Âm thanh</string>
     <string name="settings_section_walking_subtitle">%1$s • giọng %2$s</string>
     <string name="settings_section_ai_title">AI &amp; Dữ liệu</string>
@@ -1074,8 +893,6 @@
     <string name="quota_stat_walk_text_val">%1$s (%2$d nhiệm vụ)</string>
     <string name="map_cadence_remaining_text_format">Còn %1$s hôm nay</string>
     <string name="journal_share_body_text_format">📜 Nhật ký SideQuest — Nhiệm vụ Hoàn thành\n⚔️ Nhiệm vụ: %1$s\n📍 Vị trí: %2$s\n🗓️ Hoàn thành: %3$s\n✨ Phần thưởng: +%4$d XP • Đã đi %5$s (%6$d/%7$d điểm)\n🧭 Điểm dừng: %8$s\n📜 %9$s</string>
-
-    <!-- Cycle 8: Co-Op Party Live Radar, Shared Waypoints & Audio Cues -->
     <string name="radar_hud_party_title">Radar Tổ Đội • %1$d trực tuyến • %2$d tín hiệu</string>
     <string name="radar_ping_btn">Báo vị trí</string>
     <string name="radar_cd_toggle_panel">Mở rộng hoặc thu gọn radar tổ đội</string>
@@ -1084,8 +901,6 @@
     <string name="radar_ping_broadcast_banner">Đã phát tín hiệu điểm dừng tới tổ đội! +50 XP chung</string>
     <string name="map_arrival_chime_title">Đã Đến Điểm Dừng</string>
     <string name="map_arrival_chime_announcement">Bạn đã đến %1$s. Thử thách của bạn đã sẵn sàng.</string>
-
-    <!-- Cycle 9: Interactive DM Skill Checks & Collapsible Clean Map HUD -->
     <string name="skill_check_quick_chip">Thử kỹ năng</string>
     <string name="skill_check_dm_intro_format">Một thử thách hiện trường xuất hiện tại %1$s. Tung xúc xắc d20 cùng điểm cộng trang bị và nhân vật của bạn.</string>
     <string name="skill_check_dc_format">Độ khó %1$d</string>
@@ -1110,7 +925,6 @@
     <string name="map_hud_hide_cd">Ẩn lớp HUD bản đồ</string>
     <string name="map_hud_show_btn">Hiện HUD</string>
     <string name="map_hud_show_cd">Hiện lớp HUD bản đồ</string>
-    <!-- Cycle 10: Journal Tabs, Monthly Recap Trophy Card, Saved Walks & DM Attribute Picker -->
     <string name="trophy_share_monthly_caption_format">Tổng kết tháng %1$s SideQuest của tôi: đã đi %2$s qua %3$d nhiệm vụ (+%4$d XP)! #SideQuestRPG</string>
     <string name="journal_tab_chronicles">Biên niên</string>
     <string name="journal_tab_goals_stats">Mục tiêu</string>
@@ -1131,7 +945,6 @@
     <string name="dm_skill_picker_toggle_cd">Chọn thuộc tính kiểm tra kỹ năng</string>
     <string name="dm_skill_picker_prompt">Chọn thuộc tính để thử thách (đã gồm thưởng trang bị và nhân vật):</string>
     <string name="dm_skill_picker_auto">Tự động</string>
-    <!-- Cycle 11: Hero RPG Stats Radar, Relic Upgrade Forge, Map Stat Pill & Explorer Rank-Up Banner -->
     <string name="hero_stats_kicker">BẢNG CHỈ SỐ RPG ANH HÙNG</string>
     <string name="hero_stats_power_format">LỰC %1$d</string>
     <string name="hero_stats_xp_bonus_format">+%1$d%% XP</string>
@@ -1154,7 +967,7 @@
     <string name="daily_bounties_progress_format">Đã hoàn thành %1$d / %2$d nhiệm vụ nhỏ hôm nay</string>
     <string name="daily_bounties_resets_format">Còn %1$dg %2$dp</string>
     <string name="daily_bounties_streak_bonus_format">Thưởng chuỗi +%1$d%% đang bật (%2$d ngày)</string>
-    <string name="daily_bounties_streak_tip">Đi bộ 2+ ngày liên tiếp để tăng thưởng XP lên đến +50%</string>
+    <string name="daily_bounties_streak_tip" formatted="false">Đi bộ 2+ ngày liên tiếp để tăng thưởng XP lên đến +50%</string>
     <string name="daily_bounties_all_clear_title">Rương hoàn thành trong ngày</string>
     <string name="daily_bounties_all_clear_desc_format">Hoàn thành cả 3 nhiệm vụ để nhận +%1$d XP</string>
     <string name="daily_bounty_walk_title_format">Đi bộ %1$s hôm nay</string>
@@ -1245,4 +1058,45 @@
     <string name="badge_cat_supporter">Ủng hộ viên</string>
     <string name="badge_cat_forge">Lò rèn</string>
     <string name="journal_default_explorer">Nhà Thám Hiểm SideQuest</string>
+    <string name="codex_party_empty_hint">Chưa có đồng đội nào. Chia sẻ mã nhóm để tham gia.</string>
+    <string name="default_adventurer_name">Nhà thám hiểm</string>
+    <string name="guild_bounty_cafe_desc">Ghé thăm bất kỳ quán cà phê nào để nhận thêm XP.</string>
+    <string name="guild_bounty_cafe_perk">+150 XP</string>
+    <string name="guild_bounty_cafe_tag">THƯỞNG CÀ PHÊ</string>
+    <string name="guild_bounty_cafe_title">Thuật rang xay địa phương</string>
+    <string name="guild_bounty_park_desc">Khám phá công viên để ghi nhận bước chân ngoài trời.</string>
+    <string name="guild_bounty_park_perk">+125 XP</string>
+    <string name="guild_bounty_park_tag">ĐI BỘ KHỎE</string>
+    <string name="guild_bounty_park_title">Khảo sát tán xanh</string>
+    <string name="guild_bounty_plaque_desc">Giải mã bảng lịch sử hoặc di tích dọc đường đi.</string>
+    <string name="guild_bounty_plaque_perk">+175 XP</string>
+    <string name="guild_bounty_plaque_tag">THƯỞNG DI SẢN</string>
+    <string name="guild_bounty_plaque_title">Âm vang đồng thau và đá</string>
+    <string name="radar_party_empty_hint">Chưa có nhóm gần đây. Chạm Ping để đánh dấu điểm này.</string>
+    <string name="radar_ping_default_note">Tín hiệu chia sẻ từ radar nhóm.</string>
+    <string name="tavern_vouchers_empty_hint">Chưa có ưu đãi đối tác nào được mở khóa.</string>
+    <string name="trophy_card_expedition_badge">THÁM HIỂM</string>
+    <string name="trophy_card_explored_trail">HÀNH TRÌNH ĐÃ ĐI</string>
+    <string name="trophy_card_fallback_title">Hành trình SideQuest</string>
+    <string name="trophy_card_footer">RPG âm thanh thực tế • Vật phẩm đã xác thực</string>
+    <string name="trophy_card_header">BIÊN NIÊN SIDEQUEST</string>
+    <string name="trophy_card_highlights_header">ĐIỂM NHẤN THÁNG</string>
+    <string name="trophy_card_monthly_badge">TỔNG KẾT THÁNG</string>
+    <string name="trophy_card_monthly_header">BIÊN NIÊN ĐI BỘ</string>
+    <string name="trophy_card_path_badge_format">LỐI ĐI %1$s</string>
+    <string name="trophy_card_stat_dist_walked">QUÃNG ĐƯỜNG</string>
+    <string name="trophy_card_stat_distance">KHOẢNG CÁCH</string>
+    <string name="trophy_card_stat_quests">NHIỆM VỤ XONG</string>
+    <string name="trophy_card_stat_stops_regions">ĐIỂM • KHU VỰC</string>
+    <string name="trophy_card_stat_total_xp">TỔNG XP</string>
+    <string name="trophy_card_stat_waypoints">ĐIỂM DỪNG</string>
+    <string name="trophy_card_stat_xp">XP ĐẠT ĐƯỢC</string>
+    <string name="trophy_card_streak_badge_format">CHUỖI %1$d NGÀY</string>
+    <string name="trophy_card_top_sector_format">KHU VỰC TOP: %1$s%2$s</string>
+    <string name="vm_partner_seal_format">Ấn đối tác %1$s</string>
+    <string name="vm_pocket_approach_speech_format">Cảnh báo gần đến: còn %1$d mét hướng %2$s tới %3$s.</string>
+    <string name="vm_pocket_arrival_speech_format">Đã đến %1$s. %2$s Thử thách: %3$s</string>
+    <string name="vm_sponsored_fact_format">Địa điểm đối tác. Ưu đãi: %1$s.</string>
+    <string name="vm_sponsored_name_format">%1$s (Đối tác)</string>
+    <string name="vm_voucher_terms_sponsored">Đã thêm vào radar hoạt động của bạn.</string>
 </resources>

@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">SideQuest</string>
-    <string name="app_tagline">Аудио-РПГ в реальном мире и умный гид для прогулок</string>
     <string name="sign_in_with_google">Войти через Google</string>
     <string name="sign_in_as_guest">Продолжить как Гость</string>
     <string name="auth_subtitle">Превратите ежедневные прогулки в аудио-РПГ с ИИ-рассказчиком, привязанную к реальным паркам и памятникам.</string>
@@ -13,7 +12,6 @@
     <string name="auth_feature_2_desc">Озвучивает легенды и мгновенно реагирует на ваши решения.</string>
     <string name="auth_feature_3_title">Инвентарь и значки в Cloud Firestore</string>
     <string name="auth_feature_3_desc">Собирайте реликвии, открывайте достижения и ведите хронику маршрутов.</string>
-    <string name="sign_out">Выйти</string>
     <string name="tab_map_quest">Карта мира</string>
     <string name="tab_dungeon_master">Мастер игры</string>
     <string name="tab_codex_loot">Кодекс гильдии</string>
@@ -21,90 +19,17 @@
     <string name="tab_settings">Настройки</string>
     <string name="action_close">Закрыть</string>
     <string name="action_dismiss">Скрыть</string>
-    <string name="action_back">Назад</string>
     <string name="action_next">Следующий шаг</string>
     <string name="action_finish">Завершить и начать путь</string>
-    <string name="action_cancel">Отмена</string>
-    <string name="action_confirm">Подтвердить</string>
-    <string name="action_save">Сохранить</string>
-    <string name="action_delete">Удалить</string>
-    <string name="action_copy">Копировать</string>
-    <string name="action_share">Поделиться</string>
-    <string name="action_search">Поиск</string>
-    <string name="action_scan">Сканировать</string>
-    <string name="action_clear">Очистить</string>
-    <string name="action_filter">Фильтр</string>
-    <string name="action_retry">Повторить</string>
-    <string name="action_skip">Пропустить</string>
-    <string name="scan_gps_button">Определить по GPS</string>
-    <string name="generate_ai_quest">Новый квест от ИИ</string>
-    <string name="open_google_maps">Открыть маршрут в Google Maps</string>
-    <string name="search_place_hint">Поиск города или места (напр. Эрмитаж, Киото)...</string>
-    <string name="select_preset_region">Выбрать регион</string>
-    <string name="pocket_walk_mode_on">Карманный Мастер активен</string>
-    <string name="pocket_walk_mode_off">Карманный Мастер на паузе</string>
-    <string name="pocket_walk_start">Запустить карманного Мастера</string>
-    <string name="pocket_walk_stop">Остановить карманного Мастера</string>
-    <string name="daily_walk_goal">Ежедневный темп ходьбы</string>
-    <string name="daily_step_boost">Записать +250 м прогулки</string>
     <string name="style_cyberpunk_title">Киберпанк-разведчик</string>
     <string name="style_victorian_title">Викторианский историк</string>
     <string name="style_arcane_title">Тайный картограф</string>
     <string name="style_noir_title">Нуарный детектив</string>
-    <string name="dm_chat_title">Аудиосвязь с Мастером Подземелий</string>
-    <string name="dm_input_placeholder">Спросите Мастера о достопримечательностях или объявите действие...</string>
-    <string name="dm_voice_log_button">Голосовая заметка</string>
-    <string name="dm_send_message">Отправить действие</string>
-    <string name="dm_riddle_duel">Дуэль загадок</string>
-    <string name="dm_fact_check">Историческое досье</string>
-    <string name="dm_listening">Слушаю исследователя...</string>
     <string name="journal_title">Журнал заданий</string>
     <string name="journal_subtitle">Хроника прогулок в Cloud Firestore</string>
-    <string name="journal_filter_completed">Только выполненные</string>
-    <string name="journal_filter_all">Все задания</string>
-    <string name="journal_empty_title">Пока нет записанных заданий</string>
-    <string name="journal_empty_desc">Гуляйте к реальным местам и завершайте квесты, чтобы пополнить летопись.</string>
     <string name="journal_completed_badge">ВЫПОЛНЕНО</string>
-    <string name="journal_active_badge">В ПРОЦЕССЕ</string>
     <string name="journal_log_manual_btn">Записать выполненный квест</string>
-    <string name="codex_title">Кодекс гильдии и инвентарь</string>
-    <string name="codex_tab_all">Все трофеи</string>
-    <string name="codex_tab_artifacts">Найденные реликвии</string>
-    <string name="codex_tab_badges">Заработанные значки</string>
-    <string name="codex_tab_inventory">Снаряжение</string>
-    <string name="codex_empty_artifacts">Артефактов пока нет. Исследуйте город, чтобы находить редкости.</string>
-    <string name="codex_empty_badges">Значки пока не получены. Выполняйте цели ходьбы для открытия гербов.</string>
-    <string name="codex_alchemy_forge">Алхимическая кузница реликвий</string>
-    <string name="codex_relic_art_studio">ИИ-мастерская артефактов</string>
-    <string name="settings_title">Настройки и параметры</string>
-    <string name="support_dev_title">Поддержать проект</string>
-    <string name="support_dev_desc">Поддержите независимую разработку без рекламы с уважением к приватности.</string>
-    <string name="support_paypal_btn">Поддержать через PayPal</string>
-    <string name="support_kofi_btn">Поддержать через Ko-fi</string>
-    <string name="support_qr_btn">Показать живой QR-код</string>
-    <string name="support_google_play_title">Google Play Премиум</string>
-    <string name="support_google_play_upcoming">Оплата в приложении скоро появится</string>
     <string name="supporter_active_badge">АКТИВНЫЙ МЕЦЕНАТ</string>
-    <string name="onboarding_step_1_title">Тактический радар реального мира</string>
-    <string name="onboarding_step_1_desc">Превратите прогулки на свежем воздухе в интерактивное приключение.</string>
-    <string name="onboarding_step_2_title">Выберите образ рассказчика</string>
-    <string name="onboarding_step_2_desc">Выберите стиль повествования и прослушайте образцы голосов.</string>
-    <string name="onboarding_step_3_title">Мультимодальный ИИ и контроль расходов</string>
-    <string name="onboarding_step_3_desc">Сканируйте таблички памятников через Gemini Vision совершенно бесплатно.</string>
-    <string name="onboarding_step_4_title">Летопись в Cloud Firestore</string>
-    <string name="onboarding_step_4_desc">Надежно сохраняйте свои достижения и трофеи на всех устройствах.</string>
-    <string name="prompt_rate_title">Нравится SideQuest?</string>
-    <string name="prompt_rate_desc">Вы исследовали множество интересных мест! Оценка поможет другим открывать приложение.</string>
-    <string name="prompt_rate_action">Оценить в Google Play (+100 XP)</string>
-    <string name="prompt_rate_later">Позже (через 21 день)</string>
-    <string name="prompt_share_title">Пригласите друзей в поход</string>
-    <string name="prompt_share_desc">Поделитесь маршрутом с друзьями и получите дополнительный опыт гильдии.</string>
-    <string name="prompt_share_action">Поделиться (+75 XP)</string>
-    <string name="prompt_share_later">Не сейчас (через 14 дней)</string>
-    <string name="prompt_update_title">Доступно обновление</string>
-    <string name="prompt_update_desc">Доступна новая версия SideQuest с улучшенными картами и автономной работой.</string>
-    <string name="prompt_update_action">Обновить сейчас</string>
-    <string name="prompt_update_later">Позже (через 7 дней)</string>
     <string name="nav_map">Карта</string>
     <string name="nav_dungeon">Подзем.</string>
     <string name="nav_dm">Мастер</string>
@@ -112,9 +37,6 @@
     <string name="nav_codex">Кодекс</string>
     <string name="nav_settings">Опции</string>
     <string name="choose_character_archetype">ВЫБЕРИТЕ АРХЕТИП ПЕРСОНАЖА</string>
-    <string name="pocket_dm_label">Карманный ДМ</string>
-    <string name="auto_voice_label">Автоголос</string>
-    <string name="muted_label">Без звука</string>
     <string name="use_live_gps">Живой GPS</string>
     <string name="cache_offline_pack">Офлайн-пакет</string>
     <string name="offline_pack_ready">Офлайн-пакет: Готов</string>
@@ -133,16 +55,13 @@
     <string name="partner_venue_label">Название заведения / кафе</string>
     <string name="partner_venue_placeholder">напр. Кофейня и Книги</string>
     <string name="partner_offer_label">Бонус для исследователя</string>
-    <string name="partner_offer_placeholder">напр. Скидка 20% на кофе</string>
+    <string name="partner_offer_placeholder" formatted="false">напр. Скидка 20% на кофе</string>
     <string name="pin_sponsored_stop_btn">Закрепить точку на радаре (+Купон)</string>
     <string name="invite_explorer_title">ПРИГЛАСИТЬ ИССЛЕДОВАТЕЛЯ (+250 XP)</string>
     <string name="invite_explorer_desc">Поделитесь кодом для 7 дней Пропуска Гильдии.</string>
     <string name="invite_action_btn">Пригласить</string>
     <string name="dm_fact_check_chip">Проверка фактов (+110 XP)</string>
     <string name="dm_riddle_duel_chip">Дуэль загадок (+175 XP)</string>
-    <string name="dm_voice_log_chip">Голосовой лог (+140 XP)</string>
-    <string name="dm_voice_field_placeholder">Опишите архитектурную деталь или табличку...</string>
-    <string name="catalog_note_placeholder">Введите полевые заметки...</string>
     <string name="splash_subtitle">SOLOPRONO • АУДИО-RPG В РЕАЛЬНОМ МИРЕ</string>
     <string name="splash_tap_to_enter">Коснитесь в любом месте, чтобы войти</string>
     <string name="session_quota_format">📊 Квота сеанса: %1$d из кэша • %2$d беспл. Flash • %3$d платн. изобр.</string>
@@ -150,7 +69,6 @@
 • Предзагрузка офлайн-историй и аудиопакетов
 • Щит ежедневной серии и ускорение Кузницы</string>
     <string name="live_audio_narration_format">ЖИВОЕ АУДИОПОВЕСТВОВАНИЕ • %1$s</string>
-    <string name="anchored_at_format">Привязка: %1$s</string>
     <string name="local_sector">Местный сектор</string>
     <string name="live_voice_transcriber_title">ЖИВОЙ ГОЛОСОВОЙ ДНЕВНИК (GEMINI AI)</string>
     <string name="spoken_field_obs_label">Надиктованное наблюдение</string>
@@ -183,7 +101,6 @@
     <string name="journal_local_sector">Местный сектор разведки</string>
     <string name="journal_date_completed_label">Завершено</string>
     <string name="journal_started_on_label">Начато</string>
-    <string name="journal_distance_stops_format">%1$dм • %2$d/%3$d точек</string>
     <string name="journal_waypoints_format">Точки: %1$s</string>
     <string name="journal_narrate_btn">Озвучить</string>
     <string name="journal_mark_complete_btn">Завершить</string>
@@ -191,21 +108,15 @@
     <string name="step_boost_btn">+250м Шаг-буст (+50 XP)</string>
     <string name="world_atmosphere_format">АТМОСФЕРА МИРА: %1$s</string>
     <string name="shift_weather_btn">Сменить погоду ↻</string>
-    <string name="stops_progress_format">%1$d / %2$d Точек</string>
-    <string name="walk_stats_format">🚶 %1$dм • ~%2$d мин • 🔥 %3$d ккал</string>
-    <string name="guild_pass_badge">ПРОПУСК 1,5x</string>
     <string name="pinpointing_landmarks_desc">Поиск реальных парков, табличек и кафе + запрос к Gemini DM...</string>
     <string name="official_trails_header">ОФИЦИАЛЬНЫЕ ТУРИСТИЧЕСКИЕ И КУЛЬТУРНЫЕ МАРШРУТЫ (1,5X XP)</string>
     <string name="daily_bounties_header">ЕЖЕДНЕВНЫЕ НАГРАДЫ ГИЛЬДИИ И БОНУСЫ</string>
     <string name="tavern_vouchers_header">КУПОНЫ ТАВЕРНЫ (МЕСТНЫЕ КАФЕ И МУЗЕИ)</string>
     <string name="trail_duration_format">%1$d мин</string>
     <string name="launch_trail_btn">Начать →</string>
-    <string name="tap_waypoint_hint">Нажмите на любую метку на карте</string>
-    <string name="audio_lore_btn_format">Аудиоистория %1$s</string>
     <string name="real_landmark_intel">ДАННЫЕ РЕАЛЬНОГО МЕСТА</string>
     <string name="gemini_vision_scanner">СКАНЕР РЕЛИКВИЙ GEMINI VISION</string>
     <string name="vision_reward_badge">+175 XP и Эпик-реликвия</string>
-    <string name="vision_scanner_desc">Наведите камеру на табличку или фасад %1$s, чтобы %2$s изучил их через Gemini Vision.</string>
     <string name="vision_analyzing_desc">Gemini Multimodal Vision анализирует надпись и создает реликвию...</string>
     <string name="vision_camera_btn">Камера</string>
     <string name="vision_photo_btn">Фото</string>
@@ -213,7 +124,6 @@
     <string name="vision_verified_format">VISION ПРОВЕРЕНО • +%1$d XP</string>
     <string name="dismiss_btn">Закрыть</string>
     <string name="minted_relic_format">Создана эпик-реликвия: %1$s</string>
-    <string name="choose_landmark_action_format">ВЫБЕРИТЕ ДЕЙСТВИЕ ЗДЕСЬ (+%1$d XP и \'%2$s\')</string>
     <string name="google_maps_btn">Google Карты</string>
     <string name="ask_dm_lore_btn">Спросить ДМ</string>
     <string name="onboarding_step_of_4">Шаг %1$d из 4</string>
@@ -254,10 +164,6 @@
     <string name="lifecycle_share_btn">Поделиться</string>
     <string name="lifecycle_update_btn">Обновить</string>
     <string name="lifecycle_tracked_events_format">Отслежено событий (%1$d)</string>
-    <string name="codex_tab_artifacts_badges_format">Артефакты и значки (%1$d)</string>
-    <string name="codex_tab_satchel_forge_format">Сумка и кузница (%1$d)</string>
-    <string name="codex_tab_quests_studio_format">Квесты и студия (%1$d)</string>
-    <string name="codex_tab_party_rank">Отряд и рейтинг</string>
     <string name="codex_open_full_journal_btn">Открыть полный журнал квестов</string>
     <string name="codex_creator_studio_eyebrow">СТУДИЯ СОЗДАНИЯ КВЕСТОВ</string>
     <string name="codex_creator_studio_title">Создавайте и публикуйте маршруты (+200 XP)</string>
@@ -275,15 +181,12 @@
     <string name="codex_select_party_role">ВЫБЕРИТЕ РОЛЬ В ОТРЯДЕ</string>
     <string name="codex_role_perk_format">Перк роли: %1$s</string>
     <string name="codex_clue_specialty_format">Специализация: %1$s</string>
-    <string name="codex_member_distance_ready_format">В %1$dм • Готов</string>
     <string name="codex_leaderboard_eyebrow">РЕЙТИНГ РАЙОНА</string>
     <string name="codex_leaderboard_title_format">Лучшие исследователи недели: %1$s</string>
     <string name="codex_leaderboard_stats_format">%1$s • %2$d мест</string>
     <string name="codex_xp_score_format">%1$d XP</string>
-    <string name="codex_resonance_bonus_format">+%1$d Резонанса</string>
     <string name="codex_landmark_prefix_format">Место: %1$s</string>
     <string name="codex_quest_status_stops_format">%1$s • %2$d/%3$d ТОЧЕК</string>
-    <string name="codex_quest_xp_dist_format">+%1$d XP • %2$dм</string>
     <string name="vault_filter_all_format">Все (%1$d)</string>
     <string name="vault_filter_artifacts_format">Артефакты (%1$d)</string>
     <string name="vault_filter_badges_format">Значки (%1$d)</string>
@@ -336,7 +239,7 @@
     <string name="support_us_eyebrow">ПОДДЕРЖИТЕ НАС</string>
     <string name="support_indie_title">Поддержать независимую разработку</string>
     <string name="support_static_badge">Статично • Без всплывающих окон</string>
-    <string name="support_adfree_desc">SideQuest на 100% без рекламы и уважает приватность. Поддержите через PayPal или Ko-fi.</string>
+    <string name="support_adfree_desc" formatted="false">SideQuest на 100% без рекламы и уважает приватность. Поддержите через PayPal или Ko-fi.</string>
     <string name="support_custom_amount_label">Своя сумма (USD) — опционально (Активно: $%1$s USD)</string>
     <string name="support_copy_btn">Копировать</string>
     <string name="support_scan_qr_format">Сканировать через PayPal или банк ($%1$s USD)</string>
@@ -360,22 +263,9 @@
     <string name="sign_out_adventurer_btn">Выйти из аккаунта искателя</string>
     <string name="support_banner_desc">Перейдите в Настройки → Поддержать разработку (PayPal / Ko-fi и Google Play Premium).</string>
     <string name="open_btn">Открыть</string>
-
-    <!-- Free-Tier Handling, Fallback Architecture & Quota Recovery Strings -->
     <string name="quota_soft_nudge_format">Использовано %1$d%% дневной стандартной квоты ИИ (осталось %2$d проверок • Сброс через %3$s)</string>
-    <string name="quota_switch_to_eco_lite">Переключиться на режим Eco Lite</string>
     <string name="quota_eco_lite_active_pill">⚡ Режим Eco Lite активен (экономия квоты 3x-5x)</string>
-    <string name="quota_recovery_title">Умное восстановление квоты</string>
-    <string name="quota_recovery_subtitle">Продолжайте исследование с помощью вариантов самообслуживания</string>
-    <string name="quota_suggestion_grace_title">Получить разовые резервные кредиты (+3 бесплатно)</string>
     <string name="quota_suggestion_grace_desc">В середине задания? Получите +3 бесплатных резервных кредита (раз в день), чтобы завершить начатое.</string>
-    <string name="quota_suggestion_grace_btn">Получить +3 бесплатных кредита</string>
-    <string name="quota_suggestion_eco_title">Повторить с Eco Lite ИИ (быстро и экономно)</string>
-    <string name="quota_suggestion_eco_desc">Выполните запрос через Eco Lite ИИ — более лёгкий и быстрый уровень моделей с высокой доступностью.</string>
-    <string name="quota_suggestion_eco_btn">Активировать Eco Lite ИИ</string>
-    <string name="quota_suggestion_local_title">Использовать локальную альтернативу (0 квоты)</string>
-    <string name="quota_suggestion_local_desc">Не теряйте прогресс! Используйте синтез на устройстве, честную отметку прогулки или локальные эмблемы Canvas без облачных кредитов.</string>
-    <string name="quota_suggestion_local_btn">Использовать локальный режим</string>
     <string name="quota_suggestion_wait_format">Бесплатная квота обновится автоматически через %1$s (в полночь).</string>
     <string name="quota_value_receipt_eyebrow">СЕГОДНЯШНЯЯ СВОДКА ЦЕННОСТИ ИИ</string>
     <string name="quota_value_receipt_title">Ваша сводка ценности исследователя</string>
@@ -386,22 +276,16 @@
     <string name="quota_pro_desc">Лимиты в 10 раз выше, приоритетные основные модели и безлимитная история журнала в облаке.</string>
     <string name="quota_byok_title">Свой ключ Gemini API (BYOK)</string>
     <string name="quota_byok_desc">Разработчик или продвинутый пользователь? Настройте собственный ключ в AI Studio Secrets для прямого доступа.</string>
-
-    <!-- Authentication & Account -->
     <string name="auth_error_missing_config">Отсутствует конфигурация входа через Google.</string>
     <string name="auth_error_client_id_unconfigured">Идентификатор клиента Google ещё не настроен.</string>
     <string name="auth_error_unexpected_credential">Получен неожиданный тип учётных данных.</string>
     <string name="auth_error_signin_failed">Ошибка входа через Google.</string>
     <string name="auth_hero_banner_cd">Баннер RPG-карты SideQuest</string>
     <string name="guest_explorer_name">Гость-исследователь</string>
-
-    <!-- Splash Screen -->
     <string name="splash_stage_1">Настройка GPS-компаса и силовых линий мира...</string>
     <string name="splash_stage_2">Синхронизация парков, табличек и кафе OpenStreetMap...</string>
     <string name="splash_stage_3">Пробуждение аудио Мастера Подземелий Gemini...</string>
     <string name="splash_compass_cd">Эмблема компаса SideQuest</string>
-
-    <!-- Main Chrome & Navigation -->
     <string name="header_level_rank_xp_format">УР %1$d %2$s • %3$d XP</string>
     <string name="header_level_xp_format">УР %1$d • %2$d XP</string>
     <string name="narrator_tagline_format">%1$s: %2$s</string>
@@ -416,8 +300,6 @@
     <string name="invite_share_body">Присоединяйся ко мне в SideQuest — преврати ежедневную прогулку в живую аудио-RPG! Код гильдии: SIDEQUEST-VIP</string>
     <string name="invite_share_chooser">Пригласить исследователя</string>
     <string name="cd_share_invite">Поделиться приглашением</string>
-
-    <!-- Quota Recovery & Value Receipt -->
     <string name="quota_left_format">Осталось %1$d</string>
     <string name="quota_eco_nudge_subtitle">Включите режим Eco Lite, чтобы растянуть остаток квоты в 3–5 раз.</string>
     <string name="quota_eco_lite_short">Eco Lite</string>
@@ -453,7 +335,6 @@
     <string name="quota_stat_relics_label">Создано реликвий и открыток</string>
     <string name="quota_stat_relics_val">%1$d диковин</string>
     <string name="quota_stat_walk_label">Активная пешая разведка</string>
-    <string name="quota_stat_walk_val">%1$dм (%2$d квестов)</string>
     <string name="quota_upgrade_paths_header">Гибкие варианты улучшения (для разного темпа прогулок):</string>
     <string name="quota_sync_title">Синхронизация и резервная копия Google</string>
     <string name="quota_sync_desc">Войдите через Google бесплатно, чтобы открыть облачную синхронизацию между устройствами, бэкап журнала и базовую квоту Starter.</string>
@@ -462,8 +343,6 @@
     <string name="quota_badge_best_value">ЛУЧШАЯ ЦЕНА</string>
     <string name="quota_badge_byok">ПРЯМОЙ ДОСТУП</string>
     <string name="quota_close_receipt_btn">Закрыть сводку</string>
-
-    <!-- Dungeon Master Chat -->
     <string name="dm_speech_prompt_field">Продиктуйте полевое наблюдение для расшифровки Gemini...</string>
     <string name="dm_speech_prompt_chat_format">Поговорить с %1$s...</string>
     <string name="dm_this_landmark">этот ориентир</string>
@@ -481,7 +360,6 @@
     <string name="dm_quota_checks_format">%1$d/%2$d проверок • Сброс %3$s</string>
     <string name="dm_verifying">Проверка...</string>
     <string name="dm_crafting">Создание...</string>
-    <string name="dm_cd_close_voice_log">Закрыть голосовой журнал</string>
     <string name="dm_polishing">Шлифовка...</string>
     <string name="dm_mint_chronicle_btn">Записать хронику (+140 XP)</string>
     <string name="dm_cd_speak">Говорить с Мастером</string>
@@ -493,27 +371,17 @@
     <string name="dm_grounding_vision_format">Мультимодальный Gemini Vision • %1$s</string>
     <string name="dm_grounding_at_format">Привязка к: %1$s</string>
     <string name="riddle_correct_prefix">ВЕРНО</string>
-
-    <!-- Donation & Settings Support -->
     <string name="tier_1_label">Уровень 1</string>
     <string name="tier_1_title">Эспрессо первопроходца</string>
-    <string name="tier_1_perks">Значок сторонника + 200 бонусных XP</string>
     <string name="tier_2_label">Уровень 2</string>
     <string name="tier_2_title">Эликсир таверны</string>
-    <string name="tier_2_perks">Значок сторонника + Герб суверена + 500 бонусных XP</string>
     <string name="tier_3_label">Уровень 3</string>
     <string name="tier_3_title">Фонарь картографа</string>
-    <string name="tier_3_perks">Значок сторонника + Бонус пропуска гильдии + 1 000 бонусных XP</string>
     <string name="tier_4_label">Уровень 4</string>
     <string name="tier_4_title">Великий меценат гильдии</string>
-    <string name="tier_4_perks">Значок сторонника + Реликвия основателя + 2 500 бонусных XP</string>
-    <string name="donation_preset_1_label">$3 USD</string>
     <string name="donation_preset_1_subtitle">Утренний эспрессо</string>
-    <string name="donation_preset_2_label">$5 USD</string>
     <string name="donation_preset_2_subtitle">Походный паёк</string>
-    <string name="donation_preset_3_label">$10 USD</string>
     <string name="donation_preset_3_subtitle">Масло для фонаря</string>
-    <string name="donation_preset_4_label">$25 USD</string>
     <string name="donation_preset_4_subtitle">Меценат гильдии</string>
     <string name="cd_back_to_settings">Назад в настройки</string>
     <string name="support_paypal_usd_format">PayPal ($%1$s USD)</string>
@@ -548,8 +416,6 @@
     <string name="support_card_eyebrow">ПОДДЕРЖАТЬ РАЗРАБОТКУ</string>
     <string name="support_opening_link_format">Открытие %1$s (%2$s) — ссылка также скопирована в буфер обмена!</string>
     <string name="support_copied_link_format">Ссылка %1$s скопирована: %2$s</string>
-
-    <!-- Onboarding & Lifecycle Prompts -->
     <string name="onboarding_prev_step_cd">Предыдущий шаг</string>
     <string name="onboarding_radar_image_cd">Радар реального мира SideQuest</string>
     <string name="onboarding_step1_b1_title">Поиск в реальном времени через OpenStreetMap и GPS</string>
@@ -578,8 +444,6 @@
     <string name="lifecycle_view_log">Показать журнал событий</string>
     <string name="share_app_invite_text_format">🧭 Присоединяйся ко мне (%1$s) в SideQuest — аудио-RPG в реальном мире! Я прошёл уже %2$d пеших квестов по паркам, табличкам и кофейням. %3$s</string>
     <string name="share_app_chooser">Поделиться SideQuest</string>
-
-    <!-- Quest Journal -->
     <string name="journal_chronicle_narration_format">Завершено в %1$s. %2$s</string>
     <string name="journal_default_location">Сан-Франциско — Эмбаркадеро</string>
     <string name="journal_default_quest_name">Тени паромной арки</string>
@@ -587,7 +451,6 @@
     <string name="journal_cd_back">Журнал квестов</string>
     <string name="journal_cd_search">Поиск в журнале квестов</string>
     <string name="journal_cd_clear_search">Очистить поиск</string>
-    <string name="journal_share_body_format">📜 Журнал SideQuest — Завершённый квест\n⚔️ Квест: %1$s\n📍 Место: %2$s\n🗓️ Завершено: %3$s\n✨ Награды: +%4$d XP • пройдено %5$dм (%6$d/%7$d точек)\n🧭 Точки маршрута: %8$s\n📜 %9$s</string>
     <string name="journal_share_chooser">Поделиться записью журнала</string>
     <string name="journal_in_progress_format">В ПРОЦЕССЕ (%1$d/%2$d)</string>
     <string name="journal_xp_badge_format">+%1$d XP</string>
@@ -599,37 +462,23 @@
     <string name="journal_cd_delete">Удалить запись из журнала</string>
     <string name="journal_synced_just_now">Синхронизировано • Только что</string>
     <string name="journal_completed_recently">Завершено недавно</string>
-
-    <!-- Quest Map -->
-    <string name="map_pocket_distance_format">%1$s: %2$dм</string>
     <string name="map_cd_pocket_dm">Переключить карманного Мастера Подземелий</string>
     <string name="map_cd_auto_narration">Переключить автоозвучку</string>
-    <string name="map_walk_progress_format">%1$dм / %2$dм</string>
     <string name="map_cadence_reached">Цель темпа достигнута! (+100 XP)</string>
-    <string name="map_cadence_remaining_format">Осталось сегодня: %1$dм</string>
-    <string name="map_atmosphere_bonus_format">%1$s (%2$s)</string>
     <string name="map_cd_search_location">Искать место</string>
-    <string name="map_cd_generate_quest">Создать квест</string>
     <string name="map_cd_scan_gps">Сканировать GPS</string>
     <string name="map_cd_offline_pack">Офлайн-набор экспедиции</string>
     <string name="map_share_walk_format">🗺️ SideQuest Walking RPG: %1$s\n🎭 Архетип: %2$s (%3$s)\n📍 Текущая точка: %4$s (%5$s)\n🏆 Прогресс: пройдено %6$d/%7$d реальных точек в %8$s!</string>
     <string name="map_share_walk_chooser">Поделиться прогулкой SideQuest</string>
     <string name="map_voucher_code_label">Код купона SideQuest</string>
     <string name="map_cd_copy_code">Копировать код</string>
-    <string name="map_copied_badge">СКОПИРОВАНО</string>
     <string name="map_perk_claimed_format">Бонус получен (%1$s)</string>
     <string name="map_claim_perk_btn">Забрать бонус партнёра (+100 XP)</string>
     <string name="map_bounty_claimed">НАГРАДА ПОЛУЧЕНА</string>
-    <string name="map_hud_gps_walk_format">GPS %1$.4f, %2$.4f • %3$dм прогулки</string>
     <string name="map_cd_cycle_zoom">Переключить масштаб карты</string>
-    <string name="map_zoom_format">%1$.1fx</string>
-    <string name="map_waypoint_cleared_format">ТОЧКА %1$d/%2$d ПРОЙДЕНА</string>
-    <string name="map_waypoint_stop_format">ОСТАНОВКА %1$d/%2$d • %3$s</string>
     <string name="map_cd_share_passport">Поделиться паспортом квеста</string>
     <string name="map_cd_stop_voice">Остановить озвучку</string>
     <string name="map_cd_play_voice">Включить озвучку</string>
-
-    <!-- Codex & Inventory -->
     <string name="codex_rank_title_format">%1$s • %2$s</string>
     <string name="codex_adventurer_fallback">Искатель приключений</string>
     <string name="codex_level_format">УР %1$d</string>
@@ -645,10 +494,6 @@
     <string name="codex_activate_short">Активировать</string>
     <string name="codex_satchel_empty_title">Ваша сумка пуста</string>
     <string name="codex_satchel_empty_desc">Посетите реальный парк, табличку или кофейню на Карте Мира и выполните действие, чтобы получить RPG-реликвии!</string>
-    <string name="codex_quests_empty_title">Квестов пока нет</string>
-    <string name="codex_quests_empty_desc">Начните пеший квест на Карте Мира или опубликуйте маршрут выше, чтобы сохранить приключения в Cloud Firestore.</string>
-    <string name="codex_share_chronicle_format">📜 Журнал SideQuest: %1$s\n📍 %2$s\n🗓️ Завершено: %3$s\n✨ %4$d/%5$d точек (%6$dм) • +%7$d XP</string>
-    <string name="codex_share_chronicle_chooser">Поделиться хроникой квеста</string>
     <string name="codex_creator_default_title">Фонари Старого Квартала</string>
     <string name="codex_creator_default_landmark">Табличка литейной арки 1898 года</string>
     <string name="codex_creator_default_riddle">Найдите железную розу ветров в мостовой и прочтите девиз вслух.</string>
@@ -661,8 +506,6 @@
     <string name="codex_item_equipped">Надето</string>
     <string name="codex_item_equip_relic">Надеть реликвию</string>
     <string name="codex_member_role_format">%1$s • %2$s</string>
-
-    <!-- Artifact & Badge Vault & Art Studio -->
     <string name="vault_rarity_all">Все редкости</string>
     <string name="vault_rarity_legendary">Легендарный</string>
     <string name="vault_rarity_epic">Эпический</string>
@@ -672,8 +515,6 @@
     <string name="vault_empty_artifacts_desc">Проходите точки на Карте Мира, сканируйте таблички через Gemini Vision или нажмите «Добавить находку» выше, чтобы сохранить артефакты в Firestore.</string>
     <string name="vault_empty_badges_title">Нет подходящих значков гильдии</string>
     <string name="vault_empty_badges_desc">Завершайте пешие квесты, сканируйте памятники через Gemini Vision или решайте кооп-загадки отряда, чтобы получать значки.</string>
-    <string name="vault_share_artifact_format">🧭 ХРОНИКА АРТЕФАКТА SIDEQUEST\n✨ %1$s [%2$s]\n📍 Происхождение: %3$s (%4$s)\n🌐 Координаты: %5$s\n⚡ Резонанс: +%6$d • Метод: %7$s\n📜 Надпись: \"%8$s\"\n🖋️ Заметки исследователя: %9$s</string>
-    <string name="vault_share_artifact_chooser">Поделиться карточкой путешествия</string>
     <string name="vault_share_badge_format">🏅 Открыт герб гильдии SideQuest: %1$s [%2$s]\n📍 Получено в: %3$s\n📜 Основание: %4$s</string>
     <string name="vault_share_badge_chooser">Поделиться значком гильдии</string>
     <string name="vault_stat_artifacts">Артефакты</string>
@@ -703,8 +544,6 @@
     <string name="studio_remix_btn">Ремикс изображения (+125 XP)</string>
     <string name="studio_locked_remix_btn">Заблокировано (Эко-режим $0)</string>
     <string name="studio_cd_generated_art">Сгенерированный ИИ арт реликвии</string>
-
-    <!-- ViewModel Banners, Statuses & Error Messages -->
     <string name="vm_err_load_profile">Не удалось загрузить профиль искателя</string>
     <string name="vm_err_load_quest_log">Не удалось загрузить журнал квестов</string>
     <string name="vm_err_load_journal">Не удалось загрузить хронику квестов</string>
@@ -742,7 +581,6 @@
     <string name="vm_vision_err_generic">Сбой сканера Vision.</string>
     <string name="vm_voucher_activated_format">Купон активирован! Покажите код %1$s в %2$s (+100 XP)</string>
     <string name="vm_forge_need_2">Соберите минимум 2 реликвии на точках или при сканировании, чтобы открыть Кузницу Алхимии!</string>
-    <string name="vm_forge_success_format">Выкована легендарная реликвия «%1$s» (+%2$d резонанса и +225 XP)!</string>
     <string name="vm_forge_failed">Не удалось выковать реликвию.</string>
     <string name="vm_artifact_removed">Артефакт удалён из хранилища.</string>
     <string name="vm_artifact_catalog_failed">Не удалось сохранить артефакт в каталог.</string>
@@ -813,63 +651,54 @@
     <string name="vm_you_explorer">Вы (Исследователь)</string>
     <string name="vm_you_suffix_format">%1$s (Вы)</string>
     <string name="vm_guild_pass_sovereign">Суверен Пропуска Гильдии</string>
-    <string name="vm_active_explorer">Активный исследователь</string>
     <string name="vm_sender_you_format">Вы (%1$s)</string>
-
-    <!-- Model Enum Display Labels -->
     <string name="style_cyberpunk_tagline">Неоновая разведка среди зашифрованных памятников и синт-кофеен</string>
     <string name="style_victorian_tagline">Антиквар эпохи газовых фонарей, открывающий забытые таблички и сады</string>
     <string name="style_arcane_tagline">Искатель мистических силовых линий, священных рощ, рун и алхимических таверн</string>
     <string name="style_noir_tagline">Детектив под дождём, собирающий тайны города за чашкой чёрного кофе</string>
-
     <string name="rank_initiate_title">Посвящённый Гильдии</string>
     <string name="rank_initiate_badge">Ранг I</string>
     <string name="rank_initiate_perk">База 1.0x XP • Стандартные аудиолегенды</string>
     <string name="rank_pathfinder_title">Городской следопыт</string>
     <string name="rank_pathfinder_badge">Ранг II</string>
-    <string name="rank_pathfinder_perk">+10% бонусного XP • Глубокие исторические сноски</string>
+    <string name="rank_pathfinder_perk" formatted="false">+10% бонусного XP • Глубокие исторические сноски</string>
     <string name="rank_lorekeeper_title">Мастер Хроник</string>
     <string name="rank_lorekeeper_badge">Ранг III</string>
-    <string name="rank_lorekeeper_perk">+20% бонусного XP • Повышенный шанс редких реликвий</string>
+    <string name="rank_lorekeeper_perk" formatted="false">+20% бонусного XP • Повышенный шанс редких реликвий</string>
     <string name="rank_cartographer_title">Великий Картограф</string>
     <string name="rank_cartographer_badge">Ранг IV</string>
-    <string name="rank_cartographer_perk">+35% бонусного XP • Приоритетные бонусы в кофейнях</string>
+    <string name="rank_cartographer_perk" formatted="false">+35% бонусного XP • Приоритетные бонусы в кофейнях</string>
     <string name="rank_vanguard_title">Мифический Авангард</string>
     <string name="rank_vanguard_badge">Ранг V</string>
-    <string name="rank_vanguard_perk">+50% бонусного XP • Легендарная аура гильдии</string>
-
+    <string name="rank_vanguard_perk" formatted="false">+50% бонусного XP • Легендарная аура гильдии</string>
     <string name="cat_plaque_rubbing">Оттиск таблички</string>
     <string name="cat_relic_shard">Осколок реликвии</string>
     <string name="cat_botanical_specimen">Ботанический образец</string>
     <string name="cat_brew_seal">Печать обжарщика</string>
     <string name="cat_vision_scan">Оптическая диковина Vision</string>
     <string name="cat_creator_token">Герб Первопроходца</string>
-
     <string name="atmos_golden_hour_title">Золотой час силовых линий</string>
-    <string name="atmos_golden_hour_bonus">+25% бонусного XP и резонанса у памятников</string>
+    <string name="atmos_golden_hour_bonus" formatted="false">+25% бонусного XP и резонанса у памятников</string>
     <string name="atmos_noir_rain_title">Ночной туман и дождь</string>
-    <string name="atmos_noir_rain_bonus">+25% бонусного XP и резонанса у табличек</string>
+    <string name="atmos_noir_rain_bonus" formatted="false">+25% бонусного XP и резонанса у табличек</string>
     <string name="atmos_solar_canopy_title">Солнечное цветение крон</string>
-    <string name="atmos_solar_canopy_bonus">+25% бонусного XP и резонанса в парках</string>
+    <string name="atmos_solar_canopy_bonus" formatted="false">+25% бонусного XP и резонанса в парках</string>
     <string name="atmos_roaster_hour_title">Утренняя алхимия кофе</string>
-    <string name="atmos_roaster_hour_bonus">+25% бонусного XP и резонанса в кофейнях</string>
-
+    <string name="atmos_roaster_hour_bonus" formatted="false">+25% бонусного XP и резонанса в кофейнях</string>
     <string name="role_scout_title">Разведчик-следопыт</string>
-    <string name="role_scout_perk">+20% к дальности радара и уведомлениям</string>
+    <string name="role_scout_perk" formatted="false">+20% к дальности радара и уведомлениям</string>
     <string name="role_scout_clue">Обнаруживает архитектурные символы и азимуты компаса</string>
     <string name="role_lorekeeper_title">Мастер Хроник</string>
-    <string name="role_lorekeeper_perk">+25% бонусного XP на табличках и памятниках</string>
+    <string name="role_lorekeeper_perk" formatted="false">+25% бонусного XP на табличках и памятниках</string>
     <string name="role_lorekeeper_clue">Расшифровывает исторические даты и латунные надписи</string>
     <string name="role_quartermaster_title">Алхимический интендант</string>
     <string name="role_quartermaster_perk">2x бонусы купонов таверн и резонанс реликвий</string>
     <string name="role_quartermaster_clue">Находит местные кофейни, эликсиры и тайники припасов</string>
-
     <string name="landmark_cat_park">Парк-святилище</string>
     <string name="landmark_cat_plaque">Историческая табличка</string>
     <string name="landmark_cat_coffee">Дом эликсиров / Кофейня</string>
     <string name="landmark_cat_monument">Монумент / Памятник</string>
     <string name="landmark_cat_museum">Архив легенд</string>
-
     <string name="event_app_launch">Сессия приложения запущена</string>
     <string name="event_onboarding_completed">Вводный тур завершён</string>
     <string name="event_quest_generated">Сгенерирован пеший ИИ-квест</string>
@@ -882,15 +711,12 @@
     <string name="event_prompt_shown">Показано умное предложение</string>
     <string name="event_prompt_accepted">Умное предложение принято</string>
     <string name="event_prompt_dismissed">Умное предложение отклонено (пауза)</string>
-
-    <!-- Map-First HUD, Live GPS & Compass, Expedition Hub & Branching Story -->
     <string name="hud_gps_live_active">Отслеживание GPS и компас активны.</string>
     <string name="hud_indoor_fallback_active">Режим в помещении — нажмите «Шаг ближе», чтобы приблизиться к точке.</string>
     <string name="hud_signal_live_gps">GPS ОНЛАЙН</string>
     <string name="hud_signal_indoor">В ПОМЕЩ.</string>
     <string name="hud_signal_remote">УДАЛЁННО</string>
     <string name="hud_arrived_badge">НА МЕСТЕ</string>
-    <string name="hud_distance_bearing_format">%1$dм • %2$s</string>
     <string name="hud_step_closer_btn">Шаг ближе</string>
     <string name="hud_expedition_hub_btn">Центр</string>
     <string name="hud_cd_expedition_hub">Открыть Центр экспедиции</string>
@@ -920,8 +746,6 @@
     <string name="story_arc_decisions_header">Решения экспедиции</string>
     <string name="story_branching_choices_title">Разветвлённые выборы</string>
     <string name="story_branching_choices_subtitle">Каждое решение формирует ваш путь и даёт постоянные бонусы на следующих точках.</string>
-
-    <!-- Voice Companion, Gear Loadout & Journal Analytics -->
     <string name="dm_speak_btn">Голос</string>
     <string name="dm_tools_btn">Инструменты</string>
     <string name="dm_tool_drawer_title">Инструменты Мастера</string>
@@ -950,8 +774,6 @@
     <string name="journal_story_paths_header">ФИНАЛЫ РАЗВЕТВЛЁННОГО СЮЖЕТА</string>
     <string name="journal_recent_walks_chart_label">ДИСТАНЦИИ ПОСЛЕДНИХ ПРОГУЛОК</string>
     <string name="journal_analytics_empty_hint">Завершите первую экспедицию, чтобы увидеть график прогулок и финалы.</string>
-
-    <!-- Photo Proof, Walking Streak & RPG Trophy Cards -->
     <string name="photo_proof_sheet_title">Фотоподтверждение места</string>
     <string name="photo_proof_sheet_subtitle">Сделайте реальное фото или выберите из галереи для бонусного опыта и трофейной карты.</string>
     <string name="photo_proof_camera_title">Снять на камеру</string>
@@ -1034,7 +856,6 @@
     <string name="pocket_walk_status_speaking">Озвучка точки…</string>
     <string name="pocket_walk_status_ready">Аудиогид активен</string>
     <string name="pocket_walk_cd_exit">Выйти из режима</string>
-    <string name="pocket_walk_stop_progress_format">ТОЧКА %1$d ИЗ %2$d</string>
     <string name="pocket_walk_listen_btn">Слушать точку</string>
     <string name="pocket_walk_stop_audio">Остановить звук</string>
     <string name="pocket_walk_step_closer">Ближе</string>
@@ -1058,8 +879,6 @@
     <string name="weekly_goal_claimed">Получено</string>
     <string name="weekly_goal_claim_format">Забрать +%1$d XP</string>
     <string name="weekly_goal_claimed_banner_format">Цель недели выполнена! +%1$d XP</string>
-
-    <!-- Cycle 7: Settings Accordion, Vault Progress & Distance Unit Parity -->
     <string name="settings_section_walking_title">Ходьба и аудио</string>
     <string name="settings_section_walking_subtitle">%1$s • голос %2$s</string>
     <string name="settings_section_ai_title">ИИ и данные</string>
@@ -1074,8 +893,6 @@
     <string name="quota_stat_walk_text_val">%1$s (%2$d квестов)</string>
     <string name="map_cadence_remaining_text_format">Осталось сегодня: %1$s</string>
     <string name="journal_share_body_text_format">📜 Журнал SideQuest — Завершённый квест\n⚔️ Квест: %1$s\n📍 Место: %2$s\n🗓️ Завершено: %3$s\n✨ Награды: +%4$d XP • пройдено %5$sм (%6$d/%7$d точек)\n🧭 Точки маршрута: %8$s\n📜 %9$s</string>
-
-    <!-- Cycle 8: Co-Op Party Live Radar, Shared Waypoints & Audio Cues -->
     <string name="radar_hud_party_title">Радар отряда • %1$d в сети • %2$d меток</string>
     <string name="radar_ping_btn">Метка</string>
     <string name="radar_cd_toggle_panel">Развернуть или свернуть радар отряда</string>
@@ -1084,8 +901,6 @@
     <string name="radar_ping_broadcast_banner">Кооперативная метка отправлена отряду! +50 общего опыта</string>
     <string name="map_arrival_chime_title">Точка достигнута</string>
     <string name="map_arrival_chime_announcement">Вы прибыли к %1$s. Испытание готово.</string>
-
-    <!-- Cycle 9: Interactive DM Skill Checks & Collapsible Clean Map HUD -->
     <string name="skill_check_quick_chip">Проверка</string>
     <string name="skill_check_dm_intro_format">У %1$s возникает испытание. Бросьте d20 с бонусами снаряжения и персонажа.</string>
     <string name="skill_check_dc_format">СЛ %1$d</string>
@@ -1110,7 +925,6 @@
     <string name="map_hud_hide_cd">Скрыть интерфейс карты</string>
     <string name="map_hud_show_btn">Показать HUD</string>
     <string name="map_hud_show_cd">Показать интерфейс карты</string>
-    <!-- Cycle 10: Journal Tabs, Monthly Recap Trophy Card, Saved Walks & DM Attribute Picker -->
     <string name="trophy_share_monthly_caption_format">Мой итог месяца в SideQuest (%1$s): пройдено %2$s в %3$d квестах (+%4$d XP)! #SideQuestRPG</string>
     <string name="journal_tab_chronicles">Хроники</string>
     <string name="journal_tab_goals_stats">Цели и статы</string>
@@ -1131,7 +945,6 @@
     <string name="dm_skill_picker_toggle_cd">Выбрать характеристику проверки навыка</string>
     <string name="dm_skill_picker_prompt">Выберите характеристику для проверки (учитываются бонусы снаряжения и персоны):</string>
     <string name="dm_skill_picker_auto">Авто</string>
-    <!-- Cycle 11: Hero RPG Stats Radar, Relic Upgrade Forge, Map Stat Pill & Explorer Rank-Up Banner -->
     <string name="hero_stats_kicker">ХАРАКТЕРИСТИКИ ГЕРОЯ</string>
     <string name="hero_stats_power_format">СИЛА %1$d</string>
     <string name="hero_stats_xp_bonus_format">+%1$d%% XP</string>
@@ -1154,7 +967,7 @@
     <string name="daily_bounties_progress_format">Выполнено сегодня: %1$d / %2$d</string>
     <string name="daily_bounties_resets_format">Осталось %1$dч %2$dм</string>
     <string name="daily_bounties_streak_bonus_format">Бонус серии +%1$d%% активен (%2$d дн.)</string>
-    <string name="daily_bounties_streak_tip">Ходите 2+ дня подряд для бонуса XP до +50%</string>
+    <string name="daily_bounties_streak_tip" formatted="false">Ходите 2+ дня подряд для бонуса XP до +50%</string>
     <string name="daily_bounties_all_clear_title">Сундук за все поручения</string>
     <string name="daily_bounties_all_clear_desc_format">Выполните все 3 поручения: +%1$d XP</string>
     <string name="daily_bounty_walk_title_format">Пройдите %1$s сегодня</string>
@@ -1245,4 +1058,45 @@
     <string name="badge_cat_supporter">Меценат</string>
     <string name="badge_cat_forge">Кузница</string>
     <string name="journal_default_explorer">Следопыт SideQuest</string>
+    <string name="codex_party_empty_hint">В отряде пока нет участников. Поделитесь кодом отряда.</string>
+    <string name="default_adventurer_name">Искатель</string>
+    <string name="guild_bounty_cafe_desc">Посетите любую кофейню, чтобы получить бонусный XP.</string>
+    <string name="guild_bounty_cafe_perk">+150 XP</string>
+    <string name="guild_bounty_cafe_tag">ЗАДАНИЕ КОФЕЙНИ</string>
+    <string name="guild_bounty_cafe_title">Алхимия местной обжарки</string>
+    <string name="guild_bounty_park_desc">Прогуляйтесь по парку, чтобы записать шаги на улице.</string>
+    <string name="guild_bounty_park_perk">+125 XP</string>
+    <string name="guild_bounty_park_tag">ПРОГУЛКА</string>
+    <string name="guild_bounty_park_title">Обзор зелёной зоны</string>
+    <string name="guild_bounty_plaque_desc">Изучите историческую табличку или памятник по пути.</string>
+    <string name="guild_bounty_plaque_perk">+175 XP</string>
+    <string name="guild_bounty_plaque_tag">ЗАДАНИЕ НАСЛЕДИЯ</string>
+    <string name="guild_bounty_plaque_title">Эхо латуни и камня</string>
+    <string name="radar_party_empty_hint">Отряда рядом нет. Нажмите Ping, чтобы отметить точку.</string>
+    <string name="radar_ping_default_note">Общая метка с радара отряда.</string>
+    <string name="tavern_vouchers_empty_hint">Бонусов от партнёров пока нет.</string>
+    <string name="trophy_card_expedition_badge">ЭКСПЕДИЦИЯ</string>
+    <string name="trophy_card_explored_trail">ПРОЙДЕННЫЙ ПУТЬ</string>
+    <string name="trophy_card_fallback_title">Экспедиция SideQuest</string>
+    <string name="trophy_card_footer">Аудио-RPG • Подтверждённая находка</string>
+    <string name="trophy_card_header">ХРОНИКА SIDEQUEST</string>
+    <string name="trophy_card_highlights_header">ГЛАВНЫЕ МОМЕНТЫ</string>
+    <string name="trophy_card_monthly_badge">ИТОГИ МЕСЯЦА</string>
+    <string name="trophy_card_monthly_header">ИТОГИ ПРОГУЛОК</string>
+    <string name="trophy_card_path_badge_format">ПУТЬ %1$s</string>
+    <string name="trophy_card_stat_dist_walked">ПРОЙДЕНО</string>
+    <string name="trophy_card_stat_distance">ДИСТАНЦИЯ</string>
+    <string name="trophy_card_stat_quests">ЗАВЕРШЕНО КВЕСТОВ</string>
+    <string name="trophy_card_stat_stops_regions">ТОЧКИ • РЕГИОНЫ</string>
+    <string name="trophy_card_stat_total_xp">ВСЕГО XP</string>
+    <string name="trophy_card_stat_waypoints">ТОЧКИ</string>
+    <string name="trophy_card_stat_xp">ПОЛУЧЕНО XP</string>
+    <string name="trophy_card_streak_badge_format">СЕРИЯ %1$dД</string>
+    <string name="trophy_card_top_sector_format">ТОП-СЕКТОР: %1$s%2$s</string>
+    <string name="vm_partner_seal_format">Печать партнёра %1$s</string>
+    <string name="vm_pocket_approach_speech_format">Приближение: %1$d м %2$s до %3$s.</string>
+    <string name="vm_pocket_arrival_speech_format">Вы у цели: %1$s. %2$s Задание: %3$s</string>
+    <string name="vm_sponsored_fact_format">Партнёрское место. Бонус: %1$s.</string>
+    <string name="vm_sponsored_name_format">%1$s (Партнёр)</string>
+    <string name="vm_voucher_terms_sponsored">Добавлено на активный радар.</string>
 </resources>

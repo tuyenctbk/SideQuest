@@ -12,8 +12,12 @@ import androidx.compose.animation.core.animateIntAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -91,6 +95,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -635,46 +641,44 @@ fun MainFeatureScreen(
                                 unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
                                 unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
                             )
-                            NavigationRailItem(
-                                selected = currentTab == 0,
-                                onClick = { currentTab = 0 },
-                                icon = { Icon(Icons.Default.Explore, contentDescription = stringResource(id = R.string.nav_map)) },
-                                label = { Text(stringResource(id = R.string.nav_map)) },
-                                colors = railItemColors,
-                                modifier = Modifier.testTag("rail_tab_map")
+                            val railItems = listOf(
+                                Triple(0, Icons.Default.Explore, R.string.nav_map),
+                                Triple(1, Icons.Default.RecordVoiceOver, R.string.nav_dm),
+                                Triple(2, Icons.Default.HistoryEdu, R.string.nav_journal),
+                                Triple(3, Icons.Default.Inventory2, R.string.nav_codex),
+                                Triple(4, Icons.Default.Settings, R.string.nav_settings)
                             )
-                            NavigationRailItem(
-                                selected = currentTab == 1,
-                                onClick = { currentTab = 1 },
-                                icon = { Icon(Icons.Default.RecordVoiceOver, contentDescription = stringResource(id = R.string.nav_dm)) },
-                                label = { Text(stringResource(id = R.string.nav_dm)) },
-                                colors = railItemColors,
-                                modifier = Modifier.testTag("rail_tab_dm")
+                            val railTags = listOf(
+                                "rail_tab_map",
+                                "rail_tab_dm",
+                                "rail_tab_quest_journal",
+                                "rail_tab_codex",
+                                "rail_tab_settings"
                             )
-                            NavigationRailItem(
-                                selected = currentTab == 2,
-                                onClick = { currentTab = 2 },
-                                icon = { Icon(Icons.Default.HistoryEdu, contentDescription = stringResource(id = R.string.nav_journal)) },
-                                label = { Text(stringResource(id = R.string.nav_journal)) },
-                                colors = railItemColors,
-                                modifier = Modifier.testTag("rail_tab_quest_journal")
-                            )
-                            NavigationRailItem(
-                                selected = currentTab == 3,
-                                onClick = { currentTab = 3 },
-                                icon = { Icon(Icons.Default.Inventory2, contentDescription = stringResource(id = R.string.nav_codex)) },
-                                label = { Text(stringResource(id = R.string.nav_codex)) },
-                                colors = railItemColors,
-                                modifier = Modifier.testTag("rail_tab_codex")
-                            )
-                            NavigationRailItem(
-                                selected = currentTab == 4,
-                                onClick = { currentTab = 4 },
-                                icon = { Icon(Icons.Default.Settings, contentDescription = stringResource(id = R.string.nav_settings)) },
-                                label = { Text(stringResource(id = R.string.nav_settings)) },
-                                colors = railItemColors,
-                                modifier = Modifier.testTag("rail_tab_settings")
-                            )
+                            railItems.forEachIndexed { idx, (tabIdx, icon, labelRes) ->
+                                var isFocused by remember { mutableStateOf(false) }
+                                val focusScale by androidx.compose.animation.core.animateFloatAsState(
+                                    targetValue = if (isFocused) 1.08f else 1f,
+                                    animationSpec = tween(durationMillis = 150),
+                                    label = "rail_focus_scale_$idx"
+                                )
+                                NavigationRailItem(
+                                    selected = currentTab == tabIdx,
+                                    onClick = { currentTab = tabIdx },
+                                    icon = {
+                                        Icon(
+                                            icon,
+                                            contentDescription = stringResource(id = labelRes)
+                                        )
+                                    },
+                                    label = { Text(stringResource(id = labelRes)) },
+                                    colors = railItemColors,
+                                    modifier = Modifier
+                                        .scale(focusScale)
+                                        .onFocusChanged { isFocused = it.isFocused }
+                                        .testTag(railTags[idx])
+                                )
+                            }
                         }
                     }
 
@@ -689,7 +693,11 @@ fun MainFeatureScreen(
 
                         val activeBanner = rewardBanner ?: aiErrorBanner ?: firestoreError
                         val isError = (aiErrorBanner != null || firestoreError != null) && rewardBanner == null
-                        AnimatedVisibility(visible = activeBanner != null) {
+                        AnimatedVisibility(
+                            visible = activeBanner != null,
+                            enter = expandVertically(tween(220)) + fadeIn(tween(200)),
+                            exit = shrinkVertically(tween(180)) + fadeOut(tween(160))
+                        ) {
                             Card(
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -758,7 +766,11 @@ fun MainFeatureScreen(
                         }
 
                         // Explorer Rank / Level-Up Celebration Banner with Unlocked Perks
-                        AnimatedVisibility(visible = rankUpCelebration != null) {
+                        AnimatedVisibility(
+                            visible = rankUpCelebration != null,
+                            enter = expandVertically(tween(260)) + fadeIn(tween(220)),
+                            exit = shrinkVertically(tween(200)) + fadeOut(tween(180))
+                        ) {
                             rankUpCelebration?.let { event ->
                                 ExplorerRankUpCelebrationBanner(
                                     event = event,
@@ -786,8 +798,13 @@ fun MainFeatureScreen(
                         AnimatedContent(
                             targetState = currentTab,
                             transitionSpec = {
-                                fadeIn(animationSpec = tween(220)) togetherWith
-                                    fadeOut(animationSpec = tween(180))
+                                val direction = if (targetState > initialState) 1 else -1
+                                (slideInHorizontally(
+                                    animationSpec = tween(240, easing = FastOutSlowInEasing)
+                                ) { width -> direction * (width / 10) } + fadeIn(tween(220))) togetherWith
+                                    (slideOutHorizontally(
+                                        animationSpec = tween(190, easing = FastOutSlowInEasing)
+                                    ) { width -> -direction * (width / 10) } + fadeOut(tween(170)))
                             },
                             modifier = Modifier.fillMaxSize(),
                             label = "tab_content_transition"

@@ -24,7 +24,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.DirectionsWalk
+import androidx.compose.material.icons.automirrored.filled.DirectionsWalk
 import androidx.compose.material.icons.filled.ElectricBolt
 import androidx.compose.material.icons.filled.HistoryEdu
 import androidx.compose.material.icons.filled.HourglassTop
@@ -666,7 +666,7 @@ fun AiValueReceiptDialog(
                             value = stringResource(id = R.string.quota_stat_relics_val, receipt.relicsCrafted)
                         )
                         ValueStatRow(
-                            icon = Icons.Default.DirectionsWalk,
+                            icon = Icons.AutoMirrored.Filled.DirectionsWalk,
                             label = stringResource(id = R.string.quota_stat_walk_label),
                             value = stringResource(
                                 id = R.string.quota_stat_walk_text_val,

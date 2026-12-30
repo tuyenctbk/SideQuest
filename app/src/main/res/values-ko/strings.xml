@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">SideQuest</string>
-    <string name="app_tagline">현실 세계 음성 RPG &amp; 인터랙티브 걷기 가이드</string>
     <string name="sign_in_with_google">Google 계정으로 로그인</string>
     <string name="sign_in_as_guest">게스트 탐험가로 계속하기</string>
     <string name="auth_subtitle">일상의 산책을 실제 공원, 기념비, 카페와 연동된 AI 음성 서사 RPG로 바꾸어 보세요.</string>
@@ -13,7 +12,6 @@
     <string name="auth_feature_2_desc">지역 역사와 전설을 음성으로 들려주며 선택에 따라 실시간으로 응답합니다.</string>
     <string name="auth_feature_3_title">Cloud Firestore 보관함 &amp; 배지</string>
     <string name="auth_feature_3_desc">RPG 유물을 수집하고 배지를 획득하며 산책 여정을 영구 기록하세요.</string>
-    <string name="sign_out">로그아웃</string>
     <string name="tab_map_quest">월드 맵</string>
     <string name="tab_dungeon_master">던전 마스터</string>
     <string name="tab_codex_loot">길드 고문서</string>
@@ -21,90 +19,17 @@
     <string name="tab_settings">설정</string>
     <string name="action_close">닫기</string>
     <string name="action_dismiss">닫기</string>
-    <string name="action_back">뒤로</string>
     <string name="action_next">다음 단계</string>
     <string name="action_finish">완료 및 탐험 시작</string>
-    <string name="action_cancel">취소</string>
-    <string name="action_confirm">확인</string>
-    <string name="action_save">저장</string>
-    <string name="action_delete">삭제</string>
-    <string name="action_copy">복사</string>
-    <string name="action_share">공유</string>
-    <string name="action_search">검색</string>
-    <string name="action_scan">스캔</string>
-    <string name="action_clear">지우기</string>
-    <string name="action_filter">필터</string>
-    <string name="action_retry">다시 시도</string>
-    <string name="action_skip">가이드 건너뛰기</string>
-    <string name="scan_gps_button">내 GPS 스캔</string>
-    <string name="generate_ai_quest">새로운 AI 퀘스트</string>
-    <string name="open_google_maps">Google 지도 경로로 걷기</string>
-    <string name="search_place_hint">도시 또는 명소 검색 (예: 경복궁, 교토)...</string>
-    <string name="select_preset_region">지역 선택</string>
-    <string name="pocket_walk_mode_on">핸즈프리 포켓 DM 작동 중</string>
-    <string name="pocket_walk_mode_off">포켓 DM 일시 중지됨</string>
-    <string name="pocket_walk_start">포켓 DM 시작</string>
-    <string name="pocket_walk_stop">포켓 DM 중지</string>
-    <string name="daily_walk_goal">일일 걷기 목표</string>
-    <string name="daily_step_boost">+250m 보행 기록</string>
     <string name="style_cyberpunk_title">사이버펑크 스카우트</string>
     <string name="style_victorian_title">빅토리아 시대 역사가</string>
     <string name="style_arcane_title">아케인 지도제작자</string>
     <string name="style_noir_title">누아르 탐정</string>
-    <string name="dm_chat_title">던전 마스터 음성 통신</string>
-    <string name="dm_input_placeholder">주변 유적에 관해 묻거나 취할 행동을 입력하세요...</string>
-    <string name="dm_voice_log_button">음성 현장 메모</string>
-    <string name="dm_send_message">행동 전송</string>
-    <string name="dm_riddle_duel">수수께끼 대결</string>
-    <string name="dm_fact_check">역사적 사실 검증 보고서</string>
-    <string name="dm_listening">탐험가의 음성을 듣는 중...</string>
     <string name="journal_title">퀘스트 일지</string>
     <string name="journal_subtitle">Cloud Firestore 도보 연대기</string>
-    <string name="journal_filter_completed">완료 항목만</string>
-    <string name="journal_filter_all">모든 퀘스트</string>
-    <string name="journal_empty_title">아직 기록된 퀘스트가 없습니다</string>
-    <string name="journal_empty_desc">근처 명소로 걸어가 퀘스트를 완료하고 모험을 연대기에 기록하세요.</string>
     <string name="journal_completed_badge">완료됨</string>
-    <string name="journal_active_badge">진행 중</string>
     <string name="journal_log_manual_btn">완료한 퀘스트 직접 기록</string>
-    <string name="codex_title">길드 고문서 &amp; 인벤토리</string>
-    <string name="codex_tab_all">전체 보관함</string>
-    <string name="codex_tab_artifacts">발견한 유물</string>
-    <string name="codex_tab_badges">획득한 배지</string>
-    <string name="codex_tab_inventory">장비</string>
-    <string name="codex_empty_artifacts">수집된 유물이 없습니다. 랜드마크를 탐험하여 희귀품을 발견하세요.</string>
-    <string name="codex_empty_badges">아직 획득한 문장이 없습니다. 걷기 도전을 완료하여 배지를 잠금 해제하세요.</string>
-    <string name="codex_alchemy_forge">유물 연금술 대장간</string>
-    <string name="codex_relic_art_studio">AI 유물 아트 스튜디오</string>
-    <string name="settings_title">설정 및 환경설정</string>
-    <string name="support_dev_title">개발 지원하기</string>
-    <string name="support_dev_desc">광고 없는 프라이버시 중심의 독립 앱 개발을 응원해 주세요.</string>
-    <string name="support_paypal_btn">PayPal로 후원</string>
-    <string name="support_kofi_btn">Ko-fi로 후원</string>
-    <string name="support_qr_btn">라이브 QR 코드 보기</string>
-    <string name="support_google_play_title">Google Play 프리미엄</string>
-    <string name="support_google_play_upcoming">인앱 결제 출시 예정</string>
     <string name="supporter_active_badge">활성 후원자</string>
-    <string name="onboarding_step_1_title">현실 세계 전술 레이더</string>
-    <string name="onboarding_step_1_desc">실제 역사 유적과 함께하는 인터랙티브 모험으로 걷기 운동을 즐기세요.</string>
-    <string name="onboarding_step_2_title">나만의 내레이터 페르소나 선택</string>
-    <string name="onboarding_step_2_desc">원하는 스토리텔링 음성을 선택하고 샘플 음성을 미리 들어보세요.</string>
-    <string name="onboarding_step_3_title">멀티모달 AI &amp; 비용 안전 가드</string>
-    <string name="onboarding_step_3_desc">Gemini Vision으로 명소 표지석을 사진으로 간편하게 인증하세요.</string>
-    <string name="onboarding_step_4_title">Cloud Firestore 연대기</string>
-    <string name="onboarding_step_4_desc">완료한 퀘스트와 수집한 보물을 모든 기기에서 영구적으로 보존하세요.</string>
-    <string name="prompt_rate_title">SideQuest가 마음에 드시나요?</string>
-    <string name="prompt_rate_desc">다양한 명소를 성공적으로 탐험하셨습니다! Google Play 평가는 앱 성장에 큰 힘이 됩니다.</string>
-    <string name="prompt_rate_action">Google Play에서 평가하기 (+100 XP)</string>
-    <string name="prompt_rate_later">나중에 (21일 후)</string>
-    <string name="prompt_share_title">함께할 탐험가 모집하기</string>
-    <string name="prompt_share_desc">친구들에게 걷기 모험을 공유하고 길드 보너스 경험치를 받으세요.</string>
-    <string name="prompt_share_action">앱 공유하기 (+75 XP)</string>
-    <string name="prompt_share_later">지금은 안 함 (14일 후)</string>
-    <string name="prompt_update_title">새로운 업데이트 가능</string>
-    <string name="prompt_update_desc">더욱 최적화된 지도와 오프라인 팩이 포함된 최신 버전이 준비되었습니다.</string>
-    <string name="prompt_update_action">지금 업데이트</string>
-    <string name="prompt_update_later">나중에 (7일 후)</string>
     <string name="nav_map">지도</string>
     <string name="nav_dungeon">던전</string>
     <string name="nav_dm">DM</string>
@@ -112,9 +37,6 @@
     <string name="nav_codex">도감</string>
     <string name="nav_settings">설정</string>
     <string name="choose_character_archetype">캐릭터 유형 선택</string>
-    <string name="pocket_dm_label">포켓 DM</string>
-    <string name="auto_voice_label">자동 음성</string>
-    <string name="muted_label">음소거</string>
     <string name="use_live_gps">실시간 GPS 사용</string>
     <string name="cache_offline_pack">오프라인 팩 저장</string>
     <string name="offline_pack_ready">오프라인 팩: 준비됨</string>
@@ -133,16 +55,13 @@
     <string name="partner_venue_label">매장 / 카페 이름</string>
     <string name="partner_venue_placeholder">예: 동네 로스터리 &amp; 북스</string>
     <string name="partner_offer_label">탐험가 방문 혜택</string>
-    <string name="partner_offer_placeholder">예: 스페셜티 커피 20% 할인</string>
+    <string name="partner_offer_placeholder" formatted="false">예: 스페셜티 커피 20% 할인</string>
     <string name="pin_sponsored_stop_btn">스폰서 지점 고정 (+바우처)</string>
     <string name="invite_explorer_title">동료 탐험가 초대 (+250 XP)</string>
     <string name="invite_explorer_desc">초대 코드를 공유하여 친구에게 7일 길드 패스를 선물하세요.</string>
     <string name="invite_action_btn">초대</string>
     <string name="dm_fact_check_chip">사실 확인 (+110 XP)</string>
     <string name="dm_riddle_duel_chip">수수께끼 대결 (+175 XP)</string>
-    <string name="dm_voice_log_chip">음성 기록 (+140 XP)</string>
-    <string name="dm_voice_field_placeholder">건축 세부 사항, 명판 또는 관찰 내용을 입력하세요...</string>
-    <string name="catalog_note_placeholder">현장 관찰 메모 입력...</string>
     <string name="splash_subtitle">SOLOPRONO • 현실 세계 오디오 RPG</string>
     <string name="splash_tap_to_enter">아무 곳이나 탭하여 바로 시작</string>
     <string name="session_quota_format">📊 세션 할당량: 캐시 절약 %1$d회 • 무료 Flash %2$d회 • 유료 이미지 %3$d회</string>
@@ -150,7 +69,6 @@
 • 오프라인 도시 설화 및 오디오 팩 사전 캐싱
 • 일일 연속 걷기 보호막 및 유물 제련소 부스트</string>
     <string name="live_audio_narration_format">실시간 오디오 내레이션 • %1$s</string>
-    <string name="anchored_at_format">현재 기준점: %1$s</string>
     <string name="local_sector">지역 구역</string>
     <string name="live_voice_transcriber_title">실시간 음성 현장 기록 전사기 (GEMINI AI)</string>
     <string name="spoken_field_obs_label">음성으로 기록한 현장 관찰</string>
@@ -183,7 +101,6 @@
     <string name="journal_local_sector">지역 탐험 구역</string>
     <string name="journal_date_completed_label">완료 날짜</string>
     <string name="journal_started_on_label">시작 날짜</string>
-    <string name="journal_distance_stops_format">%1$dm • %2$d/%3$d 경유지</string>
     <string name="journal_waypoints_format">경유지: %1$s</string>
     <string name="journal_narrate_btn">읽어주기</string>
     <string name="journal_mark_complete_btn">완료 표시</string>
@@ -191,21 +108,15 @@
     <string name="step_boost_btn">+250m 걸음 부스트 (+50 XP)</string>
     <string name="world_atmosphere_format">세계 분위기: %1$s</string>
     <string name="shift_weather_btn">날씨 변경 ↻</string>
-    <string name="stops_progress_format">%1$d / %2$d 경유지</string>
-    <string name="walk_stats_format">🚶 %1$dm • 약 %2$d분 • 🔥 %3$d kcal</string>
-    <string name="guild_pass_badge">1.5배 길드 패스</string>
     <string name="pinpointing_landmarks_desc">실제 공원, 역사 명판 및 카페 위치 파악 중 + Gemini DM 자문...</string>
     <string name="official_trails_header">공식 관광 및 문화유산 트레일 (1.5X XP)</string>
     <string name="daily_bounties_header">일일 길드 현상금 및 지역 파트너 혜택</string>
     <string name="tavern_vouchers_header">선술집 휴식 바우처 (지역 카페 및 박물관 혜택)</string>
     <string name="trail_duration_format">%1$d분</string>
     <string name="launch_trail_btn">시작 →</string>
-    <string name="tap_waypoint_hint">지도에서 아무 경유지 핀이나 탭하세요</string>
-    <string name="audio_lore_btn_format">%1$s 오디오 설화</string>
     <string name="real_landmark_intel">실제 명소 정보</string>
     <string name="gemini_vision_scanner">GEMINI VISION 유물 스캐너</string>
     <string name="vision_reward_badge">+175 XP &amp; 에픽 유물</string>
-    <string name="vision_scanner_desc">%1$s의 명판이나 외관에 카메라를 비추면 %2$s가 Gemini Vision으로 분석합니다.</string>
     <string name="vision_analyzing_desc">Gemini 멀티모달 Vision이 비문을 분석하고 유물을 주조 중입니다...</string>
     <string name="vision_camera_btn">카메라</string>
     <string name="vision_photo_btn">사진</string>
@@ -213,7 +124,6 @@
     <string name="vision_verified_format">VISION 인증 완료 • +%1$d XP</string>
     <string name="dismiss_btn">닫기</string>
     <string name="minted_relic_format">에픽 유물 획득: %1$s</string>
-    <string name="choose_landmark_action_format">이 명소에서 행동 선택 (+%1$d XP &amp; \'%2$s\')</string>
     <string name="google_maps_btn">Google 지도</string>
     <string name="ask_dm_lore_btn">DM에게 묻기</string>
     <string name="onboarding_step_of_4">4단계 중 %1$d단계</string>
@@ -254,10 +164,6 @@
     <string name="lifecycle_share_btn">앱 공유</string>
     <string name="lifecycle_update_btn">업데이트</string>
     <string name="lifecycle_tracked_events_format">추적된 앱 이벤트 (%1$d)</string>
-    <string name="codex_tab_artifacts_badges_format">유물 및 배지 (%1$d)</string>
-    <string name="codex_tab_satchel_forge_format">가방 및 대장간 (%1$d)</string>
-    <string name="codex_tab_quests_studio_format">퀘스트 및 스튜디오 (%1$d)</string>
-    <string name="codex_tab_party_rank">파티 및 지역 순위</string>
     <string name="codex_open_full_journal_btn">전체 퀘스트 일지 열기</string>
     <string name="codex_creator_studio_eyebrow">크리에이터 퀘스트 빌더 스튜디오</string>
     <string name="codex_creator_studio_title">지역 걷기 트레일 제작 및 게시 (+200 XP)</string>
@@ -275,15 +181,12 @@
     <string name="codex_select_party_role">파티 역할 선택</string>
     <string name="codex_role_perk_format">역할 특전: %1$s</string>
     <string name="codex_clue_specialty_format">단서 전문 분야: %1$s</string>
-    <string name="codex_member_distance_ready_format">%1$dm 거리 • 준비됨</string>
     <string name="codex_leaderboard_eyebrow">지역 순위표</string>
     <string name="codex_leaderboard_title_format">%1$s 주간 최고 탐험가</string>
     <string name="codex_leaderboard_stats_format">%1$s • %2$d 명소</string>
     <string name="codex_xp_score_format">%1$d XP</string>
-    <string name="codex_resonance_bonus_format">+%1$d 공명</string>
     <string name="codex_landmark_prefix_format">명소: %1$s</string>
     <string name="codex_quest_status_stops_format">%1$s • %2$d/%3$d 경유지</string>
-    <string name="codex_quest_xp_dist_format">+%1$d XP • %2$dm</string>
     <string name="vault_filter_all_format">전체 (%1$d)</string>
     <string name="vault_filter_artifacts_format">발견 유물 (%1$d)</string>
     <string name="vault_filter_badges_format">배지 (%1$d)</string>
@@ -336,7 +239,7 @@
     <string name="support_us_eyebrow">후원하기</string>
     <string name="support_indie_title">독립 개발자 후원</string>
     <string name="support_static_badge">정적 화면 • 팝업 없음</string>
-    <string name="support_adfree_desc">SideQuest는 100% 광고가 없으며 개인정보를 보호합니다. PayPal 또는 Ko-fi로 후원할 수 있습니다.</string>
+    <string name="support_adfree_desc" formatted="false">SideQuest는 100% 광고가 없으며 개인정보를 보호합니다. PayPal 또는 Ko-fi로 후원할 수 있습니다.</string>
     <string name="support_custom_amount_label">직접 입력 금액 (USD) — 선택 (적용: $%1$s USD)</string>
     <string name="support_copy_btn">복사</string>
     <string name="support_scan_qr_format">PayPal 또는 은행 앱으로 스캔 ($%1$s USD)</string>
@@ -360,22 +263,9 @@
     <string name="sign_out_adventurer_btn">모험가 계정에서 로그아웃</string>
     <string name="support_banner_desc">설정 → 개발 후원에서 PayPal / Ko-fi를 이용할 수 있습니다.</string>
     <string name="open_btn">열기</string>
-
-    <!-- Free-Tier Handling, Fallback Architecture & Quota Recovery Strings -->
     <string name="quota_soft_nudge_format">오늘의 기본 AI 허용량 중 %1$d%%를 사용했습니다(%2$d회 남음 • %3$s 후 초기화)</string>
-    <string name="quota_switch_to_eco_lite">Eco Lite 모드로 전환</string>
     <string name="quota_eco_lite_active_pill">⚡ Eco Lite 모드 활성(할당량 3~5배 절약)</string>
-    <string name="quota_recovery_title">스마트 할당량 복구</string>
-    <string name="quota_recovery_subtitle">셀프 복구 옵션으로 탐험을 계속 이어가세요</string>
-    <string name="quota_suggestion_grace_title">일일 유예 크레딧 받기(+3 무료 크레딧)</string>
     <string name="quota_suggestion_grace_desc">탐험 도중인가요? 하루 한 번 +3 무료 유예 크레딧을 받아 지금 진행 중인 작업을 마칠 수 있습니다.</string>
-    <string name="quota_suggestion_grace_btn">+3 무료 유예 크레딧 받기</string>
-    <string name="quota_suggestion_eco_title">Eco Lite AI로 재시도(빠름 &amp; 할당량 절약)</string>
-    <string name="quota_suggestion_eco_desc">Eco Lite AI로 요청을 실행합니다. 더 가볍고 빠른 모델 티어를 사용해 무료 한도를 길게 유지합니다.</string>
-    <string name="quota_suggestion_eco_btn">Eco Lite AI 활성화</string>
-    <string name="quota_suggestion_local_title">토큰 소모 없는 로컬 대안 사용</string>
-    <string name="quota_suggestion_local_desc">진행 상황을 잃지 마세요! 기기 내 결정론적 생성, 명예 서약 산책 인증, 로컬 캔버스 문장을 클라우드 크레딧 0으로 사용하세요.</string>
-    <string name="quota_suggestion_local_btn">할당량 0 대안 사용</string>
     <string name="quota_suggestion_wait_format">무료 할당량은 %1$s 후(자정)에 자동으로 초기화됩니다.</string>
     <string name="quota_value_receipt_eyebrow">오늘의 AI 가치 영수증</string>
     <string name="quota_value_receipt_title">탐험가 가치 요약</string>
@@ -386,22 +276,16 @@
     <string name="quota_pro_desc">일일 한도 10배 증가, 우선 기본 모델, 무제한 클라우드 일지 기록.</string>
     <string name="quota_byok_title">사용자 지정 Gemini API 키(BYOK)</string>
     <string name="quota_byok_desc">개발자 또는 파워 유저이신가요? AI Studio Secrets에 직접 키를 설정해 바로 연결하세요.</string>
-
-    <!-- Authentication & Account -->
     <string name="auth_error_missing_config">Google 로그인 설정이 누락되었습니다.</string>
     <string name="auth_error_client_id_unconfigured">Google 로그인 클라이언트 ID가 아직 설정되지 않았습니다.</string>
     <string name="auth_error_unexpected_credential">예기치 않은 자격 증명 유형을 받았습니다.</string>
     <string name="auth_error_signin_failed">Google 로그인에 실패했습니다.</string>
     <string name="auth_hero_banner_cd">SideQuest RPG 지도 히어로 배너</string>
     <string name="guest_explorer_name">게스트 탐험가</string>
-
-    <!-- Splash Screen -->
     <string name="splash_stage_1">GPS 나침반과 현실 세계의 지맥을 동조하는 중...</string>
     <string name="splash_stage_2">OpenStreetMap 공원, 명판, 카페 동기화 중...</string>
     <string name="splash_stage_3">Gemini 오디오 던전 마스터 깨우는 중...</string>
     <string name="splash_compass_cd">SideQuest 나침반 문장</string>
-
-    <!-- Main Chrome & Navigation -->
     <string name="header_level_rank_xp_format">LVL %1$d %2$s • %3$d XP</string>
     <string name="header_level_xp_format">LVL %1$d • %2$d XP</string>
     <string name="narrator_tagline_format">%1$s: %2$s</string>
@@ -416,8 +300,6 @@
     <string name="invite_share_body">SideQuest에 함께하세요 — 매일의 산책이 실시간 AI 오디오 RPG가 됩니다! 길드 코드: SIDEQUEST-VIP</string>
     <string name="invite_share_chooser">탐험가 초대</string>
     <string name="cd_share_invite">초대 공유</string>
-
-    <!-- Quota Recovery & Value Receipt -->
     <string name="quota_left_format">%1$d 남음</string>
     <string name="quota_eco_nudge_subtitle">Eco Lite 모드를 켜면 남은 할당량을 3~5배 더 오래 쓸 수 있습니다.</string>
     <string name="quota_eco_lite_short">Eco Lite</string>
@@ -453,7 +335,6 @@
     <string name="quota_stat_relics_label">제작된 유물 &amp; 엽서</string>
     <string name="quota_stat_relics_val">%1$d개</string>
     <string name="quota_stat_walk_label">실제 탐험 보행</string>
-    <string name="quota_stat_walk_val">%1$dm(%2$d개 퀘스트)</string>
     <string name="quota_upgrade_paths_header">유연한 업그레이드 경로(산책 스타일에 맞춰 선택):</string>
     <string name="quota_sync_title">Google 계정 동기화 &amp; 백업</string>
     <string name="quota_sync_desc">Google 계정으로 무료 로그인해 기기 간 클라우드 동기화, 영구 일지 백업, 기본 일일 스타터 할당량을 해제하세요.</string>
@@ -462,8 +343,6 @@
     <string name="quota_badge_best_value">최고 가성비</string>
     <string name="quota_badge_byok">직접 연결</string>
     <string name="quota_close_receipt_btn">영수증 닫기</string>
-
-    <!-- Dungeon Master Chat -->
     <string name="dm_speech_prompt_field">Gemini 받아쓰기를 위해 탐험 현장 관찰 내용을 말하세요...</string>
     <string name="dm_speech_prompt_chat_format">%1$s에게 말하기...</string>
     <string name="dm_this_landmark">이 랜드마크</string>
@@ -481,7 +360,6 @@
     <string name="dm_quota_checks_format">%1$d/%2$d회 • %3$s 후 초기화</string>
     <string name="dm_verifying">검증 중...</string>
     <string name="dm_crafting">제작 중...</string>
-    <string name="dm_cd_close_voice_log">음성 기록 닫기</string>
     <string name="dm_polishing">다듬는 중...</string>
     <string name="dm_mint_chronicle_btn">연대기 각인(+140 XP)</string>
     <string name="dm_cd_speak">던전 마스터에게 말하기</string>
@@ -493,27 +371,17 @@
     <string name="dm_grounding_vision_format">멀티모달 Gemini Vision • %1$s</string>
     <string name="dm_grounding_at_format">%1$s 기준 그라운딩</string>
     <string name="riddle_correct_prefix">정답</string>
-
-    <!-- Donation & Settings Support -->
     <string name="tier_1_label">티어 1</string>
     <string name="tier_1_title">개척자의 에스프레소</string>
-    <string name="tier_1_perks">후원자 배지 + 보너스 200 XP</string>
     <string name="tier_2_label">티어 2</string>
     <string name="tier_2_title">여관의 비약 식량</string>
-    <string name="tier_2_perks">후원자 배지 + 군주 문장 + 보너스 500 XP</string>
     <string name="tier_3_label">티어 3</string>
     <string name="tier_3_title">지도제작자의 랜턴</string>
-    <string name="tier_3_perks">후원자 배지 + 길드 패스 부스트 + 보너스 1,000 XP</string>
     <string name="tier_4_label">티어 4</string>
     <string name="tier_4_title">위대한 길드 후원자</string>
-    <string name="tier_4_perks">후원자 배지 + 창립 후원자 유물 + 보너스 2,500 XP</string>
-    <string name="donation_preset_1_label">$3 USD</string>
     <string name="donation_preset_1_subtitle">모닝 에스프레소</string>
-    <string name="donation_preset_2_label">$5 USD</string>
     <string name="donation_preset_2_subtitle">탐험 식량</string>
-    <string name="donation_preset_3_label">$10 USD</string>
     <string name="donation_preset_3_subtitle">랜턴 오일</string>
-    <string name="donation_preset_4_label">$25 USD</string>
     <string name="donation_preset_4_subtitle">길드 후원자</string>
     <string name="cd_back_to_settings">설정으로 돌아가기</string>
     <string name="support_paypal_usd_format">PayPal($%1$s USD)</string>
@@ -548,8 +416,6 @@
     <string name="support_card_eyebrow">개발 후원하기</string>
     <string name="support_opening_link_format">%1$s(%2$s) 여는 중 — 링크도 클립보드에 복사되었습니다!</string>
     <string name="support_copied_link_format">%1$s 링크가 클립보드에 복사됨: %2$s</string>
-
-    <!-- Onboarding & Lifecycle Prompts -->
     <string name="onboarding_prev_step_cd">이전 단계</string>
     <string name="onboarding_radar_image_cd">SideQuest 현실 세계 레이더</string>
     <string name="onboarding_step1_b1_title">실시간 OpenStreetMap &amp; GPS 탐험</string>
@@ -578,8 +444,6 @@
     <string name="lifecycle_view_log">이벤트 로그 보기</string>
     <string name="share_app_invite_text_format">🧭 SideQuest(%1$s)에서 함께 걸어요 — 현실 세계 오디오 RPG! 동네 공원, 명판, 카페를 돌며 산책 퀘스트 %2$d개를 완료했습니다. %3$s</string>
     <string name="share_app_chooser">SideQuest 공유</string>
-
-    <!-- Quest Journal -->
     <string name="journal_chronicle_narration_format">%1$s에서 완료. %2$s</string>
     <string name="journal_default_location">샌프란시스코 — 엠바카데로</string>
     <string name="journal_default_quest_name">페리 아치의 그림자</string>
@@ -587,7 +451,6 @@
     <string name="journal_cd_back">퀘스트 일지</string>
     <string name="journal_cd_search">퀘스트 일지 검색</string>
     <string name="journal_cd_clear_search">검색 지우기</string>
-    <string name="journal_share_body_format">📜 SideQuest 일지 — 완료된 퀘스트\n⚔️ 퀘스트: %1$s\n📍 위치: %2$s\n🗓️ 완료일: %3$s\n✨ 보상: +%4$d XP • %5$dm 도보(%6$d/%7$d 경유지)\n🧭 웨이포인트: %8$s\n📜 %9$s</string>
     <string name="journal_share_chooser">퀘스트 일지 항목 공유</string>
     <string name="journal_in_progress_format">진행 중(%1$d/%2$d)</string>
     <string name="journal_xp_badge_format">+%1$d XP</string>
@@ -599,37 +462,23 @@
     <string name="journal_cd_delete">퀘스트 일지 항목 삭제</string>
     <string name="journal_synced_just_now">동기화됨 • 방금 전</string>
     <string name="journal_completed_recently">최근 완료됨</string>
-
-    <!-- Quest Map -->
-    <string name="map_pocket_distance_format">%1$s: %2$dm</string>
     <string name="map_cd_pocket_dm">핸즈프리 포켓 던전 마스터 전환</string>
     <string name="map_cd_auto_narration">자동 내레이션 전환</string>
-    <string name="map_walk_progress_format">%1$dm / %2$dm</string>
     <string name="map_cadence_reached">보행 목표 달성!(+100 XP)</string>
-    <string name="map_cadence_remaining_format">오늘 %1$dm 남음</string>
-    <string name="map_atmosphere_bonus_format">%1$s(%2$s)</string>
     <string name="map_cd_search_location">위치 검색</string>
-    <string name="map_cd_generate_quest">퀘스트 생성</string>
     <string name="map_cd_scan_gps">실시간 GPS 스캔</string>
     <string name="map_cd_offline_pack">오프라인 탐험 팩</string>
     <string name="map_share_walk_format">🗺️ SideQuest 산책 RPG: %1$s\n🎭 아키타입: %2$s(%3$s)\n📍 현재 랜드마크: %4$s(%5$s)\n🏆 진행도: %8$s에서 현실 경유지 %6$d/%7$d개 완료!</string>
     <string name="map_share_walk_chooser">SideQuest 산책 공유</string>
     <string name="map_voucher_code_label">SideQuest 바우처 코드</string>
     <string name="map_cd_copy_code">코드 복사</string>
-    <string name="map_copied_badge">복사됨</string>
     <string name="map_perk_claimed_format">혜택 수령 완료(%1$s)</string>
     <string name="map_claim_perk_btn">파트너 혜택 받기(+100 XP)</string>
     <string name="map_bounty_claimed">현상금 수령됨</string>
-    <string name="map_hud_gps_walk_format">GPS %1$.4f, %2$.4f • 도보 %3$dm</string>
     <string name="map_cd_cycle_zoom">지도 확대/축소 전환</string>
-    <string name="map_zoom_format">%1$.1fx</string>
-    <string name="map_waypoint_cleared_format">웨이포인트 %1$d/%2$d 완료</string>
-    <string name="map_waypoint_stop_format">경유지 %1$d/%2$d • %3$s</string>
     <string name="map_cd_share_passport">퀘스트 여권 공유</string>
     <string name="map_cd_stop_voice">음성 내레이션 중지</string>
     <string name="map_cd_play_voice">음성 내레이션 재생</string>
-
-    <!-- Codex & Inventory -->
     <string name="codex_rank_title_format">%1$s • %2$s</string>
     <string name="codex_adventurer_fallback">모험가</string>
     <string name="codex_level_format">LVL %1$d</string>
@@ -645,10 +494,6 @@
     <string name="codex_activate_short">활성화</string>
     <string name="codex_satchel_empty_title">가방이 비어 있습니다</string>
     <string name="codex_satchel_empty_desc">세계 지도에서 실제 공원, 역사 명판, 카페를 방문해 액션을 수행하고 RPG 유물을 획득하세요!</string>
-    <string name="codex_quests_empty_title">아직 기록된 퀘스트가 없습니다</string>
-    <string name="codex_quests_empty_desc">세계 지도에서 산책 퀘스트를 시작하거나 위에서 코스를 게시해 현실 모험을 Cloud Firestore에 기록하세요.</string>
-    <string name="codex_share_chronicle_format">📜 SideQuest 일지: %1$s\n📍 %2$s\n🗓️ 완료일: %3$s\n✨ %4$d/%5$d 경유지(%6$dm) • +%7$d XP</string>
-    <string name="codex_share_chronicle_chooser">퀘스트 연대기 공유</string>
     <string name="codex_creator_default_title">구시가지의 등불</string>
     <string name="codex_creator_default_landmark">1898년 주조소 아치 명판</string>
     <string name="codex_creator_default_riddle">보도에 박힌 철제 나침반 장미를 찾아 새겨진 좌우명을 소리 내어 읽으세요.</string>
@@ -661,8 +506,6 @@
     <string name="codex_item_equipped">장착됨</string>
     <string name="codex_item_equip_relic">유물 장착</string>
     <string name="codex_member_role_format">%1$s • %2$s</string>
-
-    <!-- Artifact & Badge Vault & Art Studio -->
     <string name="vault_rarity_all">모든 희귀도</string>
     <string name="vault_rarity_legendary">전설</string>
     <string name="vault_rarity_epic">에픽</string>
@@ -672,8 +515,6 @@
     <string name="vault_empty_artifacts_desc">세계 지도에서 현실 웨이포인트를 완료하거나, Gemini Vision으로 명판을 스캔하거나, 위의 \'현장 발견 기록\'을 눌러 Firestore에 저장하세요.</string>
     <string name="vault_empty_badges_title">일치하는 길드 배지가 없습니다</string>
     <string name="vault_empty_badges_desc">산책 퀘스트를 완료하거나 Gemini Vision으로 랜드마크를 스캔하거나 협동 파티 수수께끼를 풀어 길드 배지를 획득하세요.</string>
-    <string name="vault_share_artifact_format">🧭 SIDEQUEST 아티팩트 연대기\n✨ %1$s [%2$s]\n📍 기원: %3$s(%4$s)\n🌐 좌표: %5$s\n⚡ 공명: +%6$d • 방식: %7$s\n📜 명문: \"%8$s\"\n🖋️ 탐험가 메모: %9$s</string>
-    <string name="vault_share_artifact_chooser">삽화 기행문 카드 공유</string>
     <string name="vault_share_badge_format">🏅 SideQuest 길드 문장 잠금 해제: %1$s [%2$s]\n📍 획득 장소: %3$s\n📜 공적: %4$s</string>
     <string name="vault_share_badge_chooser">길드 배지 공유</string>
     <string name="vault_stat_artifacts">아티팩트</string>
@@ -703,8 +544,6 @@
     <string name="studio_remix_btn">이미지 리믹스(+125 XP)</string>
     <string name="studio_locked_remix_btn">잠김($0 Eco 모드)</string>
     <string name="studio_cd_generated_art">생성된 AI 유물 아트워크</string>
-
-    <!-- ViewModel Banners, Statuses & Error Messages -->
     <string name="vm_err_load_profile">모험가 프로필을 불러오지 못했습니다</string>
     <string name="vm_err_load_quest_log">퀘스트 로그를 불러오지 못했습니다</string>
     <string name="vm_err_load_journal">퀘스트 일지를 불러오지 못했습니다</string>
@@ -742,7 +581,6 @@
     <string name="vm_vision_err_generic">비전 스캐너에 오류가 발생했습니다.</string>
     <string name="vm_voucher_activated_format">바우처 활성화! %2$s에서 코드 %1$s을(를) 보여주세요(+100 XP)</string>
     <string name="vm_forge_need_2">유물 연금 대장간을 사용하려면 웨이포인트나 스캔에서 유물을 2개 이상 수집하세요!</string>
-    <string name="vm_forge_success_format">전설 \'%1$s\' 제작 완료!(공명 +%2$d &amp; +225 XP)</string>
     <string name="vm_forge_failed">유물 제작에 실패했습니다.</string>
     <string name="vm_artifact_removed">보관함에서 아티팩트가 제거되었습니다.</string>
     <string name="vm_artifact_catalog_failed">아티팩트 기록에 실패했습니다.</string>
@@ -813,63 +651,54 @@
     <string name="vm_you_explorer">나(탐험가)</string>
     <string name="vm_you_suffix_format">%1$s(나)</string>
     <string name="vm_guild_pass_sovereign">길드 패스 군주</string>
-    <string name="vm_active_explorer">활성 탐험가</string>
     <string name="vm_sender_you_format">나(%1$s)</string>
-
-    <!-- Model Enum Display Labels -->
     <string name="style_cyberpunk_tagline">암호화된 기념비와 신스 카페를 누비는 네온빛 정찰</string>
     <string name="style_victorian_tagline">잊힌 명판과 식물의 경이를 발굴하는 가스등 시대의 고서학자</string>
     <string name="style_arcane_tagline">신성한 숲과 룬, 연금술 선술집을 지도에 새기는 비전의 지맥 탐구자</string>
     <string name="style_noir_tagline">블랙 커피를 곁들이며 도시의 비밀을 꿰맞추는 빗속의 사립탐정</string>
-
     <string name="rank_initiate_title">길드 수습생</string>
     <string name="rank_initiate_badge">티어 I</string>
     <string name="rank_initiate_perk">기본 1.0배 XP • 표준 오디오 전승</string>
     <string name="rank_pathfinder_title">도시의 길잡이</string>
     <string name="rank_pathfinder_badge">티어 II</string>
-    <string name="rank_pathfinder_perk">+10% 보너스 XP • 심층 역사 각주</string>
+    <string name="rank_pathfinder_perk" formatted="false">+10% 보너스 XP • 심층 역사 각주</string>
     <string name="rank_lorekeeper_title">마스터 전승지기</string>
     <string name="rank_lorekeeper_badge">티어 III</string>
-    <string name="rank_lorekeeper_perk">+20% 보너스 XP • 희귀 유물 드롭 부스트</string>
+    <string name="rank_lorekeeper_perk" formatted="false">+20% 보너스 XP • 희귀 유물 드롭 부스트</string>
     <string name="rank_cartographer_title">위대한 지도제작자</string>
     <string name="rank_cartographer_badge">티어 IV</string>
-    <string name="rank_cartographer_perk">+35% 보너스 XP • 지역 카페 우선 혜택</string>
+    <string name="rank_cartographer_perk" formatted="false">+35% 보너스 XP • 지역 카페 우선 혜택</string>
     <string name="rank_vanguard_title">신화의 선봉대</string>
     <string name="rank_vanguard_badge">티어 V</string>
-    <string name="rank_vanguard_perk">+50% 보너스 XP • 전설적인 길드 오라</string>
-
+    <string name="rank_vanguard_perk" formatted="false">+50% 보너스 XP • 전설적인 길드 오라</string>
     <string name="cat_plaque_rubbing">명판 탁본</string>
     <string name="cat_relic_shard">유물 조각</string>
     <string name="cat_botanical_specimen">식물 표본</string>
     <string name="cat_brew_seal">로스터리 인장</string>
     <string name="cat_vision_scan">광학 비전 진품</string>
     <string name="cat_creator_token">개척자 문장</string>
-
     <string name="atmos_golden_hour_title">골든아워 지맥 쇄도</string>
-    <string name="atmos_golden_hour_bonus">기념비에서 XP &amp; 공명 +25% 보너스</string>
+    <string name="atmos_golden_hour_bonus" formatted="false">기념비에서 XP &amp; 공명 +25% 보너스</string>
     <string name="atmos_noir_rain_title">야상곡의 안개와 비</string>
-    <string name="atmos_noir_rain_bonus">명판에서 XP &amp; 공명 +25% 보너스</string>
+    <string name="atmos_noir_rain_bonus" formatted="false">명판에서 XP &amp; 공명 +25% 보너스</string>
     <string name="atmos_solar_canopy_title">햇살 가득한 숲속 개화</string>
-    <string name="atmos_solar_canopy_bonus">공원에서 XP &amp; 공명 +25% 보너스</string>
+    <string name="atmos_solar_canopy_bonus" formatted="false">공원에서 XP &amp; 공명 +25% 보너스</string>
     <string name="atmos_roaster_hour_title">아침 로스터 연금술</string>
-    <string name="atmos_roaster_hour_bonus">커피하우스에서 XP &amp; 공명 +25% 보너스</string>
-
+    <string name="atmos_roaster_hour_bonus" formatted="false">커피하우스에서 XP &amp; 공명 +25% 보너스</string>
     <string name="role_scout_title">정찰 스카우트</string>
-    <string name="role_scout_perk">레이더 범위 &amp; 근접 알림 +20%</string>
+    <string name="role_scout_perk" formatted="false">레이더 범위 &amp; 근접 알림 +20%</string>
     <string name="role_scout_clue">건축 상징과 나침반 방위각 감지</string>
     <string name="role_lorekeeper_title">마스터 전승지기</string>
-    <string name="role_lorekeeper_perk">명판 &amp; 기념비 보너스 XP +25%</string>
+    <string name="role_lorekeeper_perk" formatted="false">명판 &amp; 기념비 보너스 XP +25%</string>
     <string name="role_lorekeeper_clue">역사적 연대와 황동 비문 해독</string>
     <string name="role_quartermaster_title">연금술 병참장교</string>
     <string name="role_quartermaster_perk">여관 바우처 혜택 2배 &amp; 유물 공명</string>
     <string name="role_quartermaster_clue">지역 로스터리, 비약, 숨겨진 보급품 탐색</string>
-
     <string name="landmark_cat_park">안식처 공원</string>
     <string name="landmark_cat_plaque">역사 명판</string>
     <string name="landmark_cat_coffee">비약 / 커피하우스</string>
     <string name="landmark_cat_monument">랜드마크 기념비</string>
     <string name="landmark_cat_museum">전승 아카이브</string>
-
     <string name="event_app_launch">앱 세션 시작됨</string>
     <string name="event_onboarding_completed">온보딩 투어 완료</string>
     <string name="event_quest_generated">AI 산책 퀘스트 생성됨</string>
@@ -882,15 +711,12 @@
     <string name="event_prompt_shown">스마트 제안 표시됨</string>
     <string name="event_prompt_accepted">스마트 제안 수락됨</string>
     <string name="event_prompt_dismissed">스마트 제안 닫힘(대기 시간 적용)</string>
-
-    <!-- Map-First HUD, Live GPS & Compass, Expedition Hub & Branching Story -->
     <string name="hud_gps_live_active">실시간 GPS 근접 추적 및 나침반 방위가 활성화되었습니다.</string>
     <string name="hud_indoor_fallback_active">실내 대체 모드 활성 — 한 걸음 다가서기를 눌러 경유지로 이동하세요.</string>
     <string name="hud_signal_live_gps">실시간 GPS</string>
     <string name="hud_signal_indoor">실내</string>
     <string name="hud_signal_remote">원격</string>
     <string name="hud_arrived_badge">도착</string>
-    <string name="hud_distance_bearing_format">%1$dm • %2$s</string>
     <string name="hud_step_closer_btn">한 걸음 다가서기</string>
     <string name="hud_expedition_hub_btn">허브</string>
     <string name="hud_cd_expedition_hub">탐험 허브 열기</string>
@@ -920,8 +746,6 @@
     <string name="story_arc_decisions_header">탐험 결정 기록</string>
     <string name="story_branching_choices_title">분기 스토리 선택지</string>
     <string name="story_branching_choices_subtitle">모든 선택이 경로를 형성하고 이후 거점에 지속 보너스를 부여합니다.</string>
-
-    <!-- Voice Companion, Gear Loadout & Journal Analytics -->
     <string name="dm_speak_btn">말하기</string>
     <string name="dm_tools_btn">도구</string>
     <string name="dm_tool_drawer_title">던전 마스터 도구</string>
@@ -950,8 +774,6 @@
     <string name="journal_story_paths_header">분기 스토리 결말</string>
     <string name="journal_recent_walks_chart_label">최근 도보 거리</string>
     <string name="journal_analytics_empty_hint">첫 탐험을 완료하면 도보 거리와 스토리 결말이 차트로 표시됩니다.</string>
-
-    <!-- Photo Proof, Walking Streak & RPG Trophy Cards -->
     <string name="photo_proof_sheet_title">랜드마크 사진 인증</string>
     <string name="photo_proof_sheet_subtitle">실제 사진을 촬영하거나 선택해 보너스 XP와 사진 트로피 카드를 받아보세요.</string>
     <string name="photo_proof_camera_title">카메라로 바로 촬영</string>
@@ -1034,7 +856,6 @@
     <string name="pocket_walk_status_speaking">지점 안내 중…</string>
     <string name="pocket_walk_status_ready">음성 안내 활성</string>
     <string name="pocket_walk_cd_exit">포켓 모드 종료</string>
-    <string name="pocket_walk_stop_progress_format">지점 %1$d / %2$d</string>
     <string name="pocket_walk_listen_btn">안내 듣기</string>
     <string name="pocket_walk_stop_audio">오디오 중지</string>
     <string name="pocket_walk_step_closer">가까이</string>
@@ -1058,8 +879,6 @@
     <string name="weekly_goal_claimed">수령됨</string>
     <string name="weekly_goal_claim_format">+%1$d XP 받기</string>
     <string name="weekly_goal_claimed_banner_format">주간 목표 보상! +%1$d XP</string>
-
-    <!-- Cycle 7: Settings Accordion, Vault Progress & Distance Unit Parity -->
     <string name="settings_section_walking_title">걷기 및 오디오</string>
     <string name="settings_section_walking_subtitle">%1$s • 음성 %2$s</string>
     <string name="settings_section_ai_title">AI 및 데이터</string>
@@ -1074,8 +893,6 @@
     <string name="quota_stat_walk_text_val">%1$s (%2$d개 퀘스트)</string>
     <string name="map_cadence_remaining_text_format">오늘 %1$s 남음</string>
     <string name="journal_share_body_text_format">📜 SideQuest 일지 — 완료된 퀘스트\n⚔️ 퀘스트: %1$s\n📍 위치: %2$s\n🗓️ 완료일: %3$s\n✨ 보상: +%4$d XP • %5$s 도보(%6$d/%7$d 경유지)\n🧭 웨이포인트: %8$s\n📜 %9$s</string>
-
-    <!-- Cycle 8: Co-Op Party Live Radar, Shared Waypoints & Audio Cues -->
     <string name="radar_hud_party_title">파티 레이더 • %1$d명 온라인 • 핑 %2$d개</string>
     <string name="radar_ping_btn">핑</string>
     <string name="radar_cd_toggle_panel">파티 레이더 펼치기 또는 접기</string>
@@ -1084,8 +901,6 @@
     <string name="radar_ping_broadcast_banner">협동 파티 웨이포인트 핑 전송 완료! +50 공유 XP</string>
     <string name="map_arrival_chime_title">웨이포인트 도착</string>
     <string name="map_arrival_chime_announcement">%1$s에 도착했습니다. 도전 과제가 준비되었습니다.</string>
-
-    <!-- Cycle 9: Interactive DM Skill Checks & Collapsible Clean Map HUD -->
     <string name="skill_check_quick_chip">기술 판정</string>
     <string name="skill_check_dm_intro_format">%1$s에서 현장 도전이 발생했습니다. 장착 장비와 페르소나 보너스로 d20 주사위를 굴려보세요.</string>
     <string name="skill_check_dc_format">난이도 %1$d</string>
@@ -1110,7 +925,6 @@
     <string name="map_hud_hide_cd">지도 HUD 숨기기</string>
     <string name="map_hud_show_btn">HUD 표시</string>
     <string name="map_hud_show_cd">지도 HUD 표시</string>
-    <!-- Cycle 10: Journal Tabs, Monthly Recap Trophy Card, Saved Walks & DM Attribute Picker -->
     <string name="trophy_share_monthly_caption_format">나의 %1$s SideQuest 월간 리캡: %3$d개 퀘스트에서 %2$s 완주 (+%4$d XP)! #SideQuestRPG</string>
     <string name="journal_tab_chronicles">연대기</string>
     <string name="journal_tab_goals_stats">목표·통계</string>
@@ -1131,7 +945,6 @@
     <string name="dm_skill_picker_toggle_cd">스킬 체크 능력치 선택</string>
     <string name="dm_skill_picker_prompt">판정할 능력치를 선택하세요 (장비 및 페르소나 보너스 포함):</string>
     <string name="dm_skill_picker_auto">자동</string>
-    <!-- Cycle 11: Hero RPG Stats Radar, Relic Upgrade Forge, Map Stat Pill & Explorer Rank-Up Banner -->
     <string name="hero_stats_kicker">영웅 RPG 능력치 시트</string>
     <string name="hero_stats_power_format">전투력 %1$d</string>
     <string name="hero_stats_xp_bonus_format">+%1$d%% XP</string>
@@ -1154,7 +967,7 @@
     <string name="daily_bounties_progress_format">오늘 미니 퀘스트 %1$d / %2$d 완료</string>
     <string name="daily_bounties_resets_format">%1$d시간 %2$d분 남음</string>
     <string name="daily_bounties_streak_bonus_format">연속 보너스 +%1$d%% 적용 중 (%2$d일)</string>
-    <string name="daily_bounties_streak_tip">2일 이상 연속 걷기로 XP 보너스 최대 +50%</string>
+    <string name="daily_bounties_streak_tip" formatted="false">2일 이상 연속 걷기로 XP 보너스 최대 +50%</string>
     <string name="daily_bounties_all_clear_title">일일 올클리어 상자</string>
     <string name="daily_bounties_all_clear_desc_format">3개 모두 완료 시 +%1$d XP</string>
     <string name="daily_bounty_walk_title_format">오늘 %1$s 걷기</string>
@@ -1245,4 +1058,45 @@
     <string name="badge_cat_supporter">후원자</string>
     <string name="badge_cat_forge">대장간</string>
     <string name="journal_default_explorer">SideQuest 탐험가</string>
+    <string name="codex_party_empty_hint">아직 파티원이 없습니다. 파티 코드를 공유해 함께하세요.</string>
+    <string name="default_adventurer_name">모험가</string>
+    <string name="guild_bounty_cafe_desc">카페 웨이포인트를 방문해 보너스 XP를 받으세요.</string>
+    <string name="guild_bounty_cafe_perk">+150 XP</string>
+    <string name="guild_bounty_cafe_tag">카페 현상금</string>
+    <string name="guild_bounty_cafe_title">로컬 로스터 연금술</string>
+    <string name="guild_bounty_park_desc">공원을 탐험하며 야외 걸음을 기록하세요.</string>
+    <string name="guild_bounty_park_perk">+125 XP</string>
+    <string name="guild_bounty_park_tag">웰니스 산책</string>
+    <string name="guild_bounty_park_title">숲길 탐사</string>
+    <string name="guild_bounty_plaque_desc">산책 중 역사 명판이나 기념비를 해독하세요.</string>
+    <string name="guild_bounty_plaque_perk">+175 XP</string>
+    <string name="guild_bounty_plaque_tag">유산 현상금</string>
+    <string name="guild_bounty_plaque_title">황동과 돌의 메아리</string>
+    <string name="radar_party_empty_hint">주변에 파티원이 없습니다. Ping을 눌러 표시하세요.</string>
+    <string name="radar_ping_default_note">파티 레이더에서 공유된 웨이포인트 핑입니다.</string>
+    <string name="tavern_vouchers_empty_hint">아직 잠금 해제된 파트너 혜택이 없습니다.</string>
+    <string name="trophy_card_expedition_badge">원정</string>
+    <string name="trophy_card_explored_trail">탐험한 경로</string>
+    <string name="trophy_card_fallback_title">SideQuest 원정</string>
+    <string name="trophy_card_footer">현실 기반 오디오 RPG • 인증 수집품</string>
+    <string name="trophy_card_header">SIDEQUEST 연대기</string>
+    <string name="trophy_card_highlights_header">원정 하이라이트</string>
+    <string name="trophy_card_monthly_badge">월간 요약</string>
+    <string name="trophy_card_monthly_header">산책 연대기 요약</string>
+    <string name="trophy_card_path_badge_format">%1$s 길</string>
+    <string name="trophy_card_stat_dist_walked">이동 거리</string>
+    <string name="trophy_card_stat_distance">거리</string>
+    <string name="trophy_card_stat_quests">완료한 퀘스트</string>
+    <string name="trophy_card_stat_stops_regions">지점 • 지역</string>
+    <string name="trophy_card_stat_total_xp">총 획득 XP</string>
+    <string name="trophy_card_stat_waypoints">웨이포인트</string>
+    <string name="trophy_card_stat_xp">획득 XP</string>
+    <string name="trophy_card_streak_badge_format">%1$d일 연속</string>
+    <string name="trophy_card_top_sector_format">대표 구역: %1$s%2$s</string>
+    <string name="vm_partner_seal_format">%1$s 파트너 인장</string>
+    <string name="vm_pocket_approach_speech_format">접근 알림: %3$s까지 %2$s 방향 %1$d미터.</string>
+    <string name="vm_pocket_arrival_speech_format">%1$s 도착. %2$s 도전: %3$s</string>
+    <string name="vm_sponsored_fact_format">로컬 파트너 매장. 혜택: %1$s.</string>
+    <string name="vm_sponsored_name_format">%1$s (파트너)</string>
+    <string name="vm_voucher_terms_sponsored">활성 레이더에 추가되었습니다.</string>
 </resources>

@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">SideQuest</string>
-    <string name="app_tagline">वास्तविक दुनिया ऑडियो आरपीजी और इंटरैक्टिव वॉक गाइड</string>
     <string name="sign_in_with_google">Google से साइन इन करें</string>
     <string name="sign_in_as_guest">अतिथि खोजकर्ता के रूप में जारी रखें</string>
     <string name="auth_subtitle">अपनी दैनिक सैर को एआई-संचालित ऑडियो आरपीजी में बदलें, जो असली पार्कों, स्मारकों और कैफे से जुड़ा है।</string>
@@ -13,7 +12,6 @@
     <string name="auth_feature_2_desc">कहानियां सुनाता है और आपकी पसंद के अनुसार वास्तविक समय में उत्तर देता है।</string>
     <string name="auth_feature_3_title">Cloud Firestore सूची और पदक</string>
     <string name="auth_feature_3_desc">आरपीजी अवशेष एकत्र करें, पदक अनलॉक करें और पूरी की गई सैर दर्ज करें।</string>
-    <string name="sign_out">साइन आउट</string>
     <string name="tab_map_quest">विश्व मानचित्र</string>
     <string name="tab_dungeon_master">डंगियन मास्टर</string>
     <string name="tab_codex_loot">गिल्ड संग्रह</string>
@@ -21,90 +19,17 @@
     <string name="tab_settings">सेटिंग्स</string>
     <string name="action_close">बंद करें</string>
     <string name="action_dismiss">हटाएं</string>
-    <string name="action_back">पीछे</string>
     <string name="action_next">अगला कदम</string>
     <string name="action_finish">समाप्त और अन्वेषण शुरू करें</string>
-    <string name="action_cancel">रद्द करें</string>
-    <string name="action_confirm">पुष्टि करें</string>
-    <string name="action_save">सहेजें</string>
-    <string name="action_delete">हटाएं</string>
-    <string name="action_copy">कॉपी करें</string>
-    <string name="action_share">साझा करें</string>
-    <string name="action_search">खोजें</string>
-    <string name="action_scan">स्कैन करें</string>
-    <string name="action_clear">साफ़ करें</string>
-    <string name="action_filter">फ़िल्टर</string>
-    <string name="action_retry">पुनः प्रयास करें</string>
-    <string name="action_skip">टूर छोड़ें</string>
-    <string name="scan_gps_button">जीपीएस स्कैन करें</string>
-    <string name="generate_ai_quest">नया एआई अभियान</string>
-    <string name="open_google_maps">Google Maps में मार्ग चलें</string>
-    <string name="search_place_hint">शहर या स्मारक खोजें (जैसे क्योटो, लाल किला)...</string>
-    <string name="select_preset_region">क्षेत्र चुनें</string>
-    <string name="pocket_walk_mode_on">हैंड्स-फ्री पॉकेट डीएम सक्रिय</string>
-    <string name="pocket_walk_mode_off">पॉकेट डीएम रुका हुआ</string>
-    <string name="pocket_walk_start">पॉकेट डीएम शुरू करें</string>
-    <string name="pocket_walk_stop">पॉकेट डीएम रोकें</string>
-    <string name="daily_walk_goal">दैनिक पैदल चलने का लक्ष्य</string>
-    <string name="daily_step_boost">+250 मीटर सैर दर्ज करें</string>
     <string name="style_cyberpunk_title">साइबरपंक स्काउट</string>
     <string name="style_victorian_title">विक्टोरियन इतिहासकार</string>
     <string name="style_arcane_title">रहस्यमयी मानचित्रकार</string>
     <string name="style_noir_title">नोयर जासूस</string>
-    <string name="dm_chat_title">डंगियन मास्टर ऑडियो संचार</string>
-    <string name="dm_input_placeholder">पास के स्मारकों के बारे में पूछें या अपनी चाल बताएं...</string>
-    <string name="dm_voice_log_button">बोलकर नोट लिखें</string>
-    <string name="dm_send_message">चाल भेजें</string>
-    <string name="dm_riddle_duel">पहेली मुकाबला</string>
-    <string name="dm_fact_check">ऐतिहासिक तथ्य जांच फाइल</string>
-    <string name="dm_listening">यात्री की बात सुन रहा है...</string>
     <string name="journal_title">अभियान डायरी</string>
     <string name="journal_subtitle">Cloud Firestore पैदल यात्रा इतिहास</string>
-    <string name="journal_filter_completed">केवल पूर्ण</string>
-    <string name="journal_filter_all">सभी अभियान</string>
-    <string name="journal_empty_title">अभी तक कोई अभियान दर्ज नहीं हुआ</string>
-    <string name="journal_empty_desc">पास के स्मारकों तक चलें और अपनी यात्राओं को इतिहास में दर्ज करें।</string>
     <string name="journal_completed_badge">पूर्ण</string>
-    <string name="journal_active_badge">प्रगति पर</string>
     <string name="journal_log_manual_btn">पूर्ण अभियान मैन्युअल दर्ज करें</string>
-    <string name="codex_title">गिल्ड संग्रह और इन्वेंटरी</string>
-    <string name="codex_tab_all">सभी खजाने</string>
-    <string name="codex_tab_artifacts">खोजे गए अवशेष</string>
-    <string name="codex_tab_badges">अर्जित पदक</string>
-    <string name="codex_tab_inventory">उपकरण</string>
-    <string name="codex_empty_artifacts">अभी कोई अवशेष नहीं मिले। खोज के लिए स्मारकों तक चलें।</string>
-    <string name="codex_empty_badges">अभी कोई बैज नहीं मिला। वॉक लक्ष्य पूरे कर पदक पाएं।</string>
-    <string name="codex_alchemy_forge">अवशेष कीमिया भट्टी</string>
-    <string name="codex_relic_art_studio">एआई अवशेष कला स्टूडियो</string>
-    <string name="settings_title">सेटिंग्स और प्राथमिकताएं</string>
-    <string name="support_dev_title">डेवलपमेंट का समर्थन करें</string>
-    <string name="support_dev_desc">विज्ञापन-मुक्त और गोपनीयता-प्रधान स्वतंत्र विकास का समर्थन करें।</string>
-    <string name="support_paypal_btn">PayPal से समर्थन दें</string>
-    <string name="support_kofi_btn">Ko-fi से समर्थन दें</string>
-    <string name="support_qr_btn">लाइव क्यूआर कोड देखें</string>
-    <string name="support_google_play_title">Google Play प्रीमियम</string>
-    <string name="support_google_play_upcoming">इन-ऐप बिलिंग जल्द आ रही है</string>
     <string name="supporter_active_badge">सक्रिय समर्थक</string>
-    <string name="onboarding_step_1_title">वास्तविक दुनिया का सामरिक रडार</string>
-    <string name="onboarding_step_1_desc">बाहर टहलने को रोमांचक इंटरैक्टिव सफर में बदलें।</string>
-    <string name="onboarding_step_2_title">अपनी पसंदीदा कथावाचक शैली चुनें</string>
-    <string name="onboarding_step_2_desc">अपनी पसंदीदा शैली चुनें और उसकी आवाज का पूर्वावलोकन सुनें।</string>
-    <string name="onboarding_step_3_title">मल्टीमॉडल एआई और शून्य लागत नियंत्रण</string>
-    <string name="onboarding_step_3_desc">Gemini Vision के साथ स्मारकों को सुरक्षित सत्यापित करें।</string>
-    <string name="onboarding_step_4_title">Cloud Firestore सुरक्षित रिकॉर्ड</string>
-    <string name="onboarding_step_4_desc">अपने पूरे किए गए अभियानों और अवशेषों को हमेशा सुरक्षित रखें।</string>
-    <string name="prompt_rate_title">क्या आपको SideQuest पसंद आ रहा है?</string>
-    <string name="prompt_rate_desc">आपने कई स्थलों का अन्वेषण किया है! आपकी रेटिंग अन्य यात्रियों को ऐप ढूंढने में मदद करेगी।</string>
-    <string name="prompt_rate_action">Google Play पर रेट करें (+100 XP)</string>
-    <string name="prompt_rate_later">बाद में (21 दिन)</string>
-    <string name="prompt_share_title">साथी यात्रियों को आमंत्रित करें</string>
-    <string name="prompt_share_desc">दोस्तों के साथ अपनी सैर साझा करें और बोनस गिल्ड अनुभव प्राप्त करें।</string>
-    <string name="prompt_share_action">ऐप शेयर करें (+75 XP)</string>
-    <string name="prompt_share_later">अभी नहीं (14 दिन)</string>
-    <string name="prompt_update_title">नया अपडेट उपलब्ध है</string>
-    <string name="prompt_update_desc">बेहतर नक्शों और ऑफलाइन सपोर्ट के साथ SideQuest का नया संस्करण तैयार है।</string>
-    <string name="prompt_update_action">अभी अपडेट करें</string>
-    <string name="prompt_update_later">बाद में (7 दिन)</string>
     <string name="nav_map">मानचित्र</string>
     <string name="nav_dungeon">कालकोठरी</string>
     <string name="nav_dm">डीएम</string>
@@ -112,9 +37,6 @@
     <string name="nav_codex">कोडेक्स</string>
     <string name="nav_settings">सेटिंग्स</string>
     <string name="choose_character_archetype">चरित्र प्रकार चुनें</string>
-    <string name="pocket_dm_label">पॉकेट डीएम</string>
-    <string name="auto_voice_label">ऑटो आवाज़</string>
-    <string name="muted_label">म्यूट</string>
     <string name="use_live_gps">लाइव GPS उपयोग करें</string>
     <string name="cache_offline_pack">ऑफ़लाइन पैक सहेजें</string>
     <string name="offline_pack_ready">ऑफ़लाइन पैक: तैयार</string>
@@ -133,16 +55,13 @@
     <string name="partner_venue_label">स्थान / कैफे का नाम</string>
     <string name="partner_venue_placeholder">उदा. नेबरहुड रोस्टर्स और बुक्स</string>
     <string name="partner_offer_label">खोजकर्ता ऑफ़र</string>
-    <string name="partner_offer_placeholder">उदा. कॉफी पर 20% छूट</string>
+    <string name="partner_offer_placeholder" formatted="false">उदा. कॉफी पर 20% छूट</string>
     <string name="pin_sponsored_stop_btn">प्रायोजित स्टॉप पिन करें (+वाउचर)</string>
     <string name="invite_explorer_title">मित्र खोजकर्ता आमंत्रित करें (+250 XP)</string>
     <string name="invite_explorer_desc">7-दिन के गिल्ड पास ट्रायल के लिए आमंत्रण साझा करें।</string>
     <string name="invite_action_btn">आमंत्रित करें</string>
     <string name="dm_fact_check_chip">तथ्य जांच (+110 XP)</string>
     <string name="dm_riddle_duel_chip">पहेली द्वंद्व (+175 XP)</string>
-    <string name="dm_voice_log_chip">वॉइस लॉग (+140 XP)</string>
-    <string name="dm_voice_field_placeholder">किसी वास्तुकला विवरण या पट्टिका का वर्णन करें...</string>
-    <string name="catalog_note_placeholder">फ़ील्ड अवलोकन नोट्स दर्ज करें...</string>
     <string name="splash_subtitle">SOLOPRONO • वास्तविक दुनिया ऑडियो RPG</string>
     <string name="splash_tap_to_enter">तुरंत प्रवेश के लिए कहीं भी टैप करें</string>
     <string name="session_quota_format">📊 सत्र कोटा: %1$d कैश बचत • %2$d मुफ्त Flash • %3$d पेड इमेज</string>
@@ -150,7 +69,6 @@
 • ऑफ़लाइन शहर की कहानियाँ और ऑडियो पैक प्री-कैश
 • दैनिक स्ट्रीक शील्ड और रेलिक फोर्ज बूस्ट</string>
     <string name="live_audio_narration_format">लाइव ऑडियो वर्णन • %1$s</string>
-    <string name="anchored_at_format">स्थान पर स्थिर: %1$s</string>
     <string name="local_sector">स्थानीय क्षेत्र</string>
     <string name="live_voice_transcriber_title">लाइव वॉइस फ़ील्ड-लॉग ट्रांसक्राइबर (GEMINI AI)</string>
     <string name="spoken_field_obs_label">बोला गया फ़ील्ड अवलोकन</string>
@@ -183,7 +101,6 @@
     <string name="journal_local_sector">स्थानीय अन्वेषण क्षेत्र</string>
     <string name="journal_date_completed_label">पूर्ण होने की तिथि</string>
     <string name="journal_started_on_label">आरंभ तिथि</string>
-    <string name="journal_distance_stops_format">%1$dm • %2$d/%3$d पड़ाव</string>
     <string name="journal_waypoints_format">पड़ाव: %1$s</string>
     <string name="journal_narrate_btn">सुनाएँ</string>
     <string name="journal_mark_complete_btn">पूर्ण करें</string>
@@ -191,21 +108,15 @@
     <string name="step_boost_btn">+250m कदम बूस्ट (+50 XP)</string>
     <string name="world_atmosphere_format">विश्व वातावरण: %1$s</string>
     <string name="shift_weather_btn">मौसम बदलें ↻</string>
-    <string name="stops_progress_format">%1$d / %2$d पड़ाव</string>
-    <string name="walk_stats_format">🚶 %1$dm • ~%2$d मि • 🔥 %3$d kcal</string>
-    <string name="guild_pass_badge">1.5x गिल्ड पास</string>
     <string name="pinpointing_landmarks_desc">वास्तविक पार्क, ऐतिहासिक पट्टिकाएँ और कैफे खोज रहे हैं + Gemini DM से सलाह...</string>
     <string name="official_trails_header">आधिकारिक पर्यटन और विरासत मार्ग (1.5X XP)</string>
     <string name="daily_bounties_header">दैनिक गिल्ड बाउंटी और स्थानीय लाभ</string>
     <string name="tavern_vouchers_header">टैवर्न वाउचर (स्थानीय कैफे और संग्रहालय)</string>
     <string name="trail_duration_format">%1$d मि</string>
     <string name="launch_trail_btn">शुरू करें →</string>
-    <string name="tap_waypoint_hint">नक्शे पर किसी भी पिन पर टैप करें</string>
-    <string name="audio_lore_btn_format">%1$s ऑडियो कथा</string>
     <string name="real_landmark_intel">वास्तविक स्थल जानकारी</string>
     <string name="gemini_vision_scanner">GEMINI VISION अवशेष स्कैनर</string>
     <string name="vision_reward_badge">+175 XP और महाकाव्य अवशेष</string>
-    <string name="vision_scanner_desc">%1$s की पट्टिका या हिस्से पर कैमरा रखें ताकि %2$s Gemini Vision से जाँच सके।</string>
     <string name="vision_analyzing_desc">Gemini Multimodal Vision शिलालेख का विश्लेषण कर रहा है...</string>
     <string name="vision_camera_btn">कैमरा</string>
     <string name="vision_photo_btn">फ़ोटो</string>
@@ -213,7 +124,6 @@
     <string name="vision_verified_format">VISION सत्यापित • +%1$d XP</string>
     <string name="dismiss_btn">बंद करें</string>
     <string name="minted_relic_format">महाकाव्य अवशेष प्राप्त: %1$s</string>
-    <string name="choose_landmark_action_format">इस स्थल पर क्रिया चुनें (+%1$d XP और \'%2$s\')</string>
     <string name="google_maps_btn">Google मानचित्र</string>
     <string name="ask_dm_lore_btn">DM से पूछें</string>
     <string name="onboarding_step_of_4">चरण %1$d / 4</string>
@@ -254,10 +164,6 @@
     <string name="lifecycle_share_btn">साझा करें</string>
     <string name="lifecycle_update_btn">अपडेट</string>
     <string name="lifecycle_tracked_events_format">ट्रैक किए गए इवेंट (%1$d)</string>
-    <string name="codex_tab_artifacts_badges_format">कलाकृतियाँ और बैज (%1$d)</string>
-    <string name="codex_tab_satchel_forge_format">झोला और फोर्ज (%1$d)</string>
-    <string name="codex_tab_quests_studio_format">खोज और स्टूडियो (%1$d)</string>
-    <string name="codex_tab_party_rank">पार्टी और रैंक</string>
     <string name="codex_open_full_journal_btn">पूरा खोज जर्नल खोलें</string>
     <string name="codex_creator_studio_eyebrow">क्रिएटर क्वेस्ट बिल्डर स्टूडियो</string>
     <string name="codex_creator_studio_title">स्थानीय पैदल मार्ग बनाएँ और प्रकाशित करें (+200 XP)</string>
@@ -275,15 +181,12 @@
     <string name="codex_select_party_role">अपनी पार्टी भूमिका चुनें</string>
     <string name="codex_role_perk_format">भूमिका लाभ: %1$s</string>
     <string name="codex_clue_specialty_format">सुराग विशेषज्ञता: %1$s</string>
-    <string name="codex_member_distance_ready_format">%1$dm दूर • तैयार</string>
     <string name="codex_leaderboard_eyebrow">क्षेत्रीय लीडरबोर्ड</string>
     <string name="codex_leaderboard_title_format">%1$s में साप्ताहिक शीर्ष अन्वेषक</string>
     <string name="codex_leaderboard_stats_format">%1$s • %2$d स्थल</string>
     <string name="codex_xp_score_format">%1$d XP</string>
-    <string name="codex_resonance_bonus_format">+%1$d गूंज</string>
     <string name="codex_landmark_prefix_format">स्थल: %1$s</string>
     <string name="codex_quest_status_stops_format">%1$s • %2$d/%3$d पड़ाव</string>
-    <string name="codex_quest_xp_dist_format">+%1$d XP • %2$dm</string>
     <string name="vault_filter_all_format">सभी (%1$d)</string>
     <string name="vault_filter_artifacts_format">कलाकृतियाँ (%1$d)</string>
     <string name="vault_filter_badges_format">बैज (%1$d)</string>
@@ -336,7 +239,7 @@
     <string name="support_us_eyebrow">हमें समर्थन दें</string>
     <string name="support_indie_title">स्वतंत्र विकास का समर्थन करें</string>
     <string name="support_static_badge">स्थिर • कोई पॉप-अप नहीं</string>
-    <string name="support_adfree_desc">SideQuest 100% विज्ञापन-मुक्त और गोपनीयता-केंद्रित है। PayPal या Ko-fi से समर्थन करें।</string>
+    <string name="support_adfree_desc" formatted="false">SideQuest 100% विज्ञापन-मुक्त और गोपनीयता-केंद्रित है। PayPal या Ko-fi से समर्थन करें।</string>
     <string name="support_custom_amount_label">कस्टम राशि (USD) — वैकल्पिक (सक्रिय: $%1$s USD)</string>
     <string name="support_copy_btn">कॉपी</string>
     <string name="support_scan_qr_format">PayPal या बैंकिंग ऐप से स्कैन करें ($%1$s USD)</string>
@@ -360,22 +263,9 @@
     <string name="sign_out_adventurer_btn">साहसी खाते से साइन आउट करें</string>
     <string name="support_banner_desc">सेटिंग्स → विकास का समर्थन करें पर जाएँ।</string>
     <string name="open_btn">खोलें</string>
-
-    <!-- Free-Tier Handling, Fallback Architecture & Quota Recovery Strings -->
     <string name="quota_soft_nudge_format">आपने आज के मानक AI कोटे का %1$d%% उपयोग किया है (%2$d जांच शेष • %3$s में रीसेट)</string>
-    <string name="quota_switch_to_eco_lite">Eco Lite मोड पर स्विच करें</string>
     <string name="quota_eco_lite_active_pill">⚡ Eco Lite मोड सक्रिय (3x-5x कोटा विस्तार)</string>
-    <string name="quota_recovery_title">स्मार्ट कोटा रिकवरी</string>
-    <string name="quota_recovery_subtitle">स्व-सेवा रिकवरी विकल्पों के साथ अपनी खोज जारी रखें</string>
-    <string name="quota_suggestion_grace_title">एक-बार का ग्रेस क्रेडिट लें (+3 मुफ्त क्रेडिट)</string>
     <string name="quota_suggestion_grace_desc">कार्य के बीच में हैं? अभी जो काम कर रहे हैं उसे पूरा करने के लिए +3 मुफ्त ग्रेस क्रेडिट (दिन में एक बार) प्राप्त करें।</string>
-    <string name="quota_suggestion_grace_btn">+3 मुफ्त ग्रेस क्रेडिट लें</string>
-    <string name="quota_suggestion_eco_title">Eco Lite AI के साथ पुनः प्रयास करें (तेज़ और कोटा-अनुकूल)</string>
-    <string name="quota_suggestion_eco_desc">Eco Lite AI का उपयोग करके यह अनुरोध चलाएं — अधिक मुफ्त उपलब्धता वाले हल्के, तेज़ मॉडल स्तर का उपयोग करता है।</string>
-    <string name="quota_suggestion_eco_btn">Eco Lite AI सक्रिय करें</string>
-    <string name="quota_suggestion_local_title">शून्य-कोटा स्थानीय विकल्प का उपयोग करें</string>
-    <string name="quota_suggestion_local_desc">प्रगति कभी न खोएं! 0 क्लाउड क्रेडिट के साथ डिवाइस-आधारित संश्लेषण, ऑनर-प्लेज वॉक सत्यापन या स्थानीय Canvas प्रतीक उपयोग करें।</string>
-    <string name="quota_suggestion_local_btn">शून्य-कोटा विकल्प उपयोग करें</string>
     <string name="quota_suggestion_wait_format">आपका मुफ्त कोटा %1$s में (आधी रात को) स्वतः रीसेट हो जाएगा।</string>
     <string name="quota_value_receipt_eyebrow">आज की AI मूल्य रसीद</string>
     <string name="quota_value_receipt_title">आपका एक्सप्लोरर मूल्य सारांश</string>
@@ -386,22 +276,16 @@
     <string name="quota_pro_desc">10 गुना अधिक दैनिक सीमाएं, प्राथमिकता वाले मुख्य मॉडल और असीमित क्लाउड जर्नल इतिहास।</string>
     <string name="quota_byok_title">कस्टम Gemini API कुंजी (BYOK)</string>
     <string name="quota_byok_desc">डेवलपर या पावर यूज़र हैं? सीधे पास-थ्रू के लिए AI Studio Secrets में अपनी खुद की कुंजी कॉन्फ़िगर करें।</string>
-
-    <!-- Authentication & Account -->
     <string name="auth_error_missing_config">Google साइन-इन कॉन्फ़िगरेशन गुम है।</string>
     <string name="auth_error_client_id_unconfigured">Google साइन-इन क्लाइंट ID अभी कॉन्फ़िगर नहीं है।</string>
     <string name="auth_error_unexpected_credential">अप्रत्याशित क्रेडेंशियल प्रकार प्राप्त हुआ।</string>
     <string name="auth_error_signin_failed">Google साइन-इन विफल रहा।</string>
     <string name="auth_hero_banner_cd">SideQuest RPG मानचित्र हीरो बैनर</string>
     <string name="guest_explorer_name">अतिथि खोजकर्ता</string>
-
-    <!-- Splash Screen -->
     <string name="splash_stage_1">GPS कम्पास और वास्तविक दुनिया की ले-लाइनों को ट्यून किया जा रहा है...</string>
     <string name="splash_stage_2">OpenStreetMap पार्क, पट्टिकाएं और कैफ़े सिंक हो रहे हैं...</string>
     <string name="splash_stage_3">Gemini ऑडियो डंजन मास्टर को जगाया जा रहा है...</string>
     <string name="splash_compass_cd">SideQuest कम्पास प्रतीक</string>
-
-    <!-- Main Chrome & Navigation -->
     <string name="header_level_rank_xp_format">स्तर %1$d %2$s • %3$d XP</string>
     <string name="header_level_xp_format">स्तर %1$d • %2$d XP</string>
     <string name="narrator_tagline_format">%1$s: %2$s</string>
@@ -416,8 +300,6 @@
     <string name="invite_share_body">SideQuest पर मेरे साथ जुड़ें — अपनी दैनिक सैर को लाइव ऑडियो RPG में बदलें! गिल्ड कोड: SIDEQUEST-VIP</string>
     <string name="invite_share_chooser">खोजकर्ता को आमंत्रित करें</string>
     <string name="cd_share_invite">आमंत्रण साझा करें</string>
-
-    <!-- Quota Recovery & Value Receipt -->
     <string name="quota_left_format">%1$d शेष</string>
     <string name="quota_eco_nudge_subtitle">शेष कोटा 3x-5x अधिक बढ़ाने के लिए Eco Lite मोड चालू करें।</string>
     <string name="quota_eco_lite_short">Eco Lite</string>
@@ -453,7 +335,6 @@
     <string name="quota_stat_relics_label">निर्मित अवशेष और पोस्टकार्ड</string>
     <string name="quota_stat_relics_val">%1$d दुर्लभ वस्तुएं</string>
     <string name="quota_stat_walk_label">सक्रिय खोज पैदल यात्रा</string>
-    <string name="quota_stat_walk_val">%1$dमी (%2$d खोज)</string>
     <string name="quota_upgrade_paths_header">लचीले अपग्रेड पथ (विभिन्न चलने की शैलियों के लिए):</string>
     <string name="quota_sync_title">Google खाता सिंक और बैकअप</string>
     <string name="quota_sync_desc">क्रॉस-डिवाइस क्लाउड सिंक, स्थायी जर्नल बैकअप और मानक स्टार्टर कोटा अनलॉक करने के लिए Google से मुफ्त साइन इन करें।</string>
@@ -462,8 +343,6 @@
     <string name="quota_badge_best_value">सर्वोत्तम मूल्य</string>
     <string name="quota_badge_byok">सीधा पास-थ्रू</string>
     <string name="quota_close_receipt_btn">रसीद बंद करें</string>
-
-    <!-- Dungeon Master Chat -->
     <string name="dm_speech_prompt_field">Gemini ट्रांसक्रिप्शन के लिए अपना फ़ील्ड अवलोकन बोलें...</string>
     <string name="dm_speech_prompt_chat_format">%1$s से बात करें...</string>
     <string name="dm_this_landmark">यह स्थल</string>
@@ -481,7 +360,6 @@
     <string name="dm_quota_checks_format">%1$d/%2$d जांच • रीसेट %3$s</string>
     <string name="dm_verifying">सत्यापन हो रहा है...</string>
     <string name="dm_crafting">निर्माण हो रहा है...</string>
-    <string name="dm_cd_close_voice_log">वॉइस लॉग बंद करें</string>
     <string name="dm_polishing">सुधारा जा रहा है...</string>
     <string name="dm_mint_chronicle_btn">इतिहास अंकित करें (+140 XP)</string>
     <string name="dm_cd_speak">डंजन मास्टर से बोलें</string>
@@ -493,27 +371,17 @@
     <string name="dm_grounding_vision_format">मल्टीमॉडल Gemini Vision • %1$s</string>
     <string name="dm_grounding_at_format">%1$s पर आधारित</string>
     <string name="riddle_correct_prefix">सही</string>
-
-    <!-- Donation & Settings Support -->
     <string name="tier_1_label">स्तर 1</string>
     <string name="tier_1_title">पथप्रदर्शक एस्प्रेसो</string>
-    <string name="tier_1_perks">समर्थक बैज + 200 बोनस XP</string>
     <string name="tier_2_label">स्तर 2</string>
     <string name="tier_2_title">सराय अमृत राशन</string>
-    <string name="tier_2_perks">समर्थक बैज + संप्रभु शिखा + 500 बोनस XP</string>
     <string name="tier_3_label">स्तर 3</string>
     <string name="tier_3_title">मानचित्रकार की लालटेन</string>
-    <string name="tier_3_perks">समर्थक बैज + गिल्ड पास बूस्ट + 1,000 बोनस XP</string>
     <string name="tier_4_label">स्तर 4</string>
     <string name="tier_4_title">महान गिल्ड संरक्षक</string>
-    <string name="tier_4_perks">समर्थक बैज + संस्थापक संरक्षक अवशेष + 2,500 बोनस XP</string>
-    <string name="donation_preset_1_label">$3 USD</string>
     <string name="donation_preset_1_subtitle">सुबह की एस्प्रेसो</string>
-    <string name="donation_preset_2_label">$5 USD</string>
     <string name="donation_preset_2_subtitle">पथ राशन</string>
-    <string name="donation_preset_3_label">$10 USD</string>
     <string name="donation_preset_3_subtitle">लालटेन तेल</string>
-    <string name="donation_preset_4_label">$25 USD</string>
     <string name="donation_preset_4_subtitle">गिल्ड संरक्षक</string>
     <string name="cd_back_to_settings">सेटिंग्स पर वापस जाएं</string>
     <string name="support_paypal_usd_format">PayPal ($%1$s USD)</string>
@@ -548,8 +416,6 @@
     <string name="support_card_eyebrow">विकास का समर्थन करें</string>
     <string name="support_opening_link_format">%1$s (%2$s) खुल रहा है — लिंक क्लिपबोर्ड पर भी कॉपी हो गया!</string>
     <string name="support_copied_link_format">%1$s लिंक क्लिपबोर्ड पर कॉपी हो गया: %2$s</string>
-
-    <!-- Onboarding & Lifecycle Prompts -->
     <string name="onboarding_prev_step_cd">पिछला चरण</string>
     <string name="onboarding_radar_image_cd">SideQuest वास्तविक-विश्व रडार</string>
     <string name="onboarding_step1_b1_title">लाइव OpenStreetMap और GPS खोज</string>
@@ -578,8 +444,6 @@
     <string name="lifecycle_view_log">इवेंट लॉग देखें</string>
     <string name="share_app_invite_text_format">🧭 वास्तविक दुनिया के ऑडियो RPG SideQuest पर मेरे (%1$s) साथ जुड़ें! मैंने स्थानीय पार्कों, पट्टिकाओं और कैफ़े में %2$d पैदल खोज पूरी की हैं। %3$s</string>
     <string name="share_app_chooser">SideQuest साझा करें</string>
-
-    <!-- Quest Journal -->
     <string name="journal_chronicle_narration_format">%1$s में पूर्ण। %2$s</string>
     <string name="journal_default_location">सैन फ़्रांसिस्को — एम्बारकाडेरो</string>
     <string name="journal_default_quest_name">फ़ेरी आर्चवे की छायाएं</string>
@@ -587,7 +451,6 @@
     <string name="journal_cd_back">खोज जर्नल</string>
     <string name="journal_cd_search">खोज जर्नल में खोजें</string>
     <string name="journal_cd_clear_search">खोज साफ़ करें</string>
-    <string name="journal_share_body_format">📜 SideQuest जर्नल — पूर्ण खोज\n⚔️ खोज: %1$s\n📍 स्थान: %2$s\n🗓️ पूर्ण: %3$s\n✨ पुरस्कार: +%4$d XP • %5$dमी पैदल (%6$d/%7$d पड़ाव)\n🧭 मार्ग बिंदु: %8$s\n📜 %9$s</string>
     <string name="journal_share_chooser">खोज जर्नल प्रविष्टि साझा करें</string>
     <string name="journal_in_progress_format">प्रगति पर (%1$d/%2$d)</string>
     <string name="journal_xp_badge_format">+%1$d XP</string>
@@ -599,37 +462,23 @@
     <string name="journal_cd_delete">खोज जर्नल प्रविष्टि हटाएं</string>
     <string name="journal_synced_just_now">सिंक किया गया • अभी</string>
     <string name="journal_completed_recently">हाल ही में पूर्ण</string>
-
-    <!-- Quest Map -->
-    <string name="map_pocket_distance_format">%1$s: %2$dमी</string>
     <string name="map_cd_pocket_dm">हैंड्स-फ़्री पॉकेट डंजन मास्टर टॉगल करें</string>
     <string name="map_cd_auto_narration">ऑटो वर्णन टॉगल करें</string>
-    <string name="map_walk_progress_format">%1$dमी / %2$dमी</string>
     <string name="map_cadence_reached">चाल लक्ष्य पूरा हुआ! (+100 XP)</string>
-    <string name="map_cadence_remaining_format">आज %1$dमी शेष</string>
-    <string name="map_atmosphere_bonus_format">%1$s (%2$s)</string>
     <string name="map_cd_search_location">स्थान खोजें</string>
-    <string name="map_cd_generate_quest">खोज बनाएं</string>
     <string name="map_cd_scan_gps">लाइव GPS स्कैन करें</string>
     <string name="map_cd_offline_pack">ऑफ़लाइन अभियान पैक</string>
     <string name="map_share_walk_format">🗺️ SideQuest वॉकिंग RPG: %1$s\n🎭 शैली: %2$s (%3$s)\n📍 वर्तमान स्थल: %4$s (%5$s)\n🏆 प्रगति: %8$s में %6$d/%7$d वास्तविक पड़ाव पूरे!</string>
     <string name="map_share_walk_chooser">SideQuest वॉक साझा करें</string>
     <string name="map_voucher_code_label">SideQuest वाउचर कोड</string>
     <string name="map_cd_copy_code">कोड कॉपी करें</string>
-    <string name="map_copied_badge">कॉपी किया गया</string>
     <string name="map_perk_claimed_format">लाभ प्राप्त (%1$s)</string>
     <string name="map_claim_perk_btn">पार्टनर लाभ प्राप्त करें (+100 XP)</string>
     <string name="map_bounty_claimed">इनाम प्राप्त हुआ</string>
-    <string name="map_hud_gps_walk_format">GPS %1$.4f, %2$.4f • %3$dमी वॉक</string>
     <string name="map_cd_cycle_zoom">मानचित्र ज़ूम बदलें</string>
-    <string name="map_zoom_format">%1$.1fx</string>
-    <string name="map_waypoint_cleared_format">पड़ाव %1$d/%2$d पूर्ण</string>
-    <string name="map_waypoint_stop_format">पड़ाव %1$d/%2$d • %3$s</string>
     <string name="map_cd_share_passport">खोज पासपोर्ट साझा करें</string>
     <string name="map_cd_stop_voice">आवाज़ वर्णन रोकें</string>
     <string name="map_cd_play_voice">आवाज़ वर्णन चलाएं</string>
-
-    <!-- Codex & Inventory -->
     <string name="codex_rank_title_format">%1$s • %2$s</string>
     <string name="codex_adventurer_fallback">साहसी</string>
     <string name="codex_level_format">स्तर %1$d</string>
@@ -645,10 +494,6 @@
     <string name="codex_activate_short">सक्रिय करें</string>
     <string name="codex_satchel_empty_title">आपका झोला खाली है</string>
     <string name="codex_satchel_empty_desc">विश्व मानचित्र पर किसी वास्तविक पार्क, ऐतिहासिक पट्टिका या कैफ़े पर जाएं और RPG अवशेष पाने के लिए कोई क्रिया करें!</string>
-    <string name="codex_quests_empty_title">अभी कोई खोज दर्ज नहीं है</string>
-    <string name="codex_quests_empty_desc">Cloud Firestore में अपने वास्तविक रोमांच दर्ज करने के लिए विश्व मानचित्र पर पैदल खोज शुरू करें या ऊपर मार्ग प्रकाशित करें।</string>
-    <string name="codex_share_chronicle_format">📜 SideQuest जर्नल: %1$s\n📍 %2$s\n🗓️ पूर्ण: %3$s\n✨ %4$d/%5$d पड़ाव (%6$dमी) • +%7$d XP</string>
-    <string name="codex_share_chronicle_chooser">खोज इतिहास साझा करें</string>
     <string name="codex_creator_default_title">पुराने क्वार्टर की लालटेनें</string>
     <string name="codex_creator_default_landmark">1898 फ़ाउंड्री आर्चवे पट्टिका</string>
     <string name="codex_creator_default_riddle">पगडंडी में जड़ा लोहे का कम्पास रोज़ खोजें और आदर्श वाक्य ज़ोर से पढ़ें।</string>
@@ -661,8 +506,6 @@
     <string name="codex_item_equipped">सुसज्जित</string>
     <string name="codex_item_equip_relic">अवशेष धारण करें</string>
     <string name="codex_member_role_format">%1$s • %2$s</string>
-
-    <!-- Artifact & Badge Vault & Art Studio -->
     <string name="vault_rarity_all">सभी दुर्लभताएं</string>
     <string name="vault_rarity_legendary">दिग्गज</string>
     <string name="vault_rarity_epic">महाकाव्य</string>
@@ -672,8 +515,6 @@
     <string name="vault_empty_artifacts_desc">Firestore में दुर्लभ वस्तुएं दर्ज करने के लिए विश्व मानचित्र पर पड़ाव पूरे करें, Gemini Vision से पट्टिकाएं स्कैन करें या ऊपर \'फ़ील्ड खोज सूचीबद्ध करें\' दबाएं।</string>
     <string name="vault_empty_badges_title">कोई मेल खाता गिल्ड बैज नहीं</string>
     <string name="vault_empty_badges_desc">गिल्ड बैज पाने के लिए पैदल खोज पूरी करें, Gemini Vision से स्थल स्कैन करें या Co-Op दल पहेलियां हल करें।</string>
-    <string name="vault_share_artifact_format">🧭 SIDEQUEST कलाकृति इतिहास\n✨ %1$s [%2$s]\n📍 उद्गम: %3$s (%4$s)\n🌐 निर्देशांक: %5$s\n⚡ अनुनाद: +%6$d • विधि: %7$s\n📜 शिलालेख: \"%8$s\"\n🖋️ खोजकर्ता नोट्स: %9$s</string>
-    <string name="vault_share_artifact_chooser">सचित्र यात्रा कार्ड साझा करें</string>
     <string name="vault_share_badge_format">🏅 SideQuest गिल्ड क्रेस्ट अनलॉक: %1$s [%2$s]\n📍 अर्जित स्थान: %3$s\n📜 प्रशस्ति: %4$s</string>
     <string name="vault_share_badge_chooser">गिल्ड बैज साझा करें</string>
     <string name="vault_stat_artifacts">कलाकृतियां</string>
@@ -703,8 +544,6 @@
     <string name="studio_remix_btn">छवि रीमिक्स करें (+125 XP)</string>
     <string name="studio_locked_remix_btn">लॉक ($0 Eco मोड)</string>
     <string name="studio_cd_generated_art">AI द्वारा निर्मित अवशेष कला</string>
-
-    <!-- ViewModel Banners, Statuses & Error Messages -->
     <string name="vm_err_load_profile">साहसी प्रोफ़ाइल लोड करने में विफल</string>
     <string name="vm_err_load_quest_log">खोज लॉग लोड करने में विफल</string>
     <string name="vm_err_load_journal">खोज जर्नल लोड करने में विफल</string>
@@ -742,7 +581,6 @@
     <string name="vm_vision_err_generic">Vision स्कैनर में कोई त्रुटि आई।</string>
     <string name="vm_voucher_activated_format">वाउचर सक्रिय! %2$s पर कोड %1$s दिखाएं (+100 XP)</string>
     <string name="vm_forge_need_2">अवशेष कीमिया भट्टी उपयोग करने के लिए पड़ावों या स्कैन से कम से कम 2 अवशेष इकट्ठा करें!</string>
-    <string name="vm_forge_success_format">दिग्गज \'%1$s\' गढ़ा गया (+%2$d अनुनाद और +225 XP)!</string>
     <string name="vm_forge_failed">अवशेष गढ़ने में विफल।</string>
     <string name="vm_artifact_removed">तिजोरी से कलाकृति हटाई गई।</string>
     <string name="vm_artifact_catalog_failed">कलाकृति सूचीबद्ध करने में विफल।</string>
@@ -813,63 +651,54 @@
     <string name="vm_you_explorer">आप (खोजकर्ता)</string>
     <string name="vm_you_suffix_format">%1$s (आप)</string>
     <string name="vm_guild_pass_sovereign">गिल्ड पास संप्रभु</string>
-    <string name="vm_active_explorer">सक्रिय खोजकर्ता</string>
     <string name="vm_sender_you_format">आप (%1$s)</string>
-
-    <!-- Model Enum Display Labels -->
     <string name="style_cyberpunk_tagline">एन्क्रिप्टेड स्मारकों और सिंथ-कैफ़े में नियॉन-रोशनी वाली टोह</string>
     <string name="style_victorian_tagline">भूली हुई पट्टिकाओं और वनस्पति चमत्कारों को उजागर करने वाला गैसलाइट पुराविद्</string>
     <string name="style_arcane_tagline">पवित्र उपवनों, रूनों और कीमिया सरायों का मानचित्र बनाने वाला पौराणिक ले-लाइन साधक</string>
     <string name="style_noir_tagline">काली कॉफ़ी के साथ शहर के रहस्यों को जोड़ने वाला बारिश में भीगा जासूस</string>
-
     <string name="rank_initiate_title">गिल्ड दीक्षित</string>
     <string name="rank_initiate_badge">स्तर I</string>
     <string name="rank_initiate_perk">आधार 1.0x XP • मानक ऑडियो कथा</string>
     <string name="rank_pathfinder_title">शहरी पथप्रदर्शक</string>
     <string name="rank_pathfinder_badge">स्तर II</string>
-    <string name="rank_pathfinder_perk">+10% बोनस XP • गहरी ऐतिहासिक टिप्पणियां</string>
+    <string name="rank_pathfinder_perk" formatted="false">+10% बोनस XP • गहरी ऐतिहासिक टिप्पणियां</string>
     <string name="rank_lorekeeper_title">मास्टर लोरकीपर</string>
     <string name="rank_lorekeeper_badge">स्तर III</string>
-    <string name="rank_lorekeeper_perk">+20% बोनस XP • दुर्लभ अवशेष मिलने की बढ़ी दर</string>
+    <string name="rank_lorekeeper_perk" formatted="false">+20% बोनस XP • दुर्लभ अवशेष मिलने की बढ़ी दर</string>
     <string name="rank_cartographer_title">महान मानचित्रकार</string>
     <string name="rank_cartographer_badge">स्तर IV</string>
-    <string name="rank_cartographer_perk">+35% बोनस XP • प्राथमिकता वाले स्थानीय कैफ़े लाभ</string>
+    <string name="rank_cartographer_perk" formatted="false">+35% बोनस XP • प्राथमिकता वाले स्थानीय कैफ़े लाभ</string>
     <string name="rank_vanguard_title">पौराणिक वैनगार्ड</string>
     <string name="rank_vanguard_badge">स्तर V</string>
-    <string name="rank_vanguard_perk">+50% बोनस XP • दिग्गज गिल्ड आभा</string>
-
+    <string name="rank_vanguard_perk" formatted="false">+50% बोनस XP • दिग्गज गिल्ड आभा</string>
     <string name="cat_plaque_rubbing">पट्टिका छाप</string>
     <string name="cat_relic_shard">अवशेष खंड</string>
     <string name="cat_botanical_specimen">वनस्पति नमूना</string>
     <string name="cat_brew_seal">रोस्टर ब्रू मुहर</string>
     <string name="cat_vision_scan">ऑप्टिकल Vision दुर्लभ वस्तु</string>
     <string name="cat_creator_token">पथप्रदर्शक क्रेस्ट</string>
-
     <string name="atmos_golden_hour_title">गोल्डन आवर ले-उभार</string>
-    <string name="atmos_golden_hour_bonus">स्मारकों पर +25% बोनस XP और अनुनाद</string>
+    <string name="atmos_golden_hour_bonus" formatted="false">स्मारकों पर +25% बोनस XP और अनुनाद</string>
     <string name="atmos_noir_rain_title">रात्रि कोहरा और वर्षा</string>
-    <string name="atmos_noir_rain_bonus">पट्टिकाओं पर +25% बोनस XP और अनुनाद</string>
+    <string name="atmos_noir_rain_bonus" formatted="false">पट्टिकाओं पर +25% बोनस XP और अनुनाद</string>
     <string name="atmos_solar_canopy_title">धूप से खिली छतरी</string>
-    <string name="atmos_solar_canopy_bonus">पार्कों में +25% बोनस XP और अनुनाद</string>
+    <string name="atmos_solar_canopy_bonus" formatted="false">पार्कों में +25% बोनस XP और अनुनाद</string>
     <string name="atmos_roaster_hour_title">प्रातःकालीन रोस्टर कीमिया</string>
-    <string name="atmos_roaster_hour_bonus">कॉफ़ी हाउस में +25% बोनस XP और अनुनाद</string>
-
+    <string name="atmos_roaster_hour_bonus" formatted="false">कॉफ़ी हाउस में +25% बोनस XP और अनुनाद</string>
     <string name="role_scout_title">रेकॉन स्काउट</string>
-    <string name="role_scout_perk">+20% रडार रेंज और निकटता अलर्ट</string>
+    <string name="role_scout_perk" formatted="false">+20% रडार रेंज और निकटता अलर्ट</string>
     <string name="role_scout_clue">वास्तुकला प्रतीकों और कम्पास दिशाओं का पता लगाता है</string>
     <string name="role_lorekeeper_title">मास्टर लोरकीपर</string>
-    <string name="role_lorekeeper_perk">पट्टिकाओं और स्मारकों पर +25% बोनस XP</string>
+    <string name="role_lorekeeper_perk" formatted="false">पट्टिकाओं और स्मारकों पर +25% बोनस XP</string>
     <string name="role_lorekeeper_clue">ऐतिहासिक तिथियों और पीतल के शिलालेखों को डिकोड करता है</string>
     <string name="role_quartermaster_title">कीमिया क्वार्टरमास्टर</string>
     <string name="role_quartermaster_perk">2x सराय वाउचर लाभ और अवशेष अनुनाद</string>
     <string name="role_quartermaster_clue">स्थानीय रोस्टरों, अमृत और छिपे आपूर्ति भंडार की पहचान करता है</string>
-
     <string name="landmark_cat_park">अभयारण्य पार्क</string>
     <string name="landmark_cat_plaque">ऐतिहासिक पट्टिका</string>
     <string name="landmark_cat_coffee">अमृत / कॉफ़ी हाउस</string>
     <string name="landmark_cat_monument">प्रमुख स्मारक</string>
     <string name="landmark_cat_museum">कथा अभिलेखागार</string>
-
     <string name="event_app_launch">ऐप सत्र प्रारंभ</string>
     <string name="event_onboarding_completed">ऑनबोर्डिंग टूर पूर्ण</string>
     <string name="event_quest_generated">AI पैदल खोज निर्मित</string>
@@ -882,15 +711,12 @@
     <string name="event_prompt_shown">स्मार्ट सुझाव दिखाया गया</string>
     <string name="event_prompt_accepted">स्मार्ट सुझाव स्वीकार किया गया</string>
     <string name="event_prompt_dismissed">स्मार्ट सुझाव खारिज (कूलडाउन लागू)</string>
-
-    <!-- Map-First HUD, Live GPS & Compass, Expedition Hub & Branching Story -->
     <string name="hud_gps_live_active">लाइव GPS निकटता और कंपास दिशा सक्रिय है।</string>
     <string name="hud_indoor_fallback_active">इनडोर मोड सक्रिय — वेपॉइंट की ओर बढ़ने के लिए पास बढ़ें टैप करें।</string>
     <string name="hud_signal_live_gps">लाइव GPS</string>
     <string name="hud_signal_indoor">इनडोर</string>
     <string name="hud_signal_remote">रिमोट</string>
     <string name="hud_arrived_badge">पहुंच गए</string>
-    <string name="hud_distance_bearing_format">%1$d मी • %2$s</string>
     <string name="hud_step_closer_btn">पास बढ़ें</string>
     <string name="hud_expedition_hub_btn">हब</string>
     <string name="hud_cd_expedition_hub">अभियान हब खोलें</string>
@@ -920,8 +746,6 @@
     <string name="story_arc_decisions_header">अभियान के निर्णय</string>
     <string name="story_branching_choices_title">कहानी के विकल्प</string>
     <string name="story_branching_choices_subtitle">हर निर्णय आपका पथ बनाता है और अगले स्टॉप के लिए स्थायी बोनस देता है।</string>
-
-    <!-- Voice Companion, Gear Loadout & Journal Analytics -->
     <string name="dm_speak_btn">बोलें</string>
     <string name="dm_tools_btn">टूल</string>
     <string name="dm_tool_drawer_title">डंजन मास्टर टूल</string>
@@ -950,8 +774,6 @@
     <string name="journal_story_paths_header">शाखित कहानी मार्ग के अंत</string>
     <string name="journal_recent_walks_chart_label">हाल की पैदल दूरियाँ</string>
     <string name="journal_analytics_empty_hint">पैदल दूरियाँ और कहानी के अंत देखने के लिए अपना पहला अभियान पूरा करें।</string>
-
-    <!-- Photo Proof, Walking Streak & RPG Trophy Cards -->
     <string name="photo_proof_sheet_title">स्थल फोटो प्रमाण</string>
     <string name="photo_proof_sheet_subtitle">बोनस XP और फोटो ट्रॉफी कार्ड के लिए लाइव फोटो लें या गैलरी से चुनें।</string>
     <string name="photo_proof_camera_title">लाइव कैमरा फोटो लें</string>
@@ -1034,7 +856,6 @@
     <string name="pocket_walk_status_speaking">स्टॉप सुनाया जा रहा है…</string>
     <string name="pocket_walk_status_ready">ऑडियो मार्गदर्शन चालू</string>
     <string name="pocket_walk_cd_exit">पॉकेट मोड बंद करें</string>
-    <string name="pocket_walk_stop_progress_format">स्टॉप %1$d / %2$d</string>
     <string name="pocket_walk_listen_btn">स्टॉप सुनें</string>
     <string name="pocket_walk_stop_audio">ऑडियो रोकें</string>
     <string name="pocket_walk_step_closer">करीब बढ़ें</string>
@@ -1058,8 +879,6 @@
     <string name="weekly_goal_claimed">प्राप्त</string>
     <string name="weekly_goal_claim_format">+%1$d XP प्राप्त करें</string>
     <string name="weekly_goal_claimed_banner_format">साप्ताहिक लक्ष्य प्राप्त! +%1$d XP</string>
-
-    <!-- Cycle 7: Settings Accordion, Vault Progress & Distance Unit Parity -->
     <string name="settings_section_walking_title">वॉक और ऑडियो</string>
     <string name="settings_section_walking_subtitle">%1$s • आवाज़ %2$s</string>
     <string name="settings_section_ai_title">AI और डेटा</string>
@@ -1074,8 +893,6 @@
     <string name="quota_stat_walk_text_val">%1$s (%2$d क्वेस्ट)</string>
     <string name="map_cadence_remaining_text_format">आज %1$s शेष</string>
     <string name="journal_share_body_text_format">📜 SideQuest जर्नल — पूर्ण खोज\n⚔️ खोज: %1$s\n📍 स्थान: %2$s\n🗓️ पूर्ण: %3$s\n✨ पुरस्कार: +%4$d XP • %5$sमी पैदल (%6$d/%7$d पड़ाव)\n🧭 मार्ग बिंदु: %8$s\n📜 %9$s</string>
-
-    <!-- Cycle 8: Co-Op Party Live Radar, Shared Waypoints & Audio Cues -->
     <string name="radar_hud_party_title">पार्टी रडार • %1$d ऑनलाइन • %2$d पिंग</string>
     <string name="radar_ping_btn">पिंग</string>
     <string name="radar_cd_toggle_panel">पार्टी रडार खोलें या बंद करें</string>
@@ -1084,8 +901,6 @@
     <string name="radar_ping_broadcast_banner">को-ऑप पार्टी वेपॉइंट पिंग भेजा गया! +50 साझा XP</string>
     <string name="map_arrival_chime_title">वेपॉइंट पहुँच गए</string>
     <string name="map_arrival_chime_announcement">आप %1$s पर पहुँच गए हैं। आपकी चुनौती तैयार है।</string>
-
-    <!-- Cycle 9: Interactive DM Skill Checks & Collapsible Clean Map HUD -->
     <string name="skill_check_quick_chip">कौशल जांच</string>
     <string name="skill_check_dm_intro_format">%1$s पर एक नई चुनौती सामने आई है। अपने गियर और व्यक्तित्व बोनस के साथ d20 पासा फेंकें।</string>
     <string name="skill_check_dc_format">DC %1$d</string>
@@ -1110,7 +925,6 @@
     <string name="map_hud_hide_cd">मानचित्र HUD छिपाएं</string>
     <string name="map_hud_show_btn">HUD दिखाएं</string>
     <string name="map_hud_show_cd">मानचित्र HUD दिखाएं</string>
-    <!-- Cycle 10: Journal Tabs, Monthly Recap Trophy Card, Saved Walks & DM Attribute Picker -->
     <string name="trophy_share_monthly_caption_format">मेरा %1$s SideQuest मासिक सारांश: %3$d क्वेस्ट में %2$s पैदल चला (+%4$d XP)! #SideQuestRPG</string>
     <string name="journal_tab_chronicles">इतिहास</string>
     <string name="journal_tab_goals_stats">लक्ष्य व आँकड़े</string>
@@ -1131,7 +945,6 @@
     <string name="dm_skill_picker_toggle_cd">स्किल चेक गुण चुनें</string>
     <string name="dm_skill_picker_prompt">परीक्षण के लिए गुण चुनें (गियर और व्यक्तित्व बोनस शामिल):</string>
     <string name="dm_skill_picker_auto">ऑटो</string>
-    <!-- Cycle 11: Hero RPG Stats Radar, Relic Upgrade Forge, Map Stat Pill & Explorer Rank-Up Banner -->
     <string name="hero_stats_kicker">हीरो RPG आँकड़े शीट</string>
     <string name="hero_stats_power_format">शक्ति %1$d</string>
     <string name="hero_stats_xp_bonus_format">+%1$d%% XP</string>
@@ -1154,7 +967,7 @@
     <string name="daily_bounties_progress_format">आज %1$d / %2$d सूक्ष्म-क्वेस्ट पूर्ण</string>
     <string name="daily_bounties_resets_format">%1$dघं %2$dमि शेष</string>
     <string name="daily_bounties_streak_bonus_format">+%1$d%% स्ट्रीक बोनस सक्रिय (%2$d दिन)</string>
-    <string name="daily_bounties_streak_tip">+50% तक अतिरिक्त XP के लिए लगातार 2+ दिन चलें</string>
+    <string name="daily_bounties_streak_tip" formatted="false">+50% तक अतिरिक्त XP के लिए लगातार 2+ दिन चलें</string>
     <string name="daily_bounties_all_clear_title">दैनिक ऑल-क्लियर चेस्ट</string>
     <string name="daily_bounties_all_clear_desc_format">+%1$d XP के लिए सभी 3 बाउंटी पूरी करें</string>
     <string name="daily_bounty_walk_title_format">आज %1$s चलें</string>
@@ -1245,4 +1058,45 @@
     <string name="badge_cat_supporter">समर्थक</string>
     <string name="badge_cat_forge">भट्टी</string>
     <string name="journal_default_explorer">SideQuest खोजी</string>
+    <string name="codex_party_empty_hint">अभी कोई पार्टी सदस्य नहीं है। साथ जुड़ने के लिए कोड साझा करें।</string>
+    <string name="default_adventurer_name">खोजी</string>
+    <string name="guild_bounty_cafe_desc">बोनस XP के लिए किसी भी कैफ़े पॉइंट पर जाएँ।</string>
+    <string name="guild_bounty_cafe_perk">+150 XP</string>
+    <string name="guild_bounty_cafe_tag">कैफ़े बाउंटी</string>
+    <string name="guild_bounty_cafe_title">स्थानीय रोस्टर कीमिया</string>
+    <string name="guild_bounty_park_desc">बाहरी कदम दर्ज करने के लिए किसी पार्क को एक्सप्लोर करें।</string>
+    <string name="guild_bounty_park_perk">+125 XP</string>
+    <string name="guild_bounty_park_tag">वेलनेस वॉक</string>
+    <string name="guild_bounty_park_title">हरियाली सर्वेक्षण</string>
+    <string name="guild_bounty_plaque_desc">अपनी सैर में किसी ऐतिहासिक पट्टिका या स्मारक को पढ़ें।</string>
+    <string name="guild_bounty_plaque_perk">+175 XP</string>
+    <string name="guild_bounty_plaque_tag">धरोहर बाउंटी</string>
+    <string name="guild_bounty_plaque_title">पीतल और पत्थर की गूँज</string>
+    <string name="radar_party_empty_hint">पास में कोई पार्टी नहीं। इस पॉइंट को चिह्नित करने के लिए पिंग दबाएँ।</string>
+    <string name="radar_ping_default_note">पार्टी रडार से साझा वेपॉइंट पिंग।</string>
+    <string name="tavern_vouchers_empty_hint">अभी कोई पार्टनर लाभ अनलॉक नहीं है।</string>
+    <string name="trophy_card_expedition_badge">अभियान</string>
+    <string name="trophy_card_explored_trail">खोजा गया मार्ग</string>
+    <string name="trophy_card_fallback_title">SideQuest अभियान</string>
+    <string name="trophy_card_footer">रियल-वर्ल्ड ऑडियो RPG • सत्यापित संग्रहणीय</string>
+    <string name="trophy_card_header">SIDEQUEST क्रॉनिकल</string>
+    <string name="trophy_card_highlights_header">अभियान की झलकियाँ</string>
+    <string name="trophy_card_monthly_badge">मासिक सारांश</string>
+    <string name="trophy_card_monthly_header">वॉकिंग क्रॉनिकल सारांश</string>
+    <string name="trophy_card_path_badge_format">%1$s पथ</string>
+    <string name="trophy_card_stat_dist_walked">तय की गई दूरी</string>
+    <string name="trophy_card_stat_distance">दूरी</string>
+    <string name="trophy_card_stat_quests">पूर्ण क्वेस्ट</string>
+    <string name="trophy_card_stat_stops_regions">स्टॉप • क्षेत्र</string>
+    <string name="trophy_card_stat_total_xp">कुल अर्जित XP</string>
+    <string name="trophy_card_stat_waypoints">वेपॉइंट</string>
+    <string name="trophy_card_stat_xp">अर्जित XP</string>
+    <string name="trophy_card_streak_badge_format">%1$d दिन की स्ट्रीक</string>
+    <string name="trophy_card_top_sector_format">शीर्ष क्षेत्र: %1$s%2$s</string>
+    <string name="vm_partner_seal_format">%1$s की पार्टनर मुहर</string>
+    <string name="vm_pocket_approach_speech_format">निकटता सूचना: %3$s से %1$d मीटर %2$s।</string>
+    <string name="vm_pocket_arrival_speech_format">%1$s पर पहुँच गए। %2$s चुनौती: %3$s</string>
+    <string name="vm_sponsored_fact_format">स्थानीय पार्टनर स्थान। लाभ: %1$s।</string>
+    <string name="vm_sponsored_name_format">%1$s (पार्टनर स्टॉप)</string>
+    <string name="vm_voucher_terms_sponsored">आपके सक्रिय रडार में जोड़ा गया।</string>
 </resources>

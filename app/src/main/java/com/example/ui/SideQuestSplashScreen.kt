@@ -1,5 +1,6 @@
 package com.example.ui
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -8,11 +9,17 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -40,6 +47,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -123,6 +135,17 @@ fun SideQuestSplashScreen(
                     )
                 )
             )
+            .focusable()
+            .onPreviewKeyEvent { event ->
+                if (event.type == KeyEventType.KeyUp &&
+                    (event.key == Key.DirectionCenter || event.key == Key.Enter || event.key == Key.Spacebar)
+                ) {
+                    onSplashFinished()
+                    true
+                } else {
+                    false
+                }
+            }
             .clickable { onSplashFinished() }
             .testTag("splash_screen_root"),
         contentAlignment = Alignment.Center
@@ -194,10 +217,10 @@ fun SideQuestSplashScreen(
                     color = MidnightAbyss
                 ) {
                     Image(
-                        painter = painterResource(id = R.drawable.img_launcher_fg_1794444305032),
+                        painter = painterResource(id = R.drawable.ic_launcher_fg_clean),
                         contentDescription = stringResource(id = R.string.splash_compass_cd),
-                        modifier = Modifier.fillMaxSize(),
-                        contentScale = ContentScale.Crop
+                        modifier = Modifier.fillMaxSize().padding(8.dp),
+                        contentScale = ContentScale.Fit
                     )
                 }
             }
@@ -229,12 +252,21 @@ fun SideQuestSplashScreen(
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            Text(
-                text = stages[stageIndex],
-                style = MaterialTheme.typography.bodyMedium,
-                color = CyberCyan,
-                textAlign = TextAlign.Center
-            )
+            AnimatedContent(
+                targetState = stages[stageIndex],
+                transitionSpec = {
+                    (slideInVertically(animationSpec = tween(260)) { it / 3 } + fadeIn(tween(260))) togetherWith
+                        (slideOutVertically(animationSpec = tween(200)) { -it / 3 } + fadeOut(tween(180)))
+                },
+                label = "splash_stage_text"
+            ) { stageText ->
+                Text(
+                    text = stageText,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = CyberCyan,
+                    textAlign = TextAlign.Center
+                )
+            }
 
             Spacer(modifier = Modifier.height(14.dp))
 

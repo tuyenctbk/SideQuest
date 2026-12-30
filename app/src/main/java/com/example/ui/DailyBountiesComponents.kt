@@ -31,7 +31,7 @@ import androidx.compose.material.icons.filled.CameraAlt
 import androidx.compose.material.icons.filled.Casino
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Coffee
-import androidx.compose.material.icons.filled.DirectionsWalk
+import androidx.compose.material.icons.automirrored.filled.DirectionsWalk
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Explore
@@ -767,7 +767,7 @@ fun LandmarkTypeQuickFilterRow(
 }
 
 private fun dailyBountyIcon(kind: DailyBountyKind, category: LandmarkCategory?): ImageVector = when (kind) {
-    DailyBountyKind.WALK_DISTANCE -> Icons.Default.DirectionsWalk
+    DailyBountyKind.WALK_DISTANCE -> Icons.AutoMirrored.Filled.DirectionsWalk
     DailyBountyKind.LANDMARK_STOPS -> Icons.Default.Place
     DailyBountyKind.CATEGORY_SCOUT -> landmarkFilterIcon(category ?: LandmarkCategory.PARK)
     DailyBountyKind.SKILL_CHECK -> Icons.Default.Casino

@@ -21,7 +21,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.DirectionsWalk
+import androidx.compose.material.icons.automirrored.filled.DirectionsWalk
 import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.Map
@@ -373,7 +373,7 @@ private fun ActiveDistrictMasteryHeroCard(
                         modifier = Modifier.weight(1f)
                     )
                     DistrictStatTile(
-                        icon = Icons.Default.DirectionsWalk,
+                        icon = Icons.AutoMirrored.Filled.DirectionsWalk,
                         value = distanceUnit.formatCompact(record.distanceMeters.toInt()),
                         label = stringResource(id = R.string.district_stat_distance),
                         accent = CyberCyan,

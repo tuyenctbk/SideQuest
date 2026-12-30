@@ -573,8 +573,29 @@ fun TrophyCardPreviewDialog(
 ) {
     val context = LocalContext.current
     var selectedTheme by remember { mutableStateOf(TrophyCardTheme.OBSIDIAN_GUILD) }
-    val renderedBitmap: Bitmap = remember(cardData, selectedTheme) {
-        RpgTrophyCardRenderer.renderCardBitmap(cardData, selectedTheme)
+    val cardStrings = com.example.util.TrophyCardStrings(
+        headerTitle = stringResource(id = R.string.trophy_card_header),
+        footerSubtitle = stringResource(id = R.string.trophy_card_footer),
+        defaultAdventurer = stringResource(id = R.string.default_adventurer_name),
+        expeditionBadge = stringResource(id = R.string.trophy_card_expedition_badge),
+        monthlyRecapBadge = stringResource(id = R.string.trophy_card_monthly_badge),
+        pathBadgeFormat = stringResource(id = R.string.trophy_card_path_badge_format),
+        distanceLabel = stringResource(id = R.string.trophy_card_stat_distance),
+        xpEarnedLabel = stringResource(id = R.string.trophy_card_stat_xp),
+        waypointsLabel = stringResource(id = R.string.trophy_card_stat_waypoints),
+        exploredTrailHeader = stringResource(id = R.string.trophy_card_explored_trail),
+        monthlyRecapHeader = stringResource(id = R.string.trophy_card_monthly_header),
+        topSectorFormat = stringResource(id = R.string.trophy_card_top_sector_format),
+        monthlyHighlightsHeader = stringResource(id = R.string.trophy_card_highlights_header),
+        streakBadgeFormat = stringResource(id = R.string.trophy_card_streak_badge_format),
+        distanceWalkedLabel = stringResource(id = R.string.trophy_card_stat_dist_walked),
+        totalXpEarnedLabel = stringResource(id = R.string.trophy_card_stat_total_xp),
+        questsCompletedLabel = stringResource(id = R.string.trophy_card_stat_quests),
+        stopsRegionsLabel = stringResource(id = R.string.trophy_card_stat_stops_regions),
+        fallbackExpeditionTitle = stringResource(id = R.string.trophy_card_fallback_title)
+    )
+    val renderedBitmap: Bitmap = remember(cardData, selectedTheme, cardStrings) {
+        RpgTrophyCardRenderer.renderCardBitmap(cardData, selectedTheme, cardStrings)
     }
 
     val shareStem = when (cardData) {

@@ -23,7 +23,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.DirectionsWalk
+import androidx.compose.material.icons.automirrored.filled.DirectionsWalk
 import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.HistoryEdu
 import androidx.compose.material.icons.filled.LocalFireDepartment
@@ -195,7 +195,7 @@ fun ExpeditionRecapModal(
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         RecapStatTile(
-                            icon = Icons.Default.DirectionsWalk,
+                            icon = Icons.AutoMirrored.Filled.DirectionsWalk,
                             value = distanceUnit.formatShort(recap.totalDistanceMeters),
                             label = stringResource(id = R.string.recap_stat_distance),
                             tint = CyberCyan,
