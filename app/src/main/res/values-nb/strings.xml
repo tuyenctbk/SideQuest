@@ -1097,4 +1097,16 @@
     <string name="vm_sponsored_fact_format">Lokal partner. Fordel: %1$s.</string>
     <string name="vm_sponsored_name_format">%1$s (Partnerstopp)</string>
     <string name="vm_voucher_terms_sponsored">Lagt til på din aktive radar.</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Oppdatering tilgjengelig</string>
+    <string name="in_app_update_available_desc">En nyere versjon er klar på Google Play.</string>
+    <string name="in_app_update_btn_update">Oppdater nå</string>
+    <string name="in_app_update_downloading">Laster ned oppdatering…</string>
+    <string name="in_app_update_downloading_progress">Laster ned oppdatering (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Oppdatering klar til installering</string>
+    <string name="in_app_update_ready_desc">Start appen på nytt for å fullføre oppdateringen.</string>
+    <string name="in_app_update_btn_restart">Start på nytt</string>
+    <string name="in_app_update_btn_dismiss">Lukk</string>
+    <string name="in_app_update_installing">Installerer oppdatering…</string>
 </resources>

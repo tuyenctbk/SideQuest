@@ -1099,4 +1099,16 @@
     <string name="vm_sponsored_fact_format">在地合作地點。禮遇：%1$s。</string>
     <string name="vm_sponsored_name_format">%1$s（合作點）</string>
     <string name="vm_voucher_terms_sponsored">已新增至目前雷達。</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">有可用更新</string>
+    <string name="in_app_update_available_desc">Google Play 已有新版本可供更新。</string>
+    <string name="in_app_update_btn_update">立即更新</string>
+    <string name="in_app_update_downloading">正在下載更新…</string>
+    <string name="in_app_update_downloading_progress">正在下載更新 (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">更新已準備好安裝</string>
+    <string name="in_app_update_ready_desc">請重新啟動應用程式以完成更新。</string>
+    <string name="in_app_update_btn_restart">重新啟動</string>
+    <string name="in_app_update_btn_dismiss">關閉</string>
+    <string name="in_app_update_installing">正在安裝更新…</string>
 </resources>
